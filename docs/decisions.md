@@ -10,13 +10,13 @@ Mọi quyết định của team được ghi ở đây theo thứ tự. Cập n
 | D-004 | 2026-11-29 | Menu hiện tại gồm **2 PDF**: menu Việt/Á + sushi; paper menu không phải nguồn chuẩn; legend allergen là PDF riêng | Chủ dự án xác nhận + cung cấp file | Chỉ PDF menu chính; ảnh menu giấy | Accepted |
 | D-005 | 2026-11-29 | Định vị **sushi-first**; món Việt/Á là bổ trợ | Chủ dự án yêu cầu ưu tiên sushi | Vietnamese-first | Accepted |
 | D-006 | 2026-11-29 | Đổi “Leo Salat” → **3S Salat**; giữ **3S Spezial-Soße** | Tránh nhầm thương hiệu Leo Sushi; tên quán là 3S | Giữ tên Leo; tên tạm khác | Accepted |
-| D-007 | 2026-11-29 | Build bằng **Next.js + TypeScript + Tailwind**, content nhẹ, deploy Vercel | Mục tiêu dài hạn là platform; cần thiết kế/SEO riêng | WordPress; Webflow/Framer | Accepted (hướng A) |
+| D-007 | 2026-11-29 | Build bằng **Next.js + TypeScript + Tailwind**, content nhẹ, deploy Vercel | Mục tiêu dài hạn là platform; cần thiết kế/SEO riêng | WordPress; Webflow/Framer | Accepted (stack); hosting superseded by D-028 |
 | D-008 | 2026-11-29 | Visual direction **Night Market**; dark mặc định + light toggle | Chủ dự án duyệt từ Design Lab | A/B/C khác | Accepted |
 | D-009 | 2026-11-29 | Ngôn ngữ phase 1: **DE mặc định + EN + VI**; bản Việt do chủ quán review | Chủ quán là người Việt, muốn review sát | DE/EN only | Accepted |
 | D-010 | 2026-11-29 | Filter vegan/vegetarian **để sau** (phase 2+) | Chủ dự án quyết định | Bật filter phase 1 | Accepted |
 | D-011 | 2026-11-29 | Allergen: dùng **legend đã có** (`A–N`, `1–13`), hiển thị mã cho món có mã; món thiếu mã ghi “auf Anfrage”; xác nhận H/I + sulfite + legal review trước launch/online ordering | Chủ dự án cung cấp legend | Mức A (không mã) | Accepted, còn xác nhận chi tiết |
 | D-012 | 2026-11-29 | Bản đồ: **static/OSM click-to-load + link Google Maps**; phase 1 không nhúng Google Maps | Chủ dự án đồng ý | Google Maps embed + consent | Accepted |
-| D-013 | 2026-11-29 | Form đặt bàn: **Route Handler server-side + Resend**, key trong Vercel env; không database; **không form liên hệ chung** phase 1 | Cần giữ key kín; giảm scope/spam | Formspree/Web3Forms; mailto | Accepted |
+| D-013 | 2026-11-29 | Form đặt bàn: **Route Handler server-side + Resend**, key trong Vercel env; không database; **không form liên hệ chung** phase 1 | Cần giữ key kín; giảm scope/spam | Formspree/Web3Forms; mailto | Accepted (vị trí key điều chỉnh bởi D-028) |
 | D-014 | 2026-11-29 | Pa5/Pa7 thiếu giá: **ẩn khỏi menu public**, giữ data TODO; nhóm Pa tạm gọi **“Mini Rolls (8 Stk.)”**; các mục khác trong `docs/content-todo.md` | Chủ dự án yêu cầu đánh dấu để bổ sung sau | Đoán giá; hiển thị “Preis auf Anfrage” | Superseded by D-021 |
 | D-015 | 2026-11-29 | Special Rolls: **4 pcs = 6,50 €; 8 pcs = 7,50 €** (PDF in ngược cột) | Chủ dự án xác nhận | Giữ đúng PDF (4 pcs 7,50 / 8 pcs 6,50) | Accepted |
 | D-016 | 2026-11-29 | Google Business Profile **tạm hoãn** đến khi có website + email doanh nghiệp; làm trước launch | Chủ dự án quyết định | Làm ngay | Accepted |
@@ -27,6 +27,19 @@ Mọi quyết định của team được ghi ở đây theo thứ tự. Cập n
 | D-021 | 2026-11-29 | **P1–P7 = Panierte Big Rolls**; **Pa1–Pa7 = Panierte Mini Rolls**; **Pa5 và Pa7 = 6,50 €**. Không ẩn Pa5/Pa7 nữa | Chủ dự án bổ sung dữ liệu | Giữ tên tạm/ẩn món | Accepted; supersedes D-014 |
 | D-022 | 2026-11-29 | Duyệt implementation plan và bắt đầu **Wave 0**; thực thi bằng Workflow waves + superpowers TDD/review; commit local, không push | Chủ dự án: “OK, bắt đầu theo plan” | Làm tuần tự | Accepted |
 | D-023 | 2026-11-29 | Progress dashboard tạo tại `docs/progress/phase-1.html`; Artifact publish tạm hoãn vì session dùng `ANTHROPIC_AUTH_TOKEN`, cần `/login` claude.ai để publish | Artifact tool từ chối publish; local file vẫn dùng được | Chờ login rồi publish | Blocked |
+| D-024 | 2026-11-29 | Stack chốt theo scaffold thực tế: **Node 22.23.5, pnpm 12.23.0, Next.js 16.4.6, React 19.3.0, Tailwind 4.3.3, TypeScript 5.9.3** | create-next-app@latest + pnpm install | Hạ version để dùng Next 15 | Accepted |
+| D-025 | 2026-11-29 | Font self-host qua `next/font/google` (Bricolage Grotesque + Be Vietnam Pro, latin/latin-ext/vietnamese); không gọi Google Fonts runtime | Giữ subset tiếng Việt và build-time self-host, không cần copy font thủ công | @font-face thủ công | Accepted |
+| D-026 | 2026-11-29 | Next 16 dùng **`src/proxy.ts`** cho locale routing thay cho `middleware.ts` | Build cảnh báo middleware deprecated; proxy là convention mới | Giữ middleware | Accepted |
+| D-027 | 2026-11-29 | Wave 0 + Wave 2 hoàn tất: Tasks 1, 2, 3, 6, 7; 17 unit tests, typecheck/lint/build pass; Wave 1 drafts đang chờ critic | Theo plan; verification từng bước | Làm gộp toàn bộ | Accepted |
+| D-028 | 2026-11-29 | Hosting phase 1: **DigitalOcean Droplet Basic $4/tháng** (512 MB RAM, 1 vCPU, 10 GB SSD, 500 GB transfer, Frankfurt) + **dịch vụ free**: Cloudflare DNS/CDN, Caddy + Let's Encrypt, GitHub Actions, UptimeRobot, Sentry free, Cloudflare Web Analytics, R2 backup, Resend free. Build Next.js **trong CI**, không build trên droplet; bật swap 1 GB; key Resend trong `.env` trên droplet. Nếu OOM, nâng gói $6 (1 GB). | Developer không ngại vận hành; traffic phase 1 rất thấp; không hợp lý trả $20/tháng cho Vercel Pro. | Vercel Pro $20; Cloudflare Workers $5; VPS khác | Accepted; supersedes D-007 (phần hosting); điều chỉnh D-013 (vị trí key) |
+
+### Ghi chú triển khai D-028
+
+- **Droplet:** DigitalOcean Basic $4/tháng, region Frankfurt (`fra1`), Ubuntu LTS, swap 1 GB, firewall chỉ mở 22/80/443.
+- **Build/deploy:** GitHub Actions build `next build` (`output: "standalone"`) → rsync artifact lên droplet → symlink release + restart systemd; Caddy reverse proxy + auto TLS. Không build trên droplet 512 MB.
+- **Free services:** Cloudflare (DNS, proxy/CDN, Web Analytics), UptimeRobot (uptime), Sentry free (errors), Cloudflare R2 + restic (backup), Resend free (form đặt bàn).
+- **Trước launch:** cập nhật Datenschutz (DigitalOcean, Cloudflare, Resend là processor; bỏ Vercel), thay Vercel Analytics bằng Cloudflare Web Analytics, cập nhật spec/plan còn nhắc Vercel.
+- **Khi cần:** bật DO weekly backup (+20%, $0.80/tháng) hoặc nâng lên gói $6 (1 GB) nếu OOM; cả hai đều là thay đổi nhỏ.
 
 ## Quy ước
 

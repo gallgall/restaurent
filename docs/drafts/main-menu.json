@@ -1,0 +1,2278 @@
+{
+  "categories": [
+    {
+      "id": "vorspeisen",
+      "nameDe": "Vorspeisen",
+      "nameEn": "Starters",
+      "nameVi": "Khai vị",
+      "order": 1,
+      "group": "kitchen"
+    },
+    {
+      "id": "salate",
+      "nameDe": "Salate",
+      "nameEn": "Salads",
+      "nameVi": "Gỏi",
+      "order": 2,
+      "group": "kitchen"
+    },
+    {
+      "id": "suppen",
+      "nameDe": "Suppen",
+      "nameEn": "Soups",
+      "nameVi": "Súp",
+      "order": 3,
+      "group": "kitchen"
+    },
+    {
+      "id": "teriyaki",
+      "nameDe": "Teriyaki",
+      "nameEn": "Teriyaki",
+      "nameVi": "Teriyaki",
+      "order": 4,
+      "group": "kitchen"
+    },
+    {
+      "id": "poke-bowl",
+      "nameDe": "Poke Bowl",
+      "nameEn": "Poke Bowl",
+      "nameVi": "Poke Bowl",
+      "order": 5,
+      "group": "kitchen"
+    },
+    {
+      "id": "wok-gerichte",
+      "nameDe": "Wok-Gerichte mit Reis",
+      "nameEn": "Wok Dishes with Rice",
+      "nameVi": "Món xào với cơm",
+      "order": 6,
+      "group": "kitchen"
+    },
+    {
+      "id": "nudelsuppen",
+      "nameDe": "Nudelsuppen",
+      "nameEn": "Noodle Soups",
+      "nameVi": "Súp mì",
+      "order": 7,
+      "group": "kitchen"
+    },
+    {
+      "id": "nudelsalate",
+      "nameDe": "Nudelsalate",
+      "nameEn": "Noodle Salads",
+      "nameVi": "Bún",
+      "order": 8,
+      "group": "kitchen"
+    },
+    {
+      "id": "gebratene-nudeln",
+      "nameDe": "Gebratene Nudeln",
+      "nameEn": "Fried Noodles",
+      "nameVi": "Mì xào",
+      "order": 9,
+      "group": "kitchen"
+    },
+    {
+      "id": "gebratener-reis",
+      "nameDe": "Gebratener Reis",
+      "nameEn": "Fried Rice",
+      "nameVi": "Cơm rang",
+      "order": 10,
+      "group": "kitchen"
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "categoryId": "vorspeisen",
+      "nameDe": "Mini Spring Roll (5 Stk.)",
+      "nameEn": "Mini Spring Rolls (5 pcs)",
+      "nameVi": "Chả giò mini (5 cuốn)",
+      "descriptionDe": "Gebackene Mini-Frühlingsrollen, serviert mit Chili-Hähnchen-Soße.",
+      "descriptionEn": "Fried mini spring rolls served with sweet chilli chicken sauce.",
+      "descriptionVi": "Chả giò mini chiên giòn, dùng kèm sốt tương ớt gà.",
+      "allergens": [
+        "A",
+        "E",
+        "F",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 390,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "categoryId": "vorspeisen",
+      "nameDe": "Nem Hà Nội (2 Stk.)",
+      "nameEn": "Nem Ha Noi (2 pcs)",
+      "nameVi": "Nem Hà Nội (2 cuốn)",
+      "descriptionDe": "Goldgebackene Frühlingsrollen, gefüllt mit Garnelen, Hähnchenfleisch, Pilzen, Glasnudeln und Gemüse, dazu ein frischer Salat und Limetten-Chili-Soße.",
+      "descriptionEn": "Golden fried spring rolls filled with prawns, chicken, mushrooms, glass noodles and vegetables, served with a fresh salad and lime-chilli sauce.",
+      "descriptionVi": "Chả giò chiên vàng nhân tôm, thịt gà, nấm, miến và rau củ, dùng kèm salad tươi và sốt chanh ớt.",
+      "allergens": [
+        "A",
+        "B",
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 490,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "categoryId": "vorspeisen",
+      "nameDe": "Sommerrollen",
+      "nameEn": "Summer Rolls",
+      "nameVi": "Gỏi cuốn",
+      "descriptionDe": "Reisfadennudeln und Gemüse.",
+      "descriptionEn": "Rice vermicelli and vegetables.",
+      "descriptionVi": "Bún gạo và rau củ.",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Tofu (2 Stk.)",
+          "labelEn": "Tofu (2 pcs)",
+          "labelVi": "Đậu phụ (2 cuốn)",
+          "priceCents": 450,
+          "allergens": [
+            "E",
+            "F"
+          ]
+        },
+        {
+          "id": "B",
+          "labelDe": "Hähnchen (2 Stk.)",
+          "labelEn": "Chicken (2 pcs)",
+          "labelVi": "Gà (2 cuốn)",
+          "priceCents": 450,
+          "allergens": [
+            "E"
+          ]
+        },
+        {
+          "id": "C",
+          "labelDe": "Garnelen (2 Stk.)",
+          "labelEn": "Prawns (2 pcs)",
+          "labelVi": "Tôm (2 cuốn)",
+          "priceCents": 490,
+          "allergens": [
+            "A",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "categoryId": "vorspeisen",
+      "nameDe": "Edamame",
+      "nameEn": "Edamame",
+      "nameVi": "Đậu nành Nhật",
+      "descriptionDe": "Japanische Bohnen, leicht gekocht und perfekt gesalzen.",
+      "descriptionEn": "Japanese soy beans, lightly cooked and perfectly salted.",
+      "descriptionVi": "Đậu nành Nhật luộc sơ, nêm muối vừa vị.",
+      "allergens": [
+        "M"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 420,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "categoryId": "vorspeisen",
+      "nameDe": "Algen-Salat",
+      "nameEn": "Seaweed Salad",
+      "nameVi": "Salad rong biển",
+      "descriptionDe": "Seetang-Salat, garniert mit Sesam.",
+      "descriptionEn": "Seaweed salad garnished with sesame.",
+      "descriptionVi": "Salad rong biển rắc mè.",
+      "allergens": [
+        "A",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 450,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "categoryId": "vorspeisen",
+      "nameDe": "Khoai Lang Chien",
+      "nameEn": "Fried Sweet Potatoes",
+      "nameVi": "Khoai lang chiên",
+      "descriptionDe": "Süßkartoffeln.",
+      "descriptionEn": "Sweet potatoes.",
+      "descriptionVi": "Khoai lang chiên.",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 490,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "categoryId": "vorspeisen",
+      "nameDe": "Wantan Chien (5 Stk.)",
+      "nameEn": "Fried Wontons (5 pcs)",
+      "nameVi": "Hoành thánh chiên (5 cái)",
+      "descriptionDe": "Wonton-Teig knusprig gebacken mit Huhn und Garnelen, serviert mit Chili-Hähnchen-Soße.",
+      "descriptionEn": "Crispy fried wonton wrappers filled with chicken and prawns, served with chilli chicken sauce.",
+      "descriptionVi": "Hoành thánh chiên giòn nhân gà và tôm, dùng kèm sốt tương ớt gà.",
+      "allergens": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 490,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "categoryId": "vorspeisen",
+      "nameDe": "Yakitori (2 Stk.)",
+      "nameEn": "Yakitori (2 pcs)",
+      "nameVi": "Yakitori (2 xiên)",
+      "descriptionDe": "Gegrillte Hähnchenspieße, serviert mit Teriyaki-Soße.",
+      "descriptionEn": "Grilled chicken skewers served with teriyaki sauce.",
+      "descriptionVi": "Xiên gà nướng, dùng kèm sốt teriyaki.",
+      "allergens": [
+        "F"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 490,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "categoryId": "vorspeisen",
+      "nameDe": "Japan Gyoza (4 Stk.)",
+      "nameEn": "Japanese Gyoza (4 pcs)",
+      "nameVi": "Gyoza Nhật (4 cái)",
+      "descriptionDe": "Gebackene Teigtaschen, wahlweise mit Fleisch oder Gemüse.",
+      "descriptionEn": "Fried dumplings, choice of meat or vegetables.",
+      "descriptionVi": "Bánh xếp chiên, chọn nhân thịt hoặc rau.",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Fleisch",
+          "labelEn": "Meat",
+          "labelVi": "Thịt",
+          "priceCents": 450,
+          "allergens": [
+            "B"
+          ]
+        },
+        {
+          "id": "B",
+          "labelDe": "Veggie",
+          "labelEn": "Veggie",
+          "labelVi": "Rau củ",
+          "priceCents": 390,
+          "allergens": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "categoryId": "salate",
+      "nameDe": "Mix Sashimi",
+      "nameEn": "Mix Sashimi",
+      "nameVi": "Sashimi thập cẩm",
+      "descriptionDe": "Frischer Fisch (Lachs, Thunfisch, Garnelen, Surimi) auf einem raffinierten Frühlingssalat mit hausgemachtem Dressing, Unagi-Soße, Avocado und Sesam.",
+      "descriptionEn": "Fresh fish (salmon, tuna, prawns, surimi) on a refined spring salad with homemade dressing, unagi sauce, avocado and sesame.",
+      "descriptionVi": "Cá tươi (cá hồi, cá ngừ, tôm, surimi) trên salad rau tươi với sốt tự làm, sốt unagi, bơ và mè.",
+      "allergens": [
+        "D",
+        "E",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1190,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "categoryId": "salate",
+      "nameDe": "Mango-Salat",
+      "nameEn": "Mango Salad",
+      "nameVi": "Salad xoài",
+      "descriptionDe": "Saisonsalat mit Mango, Erdnüssen, Röstzwiebeln, Kräutern und hausgemachtem Limetten-Dressing.",
+      "descriptionEn": "Seasonal salad with mango, peanuts, crispy fried onions, herbs and homemade lime dressing.",
+      "descriptionVi": "Salad theo mùa với xoài, đậu phộng, hành phi, rau thơm và sốt chanh tự làm.",
+      "allergens": [
+        "E",
+        "F"
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Gebackener Tofu",
+          "labelEn": "Fried tofu",
+          "labelVi": "Đậu phụ chiên",
+          "priceCents": 790,
+          "allergens": []
+        },
+        {
+          "id": "B",
+          "labelDe": "Hähnchenbrustfilet",
+          "labelEn": "Chicken breast fillet",
+          "labelVi": "Ức gà",
+          "priceCents": 890,
+          "allergens": []
+        },
+        {
+          "id": "C",
+          "labelDe": "Marinierter Rindfleisch",
+          "labelEn": "Marinated beef",
+          "labelVi": "Bò ướp",
+          "priceCents": 890,
+          "allergens": []
+        },
+        {
+          "id": "D",
+          "labelDe": "Garnelen",
+          "labelEn": "Prawns",
+          "labelVi": "Tôm",
+          "priceCents": 890,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "categoryId": "salate",
+      "nameDe": "3S Salat",
+      "nameEn": "3S Salad",
+      "nameVi": "Salad 3S",
+      "descriptionDe": "Saisonsalat mit Avocado, Gurke, Kirschtomaten, Erdnüssen, Röstzwiebeln, Kräutern und hausgemachtem Limetten-Dressing.",
+      "descriptionEn": "Seasonal salad with avocado, cucumber, cherry tomatoes, peanuts, crispy fried onions, herbs and homemade lime dressing.",
+      "descriptionVi": "Salad theo mùa với bơ, dưa leo, cà chua bi, đậu phộng, hành phi, rau thơm và sốt chanh tự làm.",
+      "allergens": [
+        "F"
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Gebackener Tofu",
+          "labelEn": "Fried tofu",
+          "labelVi": "Đậu phụ chiên",
+          "priceCents": 790,
+          "allergens": []
+        },
+        {
+          "id": "B",
+          "labelDe": "Hähnchenbrustfilet",
+          "labelEn": "Chicken breast fillet",
+          "labelVi": "Ức gà",
+          "priceCents": 890,
+          "allergens": []
+        },
+        {
+          "id": "C",
+          "labelDe": "Marinierter Rindfleisch",
+          "labelEn": "Marinated beef",
+          "labelVi": "Bò ướp",
+          "priceCents": 890,
+          "allergens": []
+        },
+        {
+          "id": "D",
+          "labelDe": "Garnelen",
+          "labelEn": "Prawns",
+          "labelVi": "Tôm",
+          "priceCents": 890,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "categoryId": "salate",
+      "nameDe": "Salmon Love",
+      "nameEn": "Salmon Love",
+      "nameVi": "Salmon Love",
+      "descriptionDe": "Gegrilltes Lachsfilet auf Frühlingssalat mit hausgemachtem Dressing, garniert mit Unagi-Soße, frischen Kräutern, gerösteten Erdnüssen und Röstzwiebeln, abgerundet mit Limetten-Chili-Dressing.",
+      "descriptionEn": "Grilled salmon fillet on a spring salad with homemade dressing, garnished with unagi sauce, fresh herbs, roasted peanuts and crispy fried onions, finished with lime-chilli dressing.",
+      "descriptionVi": "Cá hồi nướng trên salad rau tươi với sốt tự làm, sốt unagi, rau thơm, đậu phộng rang, hành phi và sốt chanh ớt.",
+      "allergens": [
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1090,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "categoryId": "suppen",
+      "nameDe": "Miso Suppe",
+      "nameEn": "Miso Soup",
+      "nameVi": "Súp miso",
+      "descriptionDe": "Japanischer Tofu mit Seetang und Frühlingszwiebeln.",
+      "descriptionEn": "Japanese tofu with seaweed and spring onions.",
+      "descriptionVi": "Đậu phụ Nhật với rong biển và hành lá.",
+      "allergens": [
+        "F"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 350,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "categoryId": "suppen",
+      "nameDe": "Sake Suppe",
+      "nameEn": "Salmon Soup",
+      "nameVi": "Súp cá hồi",
+      "descriptionDe": "Lachssuppe mit Dill, Seetang und Frühlingszwiebeln.",
+      "descriptionEn": "Salmon soup with dill, seaweed and spring onions.",
+      "descriptionVi": "Súp cá hồi với thì là, rong biển và hành lá.",
+      "allergens": [
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 390,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "categoryId": "suppen",
+      "nameDe": "Ebi Soup",
+      "nameEn": "Prawn Soup",
+      "nameVi": "Súp tôm",
+      "descriptionDe": "Garnelen, Champignons, Zwiebeln, Pak Choi und Koriander.",
+      "descriptionEn": "Prawns, mushrooms, onions, pak choi and coriander.",
+      "descriptionVi": "Tôm, nấm, hành, cải thìa và ngò rí.",
+      "allergens": [
+        "B",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 490,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "categoryId": "suppen",
+      "nameDe": "Sua Dua Dau",
+      "nameEn": "Coconut Milk Tofu Soup",
+      "nameVi": "Sữa dừa đậu",
+      "descriptionDe": "Kokosmilch, Tofu, Champignons, Tomaten, Zwiebeln und Koriander.",
+      "descriptionEn": "Coconut milk, tofu, mushrooms, tomatoes, onions and coriander.",
+      "descriptionVi": "Nước cốt dừa, đậu phụ, nấm, cà chua, hành và ngò rí.",
+      "allergens": [
+        "F"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 450,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "categoryId": "suppen",
+      "nameDe": "Sua Dua Tom",
+      "nameEn": "Coconut Milk Prawn Soup",
+      "nameVi": "Sữa dừa tôm",
+      "descriptionDe": "Kokosmilch, Garnelen, Champignons, Tomaten, Zwiebeln und Koriander.",
+      "descriptionEn": "Coconut milk, prawns, mushrooms, tomatoes, onions and coriander.",
+      "descriptionVi": "Nước cốt dừa, tôm, nấm, cà chua, hành và ngò rí.",
+      "allergens": [
+        "B"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 490,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "categoryId": "suppen",
+      "nameDe": "Sua Dua Ga",
+      "nameEn": "Coconut Milk Chicken Soup",
+      "nameVi": "Sữa dừa gà",
+      "descriptionDe": "Kokosmilch, Hühnerfleisch, Champignons, Tomaten, Zwiebeln und Koriander.",
+      "descriptionEn": "Coconut milk, chicken, mushrooms, tomatoes, onions and coriander.",
+      "descriptionVi": "Nước cốt dừa, thịt gà, nấm, cà chua, hành và ngò rí.",
+      "allergens": [
+        "B"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 490,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "46",
+      "categoryId": "suppen",
+      "nameDe": "Wan-Tan-Suppe",
+      "nameEn": "Wonton Soup",
+      "nameVi": "Súp hoành thánh",
+      "descriptionDe": "Garnelen, Hühnerfleisch, Champignons, Zwiebeln, Pak Choi und Koriander.",
+      "descriptionEn": "Prawns, chicken, mushrooms, onions, pak choi and coriander.",
+      "descriptionVi": "Tôm, thịt gà, nấm, hành, cải thìa và ngò rí.",
+      "allergens": [
+        "B"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 490,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "47",
+      "categoryId": "suppen",
+      "nameDe": "Sauer-Scharf-Suppe",
+      "nameEn": "Hot and Sour Soup",
+      "nameVi": "Súp chua cay",
+      "descriptionDe": "Mit frischen Zutaten zubereitet.",
+      "descriptionEn": "Prepared with fresh ingredients.",
+      "descriptionVi": "Chế biến với nguyên liệu tươi.",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 490,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "categoryId": "teriyaki",
+      "nameDe": "Sake Teriyaki",
+      "nameEn": "Salmon Teriyaki",
+      "nameVi": "Cá hồi teriyaki",
+      "descriptionDe": "Japanisches gegrilltes Lachsgericht, serviert mit Gemüse und Reis.",
+      "descriptionEn": "Japanese grilled salmon dish served with vegetables and rice.",
+      "descriptionVi": "Món cá hồi nướng kiểu Nhật, dùng kèm rau củ và cơm.",
+      "allergens": [
+        "D",
+        "F",
+        "M"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1590,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "categoryId": "teriyaki",
+      "nameDe": "Tuna Teriyaki",
+      "nameEn": "Tuna Teriyaki",
+      "nameVi": "Cá ngừ teriyaki",
+      "descriptionDe": "Japanisches gegrilltes Thunfischgericht, serviert mit Gemüse und Reis.",
+      "descriptionEn": "Japanese grilled tuna dish served with vegetables and rice.",
+      "descriptionVi": "Món cá ngừ nướng kiểu Nhật, dùng kèm rau củ và cơm.",
+      "allergens": [
+        "D",
+        "F",
+        "M"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1690,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "categoryId": "teriyaki",
+      "nameDe": "Tori Teriyaki",
+      "nameEn": "Chicken Teriyaki",
+      "nameVi": "Gà teriyaki",
+      "descriptionDe": "Japanisches gegrilltes Hähnchengericht, serviert mit Gemüse und Reis.",
+      "descriptionEn": "Japanese grilled chicken dish served with vegetables and rice.",
+      "descriptionVi": "Món gà nướng kiểu Nhật, dùng kèm rau củ và cơm.",
+      "allergens": [
+        "F",
+        "M"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1390,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "53",
+      "categoryId": "teriyaki",
+      "nameDe": "Ebi Teriyaki",
+      "nameEn": "Prawn Teriyaki",
+      "nameVi": "Tôm teriyaki",
+      "descriptionDe": "Japanisches gegrilltes Garnelengericht, serviert mit Gemüse und Reis.",
+      "descriptionEn": "Japanese grilled prawn dish served with vegetables and rice.",
+      "descriptionVi": "Món tôm nướng kiểu Nhật, dùng kèm rau củ và cơm.",
+      "allergens": [
+        "B",
+        "F",
+        "M"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1490,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "54",
+      "categoryId": "teriyaki",
+      "nameDe": "Squid Teriyaki",
+      "nameEn": "Squid Teriyaki",
+      "nameVi": "Mực teriyaki",
+      "descriptionDe": "Japanisches gegrilltes Tintenfischgericht, serviert mit Gemüse und Reis.",
+      "descriptionEn": "Japanese grilled squid dish served with vegetables and rice.",
+      "descriptionVi": "Món mực nướng kiểu Nhật, dùng kèm rau củ và cơm.",
+      "allergens": [
+        "D",
+        "F",
+        "M"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1490,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "55",
+      "categoryId": "teriyaki",
+      "nameDe": "Duck Teriyaki",
+      "nameEn": "Duck Teriyaki",
+      "nameVi": "Vịt teriyaki",
+      "descriptionDe": "Japanisches gegrilltes Entengericht, serviert mit Gemüse und Reis.",
+      "descriptionEn": "Japanese grilled duck dish served with vegetables and rice.",
+      "descriptionVi": "Món vịt nướng kiểu Nhật, dùng kèm rau củ và cơm.",
+      "allergens": [
+        "A",
+        "F",
+        "M"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1590,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "categoryId": "poke-bowl",
+      "nameDe": "Tofu Bowl",
+      "nameEn": "Tofu Bowl",
+      "nameVi": "Tô đậu phụ",
+      "descriptionDe": "Gebackener Tofu mit Sesam.",
+      "descriptionEn": "Fried tofu with sesame.",
+      "descriptionVi": "Đậu phụ chiên với mè.",
+      "allergens": [
+        "F",
+        "K",
+        "G"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1090,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "61",
+      "categoryId": "poke-bowl",
+      "nameDe": "Seitan Bowl",
+      "nameEn": "Seitan Bowl",
+      "nameVi": "Tô seitan",
+      "descriptionDe": "Gebackener Seitan (vegan) mit Sesam.",
+      "descriptionEn": "Fried seitan (vegan) with sesame.",
+      "descriptionVi": "Seitan chiên (thuần chay) với mè.",
+      "allergens": [
+        "F"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1190,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "62",
+      "categoryId": "poke-bowl",
+      "nameDe": "Sake Bowl",
+      "nameEn": "Salmon Bowl",
+      "nameVi": "Tô cá hồi",
+      "descriptionDe": "Lachs mit Sesam.",
+      "descriptionEn": "Salmon with sesame.",
+      "descriptionVi": "Cá hồi với mè.",
+      "allergens": [
+        "D",
+        "G",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1290,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "63",
+      "categoryId": "poke-bowl",
+      "nameDe": "Tori Bowl",
+      "nameEn": "Chicken Bowl",
+      "nameVi": "Tô gà",
+      "descriptionDe": "Gebackenes Huhn mit Sesam.",
+      "descriptionEn": "Fried chicken with sesame.",
+      "descriptionVi": "Gà chiên với mè.",
+      "allergens": [
+        "G",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1190,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "64",
+      "categoryId": "poke-bowl",
+      "nameDe": "Bowl Grill",
+      "nameEn": "Grill Bowl",
+      "nameVi": "Tô nướng",
+      "descriptionDe": "Gegrillter Lachs und Thunfisch mit Sesam.",
+      "descriptionEn": "Grilled salmon and tuna with sesame.",
+      "descriptionVi": "Cá hồi và cá ngừ nướng với mè.",
+      "allergens": [
+        "D",
+        "G",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1390,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "65",
+      "categoryId": "poke-bowl",
+      "nameDe": "Ebi Bowl",
+      "nameEn": "Prawn Bowl",
+      "nameVi": "Tô tôm",
+      "descriptionDe": "Gebackene Ebi mit Sesam.",
+      "descriptionEn": "Fried prawns with sesame.",
+      "descriptionVi": "Tôm chiên với mè.",
+      "allergens": [
+        "B"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1290,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "70",
+      "categoryId": "wok-gerichte",
+      "nameDe": "Roter Curry",
+      "nameEn": "Red Curry",
+      "nameVi": "Cà ri đỏ",
+      "descriptionDe": "Kokosmilch, rotes Curry, verschiedenes Gemüse und Reis.",
+      "descriptionEn": "Coconut milk, red curry, mixed vegetables and rice.",
+      "descriptionVi": "Nước cốt dừa, cà ri đỏ, nhiều loại rau củ và cơm.",
+      "allergens": [
+        "A",
+        "D",
+        "N",
+        "I"
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Gebackener Tofu",
+          "labelEn": "Fried tofu",
+          "labelVi": "Đậu phụ chiên",
+          "priceCents": 990,
+          "allergens": []
+        },
+        {
+          "id": "B",
+          "labelDe": "Hähnchenbrustfilet",
+          "labelEn": "Chicken breast fillet",
+          "labelVi": "Ức gà",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "C",
+          "labelDe": "Gebackenes Hähnchenbrustfilet",
+          "labelEn": "Breaded chicken breast fillet",
+          "labelVi": "Ức gà tẩm bột chiên",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "D",
+          "labelDe": "Gegrilltes Hähnchen-Brustfilet",
+          "labelEn": "Grilled chicken breast fillet",
+          "labelVi": "Ức gà nướng",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "E",
+          "labelDe": "Ente kross",
+          "labelEn": "Crispy duck",
+          "labelVi": "Vịt quay giòn",
+          "priceCents": 1390,
+          "allergens": []
+        },
+        {
+          "id": "G",
+          "labelDe": "Garnelen",
+          "labelEn": "Prawns",
+          "labelVi": "Tôm",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "R",
+          "labelDe": "Marinierter Rindfleisch",
+          "labelEn": "Marinated beef",
+          "labelVi": "Bò ướp",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "H",
+          "labelDe": "Gegrillter Lachs",
+          "labelEn": "Grilled salmon",
+          "labelVi": "Cá hồi nướng",
+          "priceCents": 1490,
+          "allergens": []
+        },
+        {
+          "id": "I",
+          "labelDe": "Gebackener Seitan mit Sesam",
+          "labelEn": "Breaded seitan with sesame",
+          "labelVi": "Seitan chiên mè",
+          "priceCents": 1290,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "71",
+      "categoryId": "wok-gerichte",
+      "nameDe": "Erdnuss",
+      "nameEn": "Peanut Curry",
+      "nameVi": "Sốt đậu phộng",
+      "descriptionDe": "Cremige Kokosmilch-Erdnuss-Soße, verschiedenes Gemüse und Reis.",
+      "descriptionEn": "Creamy coconut-peanut sauce, mixed vegetables and rice.",
+      "descriptionVi": "Sốt đậu phộng cốt dừa béo ngậy, nhiều loại rau củ và cơm.",
+      "allergens": [
+        "A",
+        "D",
+        "H",
+        "N"
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Gebackener Tofu",
+          "labelEn": "Fried tofu",
+          "labelVi": "Đậu phụ chiên",
+          "priceCents": 990,
+          "allergens": []
+        },
+        {
+          "id": "B",
+          "labelDe": "Hähnchenbrustfilet",
+          "labelEn": "Chicken breast fillet",
+          "labelVi": "Ức gà",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "C",
+          "labelDe": "Gebackenes Hähnchenbrustfilet",
+          "labelEn": "Breaded chicken breast fillet",
+          "labelVi": "Ức gà tẩm bột chiên",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "D",
+          "labelDe": "Gegrilltes Hähnchen-Brustfilet",
+          "labelEn": "Grilled chicken breast fillet",
+          "labelVi": "Ức gà nướng",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "E",
+          "labelDe": "Ente kross",
+          "labelEn": "Crispy duck",
+          "labelVi": "Vịt quay giòn",
+          "priceCents": 1390,
+          "allergens": []
+        },
+        {
+          "id": "G",
+          "labelDe": "Garnelen",
+          "labelEn": "Prawns",
+          "labelVi": "Tôm",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "R",
+          "labelDe": "Marinierter Rindfleisch",
+          "labelEn": "Marinated beef",
+          "labelVi": "Bò ướp",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "H",
+          "labelDe": "Gegrillter Lachs",
+          "labelEn": "Grilled salmon",
+          "labelVi": "Cá hồi nướng",
+          "priceCents": 1490,
+          "allergens": []
+        },
+        {
+          "id": "I",
+          "labelDe": "Gebackener Seitan mit Sesam",
+          "labelEn": "Breaded seitan with sesame",
+          "labelVi": "Seitan chiên mè",
+          "priceCents": 1290,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "72",
+      "categoryId": "wok-gerichte",
+      "nameDe": "Mango-Curry",
+      "nameEn": "Mango Curry",
+      "nameVi": "Cà ri xoài",
+      "descriptionDe": "Feinwürzige Mango-Curry-Soße, verschiedenes Gemüse und Reis.",
+      "descriptionEn": "Mildly spiced mango curry sauce, mixed vegetables and rice.",
+      "descriptionVi": "Sốt cà ri xoài thơm nhẹ, nhiều loại rau củ và cơm.",
+      "allergens": [
+        "A",
+        "D",
+        "N",
+        "I"
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Gebackener Tofu",
+          "labelEn": "Fried tofu",
+          "labelVi": "Đậu phụ chiên",
+          "priceCents": 990,
+          "allergens": []
+        },
+        {
+          "id": "B",
+          "labelDe": "Hähnchenbrustfilet",
+          "labelEn": "Chicken breast fillet",
+          "labelVi": "Ức gà",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "C",
+          "labelDe": "Gebackenes Hähnchenbrustfilet",
+          "labelEn": "Breaded chicken breast fillet",
+          "labelVi": "Ức gà tẩm bột chiên",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "D",
+          "labelDe": "Gegrilltes Hähnchen-Brustfilet",
+          "labelEn": "Grilled chicken breast fillet",
+          "labelVi": "Ức gà nướng",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "E",
+          "labelDe": "Ente kross",
+          "labelEn": "Crispy duck",
+          "labelVi": "Vịt quay giòn",
+          "priceCents": 1390,
+          "allergens": []
+        },
+        {
+          "id": "G",
+          "labelDe": "Garnelen",
+          "labelEn": "Prawns",
+          "labelVi": "Tôm",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "R",
+          "labelDe": "Marinierter Rindfleisch",
+          "labelEn": "Marinated beef",
+          "labelVi": "Bò ướp",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "H",
+          "labelDe": "Gegrillter Lachs",
+          "labelEn": "Grilled salmon",
+          "labelVi": "Cá hồi nướng",
+          "priceCents": 1490,
+          "allergens": []
+        },
+        {
+          "id": "I",
+          "labelDe": "Gebackener Seitan mit Sesam",
+          "labelEn": "Breaded seitan with sesame",
+          "labelVi": "Seitan chiên mè",
+          "priceCents": 1290,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "73",
+      "categoryId": "wok-gerichte",
+      "nameDe": "Avocado Curry",
+      "nameEn": "Avocado Curry",
+      "nameVi": "Cà ri bơ",
+      "descriptionDe": "Cremige Kokosmilch-Soße, grünes Curry, verschiedenes Gemüse und Duftreis.",
+      "descriptionEn": "Creamy coconut sauce, green curry, mixed vegetables and fragrant rice.",
+      "descriptionVi": "Sốt cốt dừa béo, cà ri xanh, nhiều loại rau củ và cơm thơm.",
+      "allergens": [
+        "A",
+        "D",
+        "N",
+        "I"
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Gebackener Tofu",
+          "labelEn": "Fried tofu",
+          "labelVi": "Đậu phụ chiên",
+          "priceCents": 990,
+          "allergens": []
+        },
+        {
+          "id": "B",
+          "labelDe": "Hähnchenbrustfilet",
+          "labelEn": "Chicken breast fillet",
+          "labelVi": "Ức gà",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "C",
+          "labelDe": "Gebackenes Hähnchenbrustfilet",
+          "labelEn": "Breaded chicken breast fillet",
+          "labelVi": "Ức gà tẩm bột chiên",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "D",
+          "labelDe": "Gegrilltes Hähnchen-Brustfilet",
+          "labelEn": "Grilled chicken breast fillet",
+          "labelVi": "Ức gà nướng",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "E",
+          "labelDe": "Ente kross",
+          "labelEn": "Crispy duck",
+          "labelVi": "Vịt quay giòn",
+          "priceCents": 1390,
+          "allergens": []
+        },
+        {
+          "id": "G",
+          "labelDe": "Garnelen",
+          "labelEn": "Prawns",
+          "labelVi": "Tôm",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "R",
+          "labelDe": "Marinierter Rindfleisch",
+          "labelEn": "Marinated beef",
+          "labelVi": "Bò ướp",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "H",
+          "labelDe": "Gegrillter Lachs",
+          "labelEn": "Grilled salmon",
+          "labelVi": "Cá hồi nướng",
+          "priceCents": 1490,
+          "allergens": []
+        },
+        {
+          "id": "I",
+          "labelDe": "Gebackener Seitan mit Sesam",
+          "labelEn": "Breaded seitan with sesame",
+          "labelVi": "Seitan chiên mè",
+          "priceCents": 1290,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "74",
+      "categoryId": "wok-gerichte",
+      "nameDe": "Good Curry",
+      "nameEn": "Good Curry",
+      "nameVi": "Cà ri Good",
+      "descriptionDe": "Cremige Kokosmilch-Soße, Ingwer-Curry, verschiedenes Gemüse und Duftreis.",
+      "descriptionEn": "Creamy coconut sauce, ginger curry, mixed vegetables and fragrant rice.",
+      "descriptionVi": "Sốt cốt dừa béo, cà ri gừng, nhiều loại rau củ và cơm thơm.",
+      "allergens": [
+        "A",
+        "D",
+        "N",
+        "I"
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Gebackener Tofu",
+          "labelEn": "Fried tofu",
+          "labelVi": "Đậu phụ chiên",
+          "priceCents": 990,
+          "allergens": []
+        },
+        {
+          "id": "B",
+          "labelDe": "Hähnchenbrustfilet",
+          "labelEn": "Chicken breast fillet",
+          "labelVi": "Ức gà",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "C",
+          "labelDe": "Gebackenes Hähnchenbrustfilet",
+          "labelEn": "Breaded chicken breast fillet",
+          "labelVi": "Ức gà tẩm bột chiên",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "D",
+          "labelDe": "Gegrilltes Hähnchen-Brustfilet",
+          "labelEn": "Grilled chicken breast fillet",
+          "labelVi": "Ức gà nướng",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "E",
+          "labelDe": "Ente kross",
+          "labelEn": "Crispy duck",
+          "labelVi": "Vịt quay giòn",
+          "priceCents": 1390,
+          "allergens": []
+        },
+        {
+          "id": "G",
+          "labelDe": "Garnelen",
+          "labelEn": "Prawns",
+          "labelVi": "Tôm",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "R",
+          "labelDe": "Marinierter Rindfleisch",
+          "labelEn": "Marinated beef",
+          "labelVi": "Bò ướp",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "H",
+          "labelDe": "Gegrillter Lachs",
+          "labelEn": "Grilled salmon",
+          "labelVi": "Cá hồi nướng",
+          "priceCents": 1490,
+          "allergens": []
+        },
+        {
+          "id": "I",
+          "labelDe": "Gebackener Seitan mit Sesam",
+          "labelEn": "Breaded seitan with sesame",
+          "labelVi": "Seitan chiên mè",
+          "priceCents": 1290,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "75",
+      "categoryId": "wok-gerichte",
+      "nameDe": "3S Spezial-Soße",
+      "nameEn": "3S Special Sauce",
+      "nameVi": "Sốt đặc biệt 3S",
+      "descriptionDe": "Frisches vietnamesisches Gemüse, pikante Soße und Knoblauch mit Duftreis.",
+      "descriptionEn": "Fresh Vietnamese vegetables, spicy sauce and garlic with fragrant rice.",
+      "descriptionVi": "Rau củ Việt Nam tươi, sốt cay, tỏi và cơm thơm.",
+      "allergens": [
+        "A",
+        "F"
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Gebackener Tofu",
+          "labelEn": "Fried tofu",
+          "labelVi": "Đậu phụ chiên",
+          "priceCents": 1090,
+          "allergens": []
+        },
+        {
+          "id": "B",
+          "labelDe": "Hähnchenbrustfilet",
+          "labelEn": "Chicken breast fillet",
+          "labelVi": "Ức gà",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "C",
+          "labelDe": "Gebackenes Hähnchenbrustfilet",
+          "labelEn": "Breaded chicken breast fillet",
+          "labelVi": "Ức gà tẩm bột chiên",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "D",
+          "labelDe": "Gegrilltes Hähnchen-Brustfilet",
+          "labelEn": "Grilled chicken breast fillet",
+          "labelVi": "Ức gà nướng",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "E",
+          "labelDe": "Ente kross",
+          "labelEn": "Crispy duck",
+          "labelVi": "Vịt quay giòn",
+          "priceCents": 1390,
+          "allergens": []
+        },
+        {
+          "id": "G",
+          "labelDe": "Garnelen",
+          "labelEn": "Prawns",
+          "labelVi": "Tôm",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "R",
+          "labelDe": "Marinierter Rindfleisch",
+          "labelEn": "Marinated beef",
+          "labelVi": "Bò ướp",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "H",
+          "labelDe": "Gegrillter Lachs",
+          "labelEn": "Grilled salmon",
+          "labelVi": "Cá hồi nướng",
+          "priceCents": 1490,
+          "allergens": []
+        },
+        {
+          "id": "I",
+          "labelDe": "Gebackener Seitan mit Sesam",
+          "labelEn": "Breaded seitan with sesame",
+          "labelVi": "Seitan chiên mè",
+          "priceCents": 1290,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "76",
+      "categoryId": "wok-gerichte",
+      "nameDe": "Süß-saure Soße",
+      "nameEn": "Sweet and Sour Sauce",
+      "nameVi": "Sốt chua ngọt",
+      "descriptionDe": "Fruchtige Süß-saure Soße, zubereitet mit frischer Ananas und Orange sowie Paprika und grünen Erbsen.",
+      "descriptionEn": "Fruity sweet and sour sauce made with fresh pineapple and orange, bell peppers and green peas.",
+      "descriptionVi": "Sốt chua ngọt trái cây, nấu với dứa tươi, cam, ớt chuông và đậu Hà Lan.",
+      "allergens": [
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Gebackener Tofu",
+          "labelEn": "Fried tofu",
+          "labelVi": "Đậu phụ chiên",
+          "priceCents": 990,
+          "allergens": []
+        },
+        {
+          "id": "B",
+          "labelDe": "Hähnchenbrustfilet",
+          "labelEn": "Chicken breast fillet",
+          "labelVi": "Ức gà",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "C",
+          "labelDe": "Gebackenes Hähnchenbrustfilet",
+          "labelEn": "Breaded chicken breast fillet",
+          "labelVi": "Ức gà tẩm bột chiên",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "D",
+          "labelDe": "Gegrilltes Hähnchen-Brustfilet",
+          "labelEn": "Grilled chicken breast fillet",
+          "labelVi": "Ức gà nướng",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "E",
+          "labelDe": "Ente kross",
+          "labelEn": "Crispy duck",
+          "labelVi": "Vịt quay giòn",
+          "priceCents": 1390,
+          "allergens": []
+        },
+        {
+          "id": "G",
+          "labelDe": "Garnelen",
+          "labelEn": "Prawns",
+          "labelVi": "Tôm",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "R",
+          "labelDe": "Marinierter Rindfleisch",
+          "labelEn": "Marinated beef",
+          "labelVi": "Bò ướp",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "H",
+          "labelDe": "Gegrillter Lachs",
+          "labelEn": "Grilled salmon",
+          "labelVi": "Cá hồi nướng",
+          "priceCents": 1490,
+          "allergens": []
+        },
+        {
+          "id": "I",
+          "labelDe": "Gebackener Seitan mit Sesam",
+          "labelEn": "Breaded seitan with sesame",
+          "labelVi": "Seitan chiên mè",
+          "priceCents": 1290,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "77",
+      "categoryId": "nudelsuppen",
+      "nameDe": "Phở",
+      "nameEn": "Pho",
+      "nameVi": "Phở",
+      "descriptionDe": "Traditionelle vietnamesische Suppe mit Bandnudeln, frischem Ingwer und Kräutern.",
+      "descriptionEn": "Traditional Vietnamese soup with rice noodles, fresh ginger and herbs.",
+      "descriptionVi": "Súp Việt Nam truyền thống với bánh phở, gừng tươi và rau thơm.",
+      "allergens": [
+        "B",
+        "F"
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Gebackener Tofu",
+          "labelEn": "Fried tofu",
+          "labelVi": "Đậu phụ chiên",
+          "priceCents": 990,
+          "allergens": []
+        },
+        {
+          "id": "B",
+          "labelDe": "Hähnchenbrustfilet",
+          "labelEn": "Chicken breast fillet",
+          "labelVi": "Ức gà",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "C",
+          "labelDe": "Marinierter Rindfleisch",
+          "labelEn": "Marinated beef",
+          "labelVi": "Bò ướp",
+          "priceCents": 1290,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "78",
+      "categoryId": "nudelsuppen",
+      "nameDe": "Japanische Nudelsuppe",
+      "nameEn": "Japanese Noodle Soup",
+      "nameVi": "Súp mì Nhật",
+      "descriptionDe": "Japanische Nudeln, Hühnerbrühe, Gemüse und Kräuter.",
+      "descriptionEn": "Japanese noodles, chicken broth, vegetables and herbs.",
+      "descriptionVi": "Mì Nhật, nước dùng gà, rau củ và rau thơm.",
+      "allergens": [
+        "B",
+        "G"
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Gebackener Tofu",
+          "labelEn": "Fried tofu",
+          "labelVi": "Đậu phụ chiên",
+          "priceCents": 990,
+          "allergens": []
+        },
+        {
+          "id": "B",
+          "labelDe": "Hähnchenbrustfilet",
+          "labelEn": "Chicken breast fillet",
+          "labelVi": "Ức gà",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "C",
+          "labelDe": "Gebackenes Hähnchenbrustfilet",
+          "labelEn": "Breaded chicken breast fillet",
+          "labelVi": "Ức gà tẩm bột chiên",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "D",
+          "labelDe": "Gegrilltes Hähnchen-Brustfilet",
+          "labelEn": "Grilled chicken breast fillet",
+          "labelVi": "Ức gà nướng",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "E",
+          "labelDe": "Ente kross",
+          "labelEn": "Crispy duck",
+          "labelVi": "Vịt quay giòn",
+          "priceCents": 1390,
+          "allergens": []
+        },
+        {
+          "id": "G",
+          "labelDe": "Garnelen",
+          "labelEn": "Prawns",
+          "labelVi": "Tôm",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "R",
+          "labelDe": "Marinierter Rindfleisch",
+          "labelEn": "Marinated beef",
+          "labelVi": "Bò ướp",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "H",
+          "labelDe": "Gegrillter Lachs",
+          "labelEn": "Grilled salmon",
+          "labelVi": "Cá hồi nướng",
+          "priceCents": 1490,
+          "allergens": []
+        },
+        {
+          "id": "I",
+          "labelDe": "Gebackener Seitan mit Sesam",
+          "labelEn": "Breaded seitan with sesame",
+          "labelVi": "Seitan chiên mè",
+          "priceCents": 1290,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "79",
+      "categoryId": "nudelsalate",
+      "nameDe": "Pho Tron",
+      "nameEn": "Pho Tron",
+      "nameVi": "Phở trộn",
+      "descriptionDe": "Reisbandnudeln in Kokosmilch, rotem Curry, Salat, Erdnüssen, Röstzwiebeln und Kräutern.",
+      "descriptionEn": "Rice noodles in coconut milk with red curry, salad, peanuts, crispy fried onions and herbs.",
+      "descriptionVi": "Bánh phở với nước cốt dừa, cà ri đỏ, rau sống, đậu phộng, hành phi và rau thơm.",
+      "allergens": [
+        "A",
+        "B"
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Gebackener Tofu",
+          "labelEn": "Fried tofu",
+          "labelVi": "Đậu phụ chiên",
+          "priceCents": 990,
+          "allergens": []
+        },
+        {
+          "id": "B",
+          "labelDe": "Hähnchenbrustfilet",
+          "labelEn": "Chicken breast fillet",
+          "labelVi": "Ức gà",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "C",
+          "labelDe": "Gebackenes Hähnchenbrustfilet",
+          "labelEn": "Breaded chicken breast fillet",
+          "labelVi": "Ức gà tẩm bột chiên",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "D",
+          "labelDe": "Gegrilltes Hähnchen-Brustfilet",
+          "labelEn": "Grilled chicken breast fillet",
+          "labelVi": "Ức gà nướng",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "E",
+          "labelDe": "Ente kross",
+          "labelEn": "Crispy duck",
+          "labelVi": "Vịt quay giòn",
+          "priceCents": 1390,
+          "allergens": []
+        },
+        {
+          "id": "G",
+          "labelDe": "Garnelen",
+          "labelEn": "Prawns",
+          "labelVi": "Tôm",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "R",
+          "labelDe": "Marinierter Rindfleisch",
+          "labelEn": "Marinated beef",
+          "labelVi": "Bò ướp",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "H",
+          "labelDe": "Gegrillter Lachs",
+          "labelEn": "Grilled salmon",
+          "labelVi": "Cá hồi nướng",
+          "priceCents": 1490,
+          "allergens": []
+        },
+        {
+          "id": "I",
+          "labelDe": "Gebackener Seitan mit Sesam",
+          "labelEn": "Breaded seitan with sesame",
+          "labelVi": "Seitan chiên mè",
+          "priceCents": 1290,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "80",
+      "categoryId": "nudelsalate",
+      "nameDe": "Udon Coco",
+      "nameEn": "Udon Coco",
+      "nameVi": "Udon cốt dừa",
+      "descriptionDe": "Japanische Nudeln in Kokosmilch, Masaman-Curry, Salat, Erdnüssen, Röstzwiebeln und Kräutern.",
+      "descriptionEn": "Japanese udon noodles in coconut milk with massaman curry, salad, peanuts, crispy fried onions and herbs.",
+      "descriptionVi": "Mì udon Nhật trong nước cốt dừa, cà ri masaman, rau sống, đậu phộng, hành phi và rau thơm.",
+      "allergens": [
+        "D",
+        "N"
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Gebackener Tofu",
+          "labelEn": "Fried tofu",
+          "labelVi": "Đậu phụ chiên",
+          "priceCents": 990,
+          "allergens": []
+        },
+        {
+          "id": "B",
+          "labelDe": "Hähnchenbrustfilet",
+          "labelEn": "Chicken breast fillet",
+          "labelVi": "Ức gà",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "C",
+          "labelDe": "Gebackenes Hähnchenbrustfilet",
+          "labelEn": "Breaded chicken breast fillet",
+          "labelVi": "Ức gà tẩm bột chiên",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "D",
+          "labelDe": "Gegrilltes Hähnchen-Brustfilet",
+          "labelEn": "Grilled chicken breast fillet",
+          "labelVi": "Ức gà nướng",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "E",
+          "labelDe": "Ente kross",
+          "labelEn": "Crispy duck",
+          "labelVi": "Vịt quay giòn",
+          "priceCents": 1390,
+          "allergens": []
+        },
+        {
+          "id": "G",
+          "labelDe": "Garnelen",
+          "labelEn": "Prawns",
+          "labelVi": "Tôm",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "R",
+          "labelDe": "Marinierter Rindfleisch",
+          "labelEn": "Marinated beef",
+          "labelVi": "Bò ướp",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "H",
+          "labelDe": "Gegrillter Lachs",
+          "labelEn": "Grilled salmon",
+          "labelVi": "Cá hồi nướng",
+          "priceCents": 1490,
+          "allergens": []
+        },
+        {
+          "id": "I",
+          "labelDe": "Gebackener Seitan mit Sesam",
+          "labelEn": "Breaded seitan with sesame",
+          "labelVi": "Seitan chiên mè",
+          "priceCents": 1290,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "81",
+      "categoryId": "nudelsalate",
+      "nameDe": "Bún Bò Nam Bộ",
+      "nameEn": "Bun Bo Nam Bo",
+      "nameVi": "Bún bò Nam Bộ",
+      "descriptionDe": "Typisch süd-vietnamesische Esskultur mit dünnen Reisbandnudeln, frischem Salat, Röstzwiebeln, Kräutern und hausgemachtem Limetten-Dressing.",
+      "descriptionEn": "A southern Vietnamese classic with thin rice noodles, fresh salad, crispy fried onions, herbs and homemade lime dressing.",
+      "descriptionVi": "Món đặc trưng miền Nam với bún sợi nhỏ, rau sống, hành phi, rau thơm và sốt chanh tự làm.",
+      "allergens": [
+        "E",
+        "H",
+        "N",
+        "I"
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Gebackener Tofu",
+          "labelEn": "Fried tofu",
+          "labelVi": "Đậu phụ chiên",
+          "priceCents": 990,
+          "allergens": []
+        },
+        {
+          "id": "B",
+          "labelDe": "Hähnchenbrustfilet",
+          "labelEn": "Chicken breast fillet",
+          "labelVi": "Ức gà",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "C",
+          "labelDe": "Marinierter Rindfleisch",
+          "labelEn": "Marinated beef",
+          "labelVi": "Bò ướp",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "D",
+          "labelDe": "Nem Ha Noi (3 Stk.)",
+          "labelEn": "Nem Ha Noi (3 pcs)",
+          "labelVi": "Nem Hà Nội (3 cuốn)",
+          "priceCents": 1190,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "82",
+      "categoryId": "gebratene-nudeln",
+      "nameDe": "Udon Yaki",
+      "nameEn": "Udon Yaki",
+      "nameVi": "Udon xào",
+      "descriptionDe": "Udon-Nudeln im heißen Wok mit Ei und frischem Gemüse gebraten, verfeinert mit vietnamesischen Kräutern, Erdnüssen und Röstzwiebeln.",
+      "descriptionEn": "Udon noodles stir-fried in a hot wok with egg and fresh vegetables, refined with Vietnamese herbs, peanuts and crispy fried onions.",
+      "descriptionVi": "Mì udon xào trong chảo nóng với trứng và rau củ tươi, thêm rau thơm Việt, đậu phộng và hành phi.",
+      "allergens": [
+        "A",
+        "F"
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Gebackener Tofu",
+          "labelEn": "Fried tofu",
+          "labelVi": "Đậu phụ chiên",
+          "priceCents": 990,
+          "allergens": []
+        },
+        {
+          "id": "B",
+          "labelDe": "Hähnchenbrustfilet",
+          "labelEn": "Chicken breast fillet",
+          "labelVi": "Ức gà",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "C",
+          "labelDe": "Gebackenes Hähnchenbrustfilet",
+          "labelEn": "Breaded chicken breast fillet",
+          "labelVi": "Ức gà tẩm bột chiên",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "D",
+          "labelDe": "Gegrilltes Hähnchen-Brustfilet",
+          "labelEn": "Grilled chicken breast fillet",
+          "labelVi": "Ức gà nướng",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "E",
+          "labelDe": "Ente kross",
+          "labelEn": "Crispy duck",
+          "labelVi": "Vịt quay giòn",
+          "priceCents": 1390,
+          "allergens": []
+        },
+        {
+          "id": "G",
+          "labelDe": "Garnelen",
+          "labelEn": "Prawns",
+          "labelVi": "Tôm",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "R",
+          "labelDe": "Marinierter Rindfleisch",
+          "labelEn": "Marinated beef",
+          "labelVi": "Bò ướp",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "H",
+          "labelDe": "Gegrillter Lachs",
+          "labelEn": "Grilled salmon",
+          "labelVi": "Cá hồi nướng",
+          "priceCents": 1490,
+          "allergens": []
+        },
+        {
+          "id": "I",
+          "labelDe": "Gebackener Seitan mit Sesam",
+          "labelEn": "Breaded seitan with sesame",
+          "labelVi": "Seitan chiên mè",
+          "priceCents": 1290,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "83",
+      "categoryId": "gebratene-nudeln",
+      "nameDe": "Pho Xao",
+      "nameEn": "Pho Xao",
+      "nameVi": "Phở xào",
+      "descriptionDe": "Gebratene Reisbandnudeln mit Ei, Pak Choi, Porree, Möhren, Sojasprossen und Tamarindensoße, verfeinert mit Röstzwiebeln und Erdnüssen.",
+      "descriptionEn": "Stir-fried rice noodles with egg, pak choi, leek, carrots, bean sprouts and tamarind sauce, refined with crispy fried onions and peanuts.",
+      "descriptionVi": "Bánh phở xào với trứng, cải thìa, tỏi tây, cà rốt, giá đỗ và sốt me, thêm hành phi và đậu phộng.",
+      "allergens": [
+        "C",
+        "N"
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Gebackener Tofu",
+          "labelEn": "Fried tofu",
+          "labelVi": "Đậu phụ chiên",
+          "priceCents": 990,
+          "allergens": []
+        },
+        {
+          "id": "B",
+          "labelDe": "Hähnchenbrustfilet",
+          "labelEn": "Chicken breast fillet",
+          "labelVi": "Ức gà",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "C",
+          "labelDe": "Gebackenes Hähnchenbrustfilet",
+          "labelEn": "Breaded chicken breast fillet",
+          "labelVi": "Ức gà tẩm bột chiên",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "D",
+          "labelDe": "Gegrilltes Hähnchen-Brustfilet",
+          "labelEn": "Grilled chicken breast fillet",
+          "labelVi": "Ức gà nướng",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "E",
+          "labelDe": "Ente kross",
+          "labelEn": "Crispy duck",
+          "labelVi": "Vịt quay giòn",
+          "priceCents": 1390,
+          "allergens": []
+        },
+        {
+          "id": "G",
+          "labelDe": "Garnelen",
+          "labelEn": "Prawns",
+          "labelVi": "Tôm",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "R",
+          "labelDe": "Marinierter Rindfleisch",
+          "labelEn": "Marinated beef",
+          "labelVi": "Bò ướp",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "H",
+          "labelDe": "Gegrillter Lachs",
+          "labelEn": "Grilled salmon",
+          "labelVi": "Cá hồi nướng",
+          "priceCents": 1490,
+          "allergens": []
+        },
+        {
+          "id": "I",
+          "labelDe": "Gebackener Seitan mit Sesam",
+          "labelEn": "Breaded seitan with sesame",
+          "labelVi": "Seitan chiên mè",
+          "priceCents": 1290,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "84",
+      "categoryId": "gebratene-nudeln",
+      "nameDe": "Gebratene Nudeln",
+      "nameEn": "Fried Noodles",
+      "nameVi": "Mì xào",
+      "descriptionDe": "Gebratene Eiernudeln (Weizen) mit Ei, Porree, Chinakohl, Möhren und Sojasprossen.",
+      "descriptionEn": "Stir-fried egg noodles (wheat) with egg, leek, Chinese cabbage, carrots and bean sprouts.",
+      "descriptionVi": "Mì trứng xào (lúa mì) với trứng, tỏi tây, cải thảo, cà rốt và giá đỗ.",
+      "allergens": [
+        "C",
+        "N"
+      ],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Gebackener Tofu",
+          "labelEn": "Fried tofu",
+          "labelVi": "Đậu phụ chiên",
+          "priceCents": 990,
+          "allergens": []
+        },
+        {
+          "id": "B",
+          "labelDe": "Hähnchenbrustfilet",
+          "labelEn": "Chicken breast fillet",
+          "labelVi": "Ức gà",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "C",
+          "labelDe": "Gebackenes Hähnchenbrustfilet",
+          "labelEn": "Breaded chicken breast fillet",
+          "labelVi": "Ức gà tẩm bột chiên",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "D",
+          "labelDe": "Gegrilltes Hähnchen-Brustfilet",
+          "labelEn": "Grilled chicken breast fillet",
+          "labelVi": "Ức gà nướng",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "E",
+          "labelDe": "Ente kross",
+          "labelEn": "Crispy duck",
+          "labelVi": "Vịt quay giòn",
+          "priceCents": 1390,
+          "allergens": []
+        },
+        {
+          "id": "G",
+          "labelDe": "Garnelen",
+          "labelEn": "Prawns",
+          "labelVi": "Tôm",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "R",
+          "labelDe": "Marinierter Rindfleisch",
+          "labelEn": "Marinated beef",
+          "labelVi": "Bò ướp",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "H",
+          "labelDe": "Gegrillter Lachs",
+          "labelEn": "Grilled salmon",
+          "labelVi": "Cá hồi nướng",
+          "priceCents": 1490,
+          "allergens": []
+        },
+        {
+          "id": "I",
+          "labelDe": "Gebackener Seitan mit Sesam",
+          "labelEn": "Breaded seitan with sesame",
+          "labelVi": "Seitan chiên mè",
+          "priceCents": 1290,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "86",
+      "categoryId": "gebratener-reis",
+      "nameDe": "Com Rang",
+      "nameEn": "Com Rang",
+      "nameVi": "Cơm rang",
+      "descriptionDe": "Gebratener Reis mit Eier-Omelette, frischem Gemüse, Erbsen, Bohnen, Karotten, Mais und Zwiebeln.",
+      "descriptionEn": "Fried rice with egg omelette, fresh vegetables, peas, beans, carrots, corn and onions.",
+      "descriptionVi": "Cơm chiên với trứng ốp la, rau củ tươi, đậu Hà Lan, đậu, cà rốt, bắp và hành.",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "A",
+          "labelDe": "Gebackener Tofu",
+          "labelEn": "Fried tofu",
+          "labelVi": "Đậu phụ chiên",
+          "priceCents": 990,
+          "allergens": []
+        },
+        {
+          "id": "B",
+          "labelDe": "Hähnchenbrustfilet",
+          "labelEn": "Chicken breast fillet",
+          "labelVi": "Ức gà",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "C",
+          "labelDe": "Gebackenes Hähnchenbrustfilet",
+          "labelEn": "Breaded chicken breast fillet",
+          "labelVi": "Ức gà tẩm bột chiên",
+          "priceCents": 1190,
+          "allergens": []
+        },
+        {
+          "id": "D",
+          "labelDe": "Gegrilltes Hähnchen-Brustfilet",
+          "labelEn": "Grilled chicken breast fillet",
+          "labelVi": "Ức gà nướng",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "E",
+          "labelDe": "Ente kross",
+          "labelEn": "Crispy duck",
+          "labelVi": "Vịt quay giòn",
+          "priceCents": 1390,
+          "allergens": []
+        },
+        {
+          "id": "G",
+          "labelDe": "Garnelen",
+          "labelEn": "Prawns",
+          "labelVi": "Tôm",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "R",
+          "labelDe": "Marinierter Rindfleisch",
+          "labelEn": "Marinated beef",
+          "labelVi": "Bò ướp",
+          "priceCents": 1290,
+          "allergens": []
+        },
+        {
+          "id": "H",
+          "labelDe": "Gegrillter Lachs",
+          "labelEn": "Grilled salmon",
+          "labelVi": "Cá hồi nướng",
+          "priceCents": 1490,
+          "allergens": []
+        },
+        {
+          "id": "I",
+          "labelDe": "Gebackener Seitan mit Sesam",
+          "labelEn": "Breaded seitan with sesame",
+          "labelVi": "Seitan chiên mè",
+          "priceCents": 1290,
+          "allergens": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2704 @@
+{
+  "categories": [
+    {
+      "id": "sushi-menus",
+      "nameDe": "Sushi Menüs",
+      "nameEn": "Sushi Menus",
+      "nameVi": "Set sushi",
+      "order": 1,
+      "group": "sushi"
+    },
+    {
+      "id": "maki",
+      "nameDe": "Maki",
+      "nameEn": "Maki",
+      "nameVi": "Maki",
+      "order": 2,
+      "group": "sushi"
+    },
+    {
+      "id": "inside-out",
+      "nameDe": "Inside Out",
+      "nameEn": "Inside Out",
+      "nameVi": "Sushi cuộn ngược",
+      "order": 3,
+      "group": "sushi"
+    },
+    {
+      "id": "crunchy-inside-out",
+      "nameDe": "Crunchy Inside Out",
+      "nameEn": "Crunchy Inside Out",
+      "nameVi": "Sushi cuộn ngược giòn",
+      "order": 4,
+      "group": "sushi"
+    },
+    {
+      "id": "sashimi",
+      "nameDe": "Sashimi",
+      "nameEn": "Sashimi",
+      "nameVi": "Sashimi",
+      "order": 5,
+      "group": "sushi"
+    },
+    {
+      "id": "nigiri",
+      "nameDe": "Nigiri",
+      "nameEn": "Nigiri",
+      "nameVi": "Nigiri",
+      "order": 6,
+      "group": "sushi"
+    },
+    {
+      "id": "panierte-big",
+      "nameDe": "Panierte Big Rolls",
+      "nameEn": "Breaded Big Rolls",
+      "nameVi": "Cuộn lớn tẩm bột chiên",
+      "order": 7,
+      "group": "sushi"
+    },
+    {
+      "id": "panierte-mini",
+      "nameDe": "Panierte Mini Rolls",
+      "nameEn": "Breaded Mini Rolls",
+      "nameVi": "Cuộn nhỏ tẩm bột chiên",
+      "order": 8,
+      "group": "sushi"
+    },
+    {
+      "id": "special-rolls",
+      "nameDe": "Special Rolls",
+      "nameEn": "Special Rolls",
+      "nameVi": "Cuộn đặc biệt",
+      "order": 9,
+      "group": "sushi"
+    },
+    {
+      "id": "fire-special-nigiri",
+      "nameDe": "Fire Special Nigiri",
+      "nameEn": "Fire Special Nigiri",
+      "nameVi": "Nigiri đặc biệt nướng lửa",
+      "order": 10,
+      "group": "sushi"
+    }
+  ],
+  "items": [
+    {
+      "id": "S1",
+      "categoryId": "sushi-menus",
+      "nameDe": "Menü 1",
+      "nameEn": "Menu 1",
+      "nameVi": "Set 1",
+      "descriptionDe": "8 Kappa Maki, 8 Kamayo Maki, 8 Avocado Maki, 2 Nigiri, 1 Avocado, 1 Shiitake",
+      "descriptionEn": "8 Kappa Maki, 8 Kamayo Maki, 8 Avocado Maki, 2 Nigiri, 1 avocado, 1 shiitake",
+      "descriptionVi": "8 Kappa Maki, 8 Kamayo Maki, 8 Avocado Maki, 2 Nigiri, 1 bơ, 1 nấm hương",
+      "allergens": [
+        "A",
+        "D",
+        "F"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 990,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "categoryId": "sushi-menus",
+      "nameDe": "Menü 2",
+      "nameEn": "Menu 2",
+      "nameVi": "Set 2",
+      "descriptionDe": "8 Oshinko Maki, 8 Avocado Rollen, 2 Nigiri, 1 Shiitake, 1 Inari",
+      "descriptionEn": "8 Oshinko Maki, 8 avocado rolls, 2 Nigiri, 1 shiitake, 1 inari",
+      "descriptionVi": "8 Oshinko Maki, 8 cuộn bơ, 2 Nigiri, 1 nấm hương, 1 inari",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1150,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "categoryId": "sushi-menus",
+      "nameDe": "Menü 3",
+      "nameEn": "Menu 3",
+      "nameVi": "Set 3",
+      "descriptionDe": "1 Miso, 8 Paprika Maki, 8 Veggie I-O, 3 Nigiri, 1 Kampyo, 1 Avocado, 1 Shiitake",
+      "descriptionEn": "1 miso soup, 8 Paprika Maki, 8 Veggie Inside Out, 3 Nigiri, 1 kampyo, 1 avocado, 1 shiitake",
+      "descriptionVi": "1 súp miso, 8 Paprika Maki, 8 Veggie Inside Out, 3 Nigiri, 1 kampyo, 1 bơ, 1 nấm hương",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1490,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "categoryId": "sushi-menus",
+      "nameDe": "Menü 4",
+      "nameEn": "Menu 4",
+      "nameVi": "Set 4",
+      "descriptionDe": "8 Kali Maki, 8 Sake Maki, 2 Nigiri: Sake",
+      "descriptionEn": "8 Kali Maki, 8 Sake Maki, 2 Nigiri: sake",
+      "descriptionVi": "8 Kali Maki, 8 Sake Maki, 2 Nigiri: cá hồi",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1090,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "categoryId": "sushi-menus",
+      "nameDe": "Menü 5",
+      "nameEn": "Menu 5",
+      "nameVi": "Set 5",
+      "descriptionDe": "8 Sake Maki, 4 Kali I-O, 1 Maguro Nigiri, 1 Sake Nigiri",
+      "descriptionEn": "8 Sake Maki, 4 Kali Inside Out, 1 Maguro Nigiri, 1 Sake Nigiri",
+      "descriptionVi": "8 Sake Maki, 4 Kali Inside Out, 1 Nigiri cá ngừ, 1 Nigiri cá hồi",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1190,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "categoryId": "sushi-menus",
+      "nameDe": "Menü 6",
+      "nameEn": "Menu 6",
+      "nameVi": "Set 6",
+      "descriptionDe": "8 Sake Roll, 8 Ebi Maki, 2 Nigiri: Sake, Maguro",
+      "descriptionEn": "8 Sake Roll, 8 Ebi Maki, 2 Nigiri: sake, maguro",
+      "descriptionVi": "8 Sake Roll, 8 Ebi Maki, 2 Nigiri: cá hồi, cá ngừ",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1390,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "categoryId": "sushi-menus",
+      "nameDe": "Nigiri Menü",
+      "nameEn": "Nigiri Menu",
+      "nameVi": "Set Nigiri",
+      "descriptionDe": "6 Nigiri: Sake, Maguro, Ebi, Ika, Avocado, Unagi",
+      "descriptionEn": "6 Nigiri: sake, maguro, ebi, ika, avocado, unagi",
+      "descriptionVi": "6 Nigiri: cá hồi, cá ngừ, tôm, mực, bơ, lươn",
+      "allergens": [
+        "B"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1490,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "categoryId": "sushi-menus",
+      "nameDe": "Philadelphia Menü",
+      "nameEn": "Philadelphia Menu",
+      "nameVi": "Set Philadelphia",
+      "descriptionDe": "8 Philadelphia I-O, 8 Sake Avocado Maki, 2 Ebi Nigiri & 2 Sake Nigiri",
+      "descriptionEn": "8 Philadelphia Inside Out, 8 Sake Avocado Maki, 2 Ebi Nigiri & 2 Sake Nigiri",
+      "descriptionVi": "8 Philadelphia Inside Out, 8 Sake Avocado Maki, 2 Nigiri tôm & 2 Nigiri cá hồi",
+      "allergens": [
+        "A",
+        "B",
+        "D",
+        "G",
+        "K",
+        "F"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1790,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "S9",
+      "categoryId": "sushi-menus",
+      "nameDe": "Aiko Menü",
+      "nameEn": "Aiko Menu",
+      "nameVi": "Set Aiko",
+      "descriptionDe": "6 Aiko Rollen, 8 Sake Avocado Maki, 2 Maguro Nigiri & 2 Sake Nigiri",
+      "descriptionEn": "6 Aiko rolls, 8 Sake Avocado Maki, 2 Maguro Nigiri & 2 Sake Nigiri",
+      "descriptionVi": "6 cuộn Aiko, 8 Sake Avocado Maki, 2 Nigiri cá ngừ & 2 Nigiri cá hồi",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1890,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "categoryId": "sushi-menus",
+      "nameDe": "Tuna Menü",
+      "nameEn": "Tuna Menu",
+      "nameVi": "Set cá ngừ",
+      "descriptionDe": "8 Maguro Crunchy, 8 Sake Avocado Maki, 2 Maguro Nigiri, 2 Lachs Nigiri",
+      "descriptionEn": "8 Maguro Crunchy, 8 Sake Avocado Maki, 2 Maguro Nigiri, 2 salmon nigiri",
+      "descriptionVi": "8 Maguro Crunchy, 8 Sake Avocado Maki, 2 Nigiri cá ngừ, 2 Nigiri cá hồi",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1790,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "categoryId": "sushi-menus",
+      "nameDe": "Tori Menü",
+      "nameEn": "Tori Menu",
+      "nameVi": "Set Tori",
+      "descriptionDe": "6 Yakitori Big Rolls, 2 Tori Maki, 8 Tori I-O",
+      "descriptionEn": "6 Yakitori Big Rolls, 2 Tori Maki, 8 Tori Inside Out",
+      "descriptionVi": "6 Yakitori Big Rolls, 2 Tori Maki, 8 Tori Inside Out",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1590,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "categoryId": "sushi-menus",
+      "nameDe": "Deluxe Menü (Für 2 Personen)",
+      "nameEn": "Deluxe Menu (for 2 people)",
+      "nameVi": "Set Deluxe (cho 2 người)",
+      "descriptionDe": "8 Sake Maki, 8 California Maki, 8 Sake I-O, 8 Sake Rolls, 8 Ebi Rolls, 2 Nigiri Sake, 2 Nigiri Sake, 2 Nigiri Maguro",
+      "descriptionEn": "8 Sake Maki, 8 California Maki, 8 Sake Inside Out, 8 Sake Rolls, 8 Ebi Rolls, 2 Nigiri Sake, 2 Nigiri Sake, 2 Nigiri Maguro",
+      "descriptionVi": "8 Sake Maki, 8 California Maki, 8 Sake Inside Out, 8 Sake Rolls, 8 Ebi Rolls, 2 Nigiri cá hồi, 2 Nigiri cá hồi, 2 Nigiri cá ngừ",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 3200,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "categoryId": "sushi-menus",
+      "nameDe": "Deluxe Menü 3S",
+      "nameEn": "Deluxe Menu 3S",
+      "nameVi": "Set Deluxe 3S",
+      "descriptionDe": "8 Ebi Tempura I-O, 8 Sake I-O, 6 Sake Sashimi, 6 3S Rollen, 8 California Maki, 8 Sake Maki, 1 Sake Nigiri, 1 Maguro Nigiri & 1 Ebi Nigiri",
+      "descriptionEn": "8 Ebi Tempura Inside Out, 8 Sake Inside Out, 6 Sake Sashimi, 6 3S rolls, 8 California Maki, 8 Sake Maki, 1 Sake Nigiri, 1 Maguro Nigiri & 1 Ebi Nigiri",
+      "descriptionVi": "8 Ebi Tempura Inside Out, 8 Sake Inside Out, 6 Sashimi cá hồi, 6 cuộn 3S, 8 California Maki, 8 Sake Maki, 1 Nigiri cá hồi, 1 Nigiri cá ngừ & 1 Nigiri tôm",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 4500,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "categoryId": "maki",
+      "nameDe": "Sake",
+      "nameEn": "Sake",
+      "nameVi": "Sake",
+      "descriptionDe": "Lachs",
+      "descriptionEn": "Salmon",
+      "descriptionVi": "Cá hồi",
+      "allergens": [
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 420,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "categoryId": "maki",
+      "nameDe": "Sake Avocado",
+      "nameEn": "Sake Avocado",
+      "nameVi": "Sake Avocado",
+      "descriptionDe": "Lachs, Avocado",
+      "descriptionEn": "Salmon, avocado",
+      "descriptionVi": "Cá hồi, bơ",
+      "allergens": [
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 450,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "categoryId": "maki",
+      "nameDe": "Sake Kappa",
+      "nameEn": "Sake Kappa",
+      "nameVi": "Sake Kappa",
+      "descriptionDe": "Lachs, Gurke",
+      "descriptionEn": "Salmon, cucumber",
+      "descriptionVi": "Cá hồi, dưa chuột",
+      "allergens": [
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 450,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "categoryId": "maki",
+      "nameDe": "Tekka",
+      "nameEn": "Tekka",
+      "nameVi": "Tekka",
+      "descriptionDe": "Thunfisch",
+      "descriptionEn": "Tuna",
+      "descriptionVi": "Cá ngừ",
+      "allergens": [
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 450,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "categoryId": "maki",
+      "nameDe": "Spicy Tuna",
+      "nameEn": "Spicy Tuna",
+      "nameVi": "Spicy Tuna",
+      "descriptionDe": "Thunfisch, Lauch, Chili",
+      "descriptionEn": "Tuna, leek, chili",
+      "descriptionVi": "Cá ngừ, tỏi tây, ớt",
+      "allergens": [
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 480,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "categoryId": "maki",
+      "nameDe": "Ebi",
+      "nameEn": "Ebi",
+      "nameVi": "Ebi",
+      "descriptionDe": "Garnelen",
+      "descriptionEn": "Shrimp",
+      "descriptionVi": "Tôm",
+      "allergens": [
+        "B"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 420,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M7",
+      "categoryId": "maki",
+      "nameDe": "Ebi Avocado",
+      "nameEn": "Ebi Avocado",
+      "nameVi": "Ebi Avocado",
+      "descriptionDe": "Garnelen, Avocado",
+      "descriptionEn": "Shrimp, avocado",
+      "descriptionVi": "Tôm, bơ",
+      "allergens": [
+        "B"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 450,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M8",
+      "categoryId": "maki",
+      "nameDe": "California",
+      "nameEn": "California",
+      "nameVi": "California",
+      "descriptionDe": "Surimi, Avocado",
+      "descriptionEn": "Surimi, avocado",
+      "descriptionVi": "Surimi, bơ",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 390,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M9",
+      "categoryId": "maki",
+      "nameDe": "Salmon Skin",
+      "nameEn": "Salmon Skin",
+      "nameVi": "Salmon Skin",
+      "descriptionDe": "Gegrillte Lachshaut, Unagi Soße",
+      "descriptionEn": "Grilled salmon skin, unagi sauce",
+      "descriptionVi": "Da cá hồi nướng, sốt unagi",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 390,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "categoryId": "maki",
+      "nameDe": "Tuna Cooked",
+      "nameEn": "Tuna Cooked",
+      "nameVi": "Tuna Cooked",
+      "descriptionDe": "Gekochter Thunfisch, Mayo, Chili, Lauch",
+      "descriptionEn": "Cooked tuna, mayo, chili, leek",
+      "descriptionVi": "Cá ngừ nấu chín, sốt mayonnaise, ớt, tỏi tây",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 450,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "categoryId": "maki",
+      "nameDe": "Sake Cooked",
+      "nameEn": "Salmon Cooked",
+      "nameVi": "Cá hồi nấu chín",
+      "descriptionDe": "Gekochter Lachs, Mayo, Chili",
+      "descriptionEn": "Cooked salmon, mayo, chili",
+      "descriptionVi": "Cá hồi nấu chín, sốt mayonnaise, ớt",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 450,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "categoryId": "maki",
+      "nameDe": "Tori",
+      "nameEn": "Tori",
+      "nameVi": "Tori",
+      "descriptionDe": "Hähnchenstreifen",
+      "descriptionEn": "Chicken strips",
+      "descriptionVi": "Thịt gà cắt sợi",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 420,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M13",
+      "categoryId": "maki",
+      "nameDe": "Kappa",
+      "nameEn": "Kappa",
+      "nameVi": "Kappa",
+      "descriptionDe": "Gurke, Frischkäse",
+      "descriptionEn": "Cucumber, cream cheese",
+      "descriptionVi": "Dưa chuột, phô mai kem",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 390,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M14",
+      "categoryId": "maki",
+      "nameDe": "Avocado",
+      "nameEn": "Avocado",
+      "nameVi": "Avocado",
+      "descriptionDe": "Avocado",
+      "descriptionEn": "Avocado",
+      "descriptionVi": "Bơ",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 390,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M15",
+      "categoryId": "maki",
+      "nameDe": "Tamago",
+      "nameEn": "Tamago",
+      "nameVi": "Tamago",
+      "descriptionDe": "Japanisches Omelett",
+      "descriptionEn": "Japanese omelette",
+      "descriptionVi": "Trứng cuộn Nhật",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 390,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M16",
+      "categoryId": "maki",
+      "nameDe": "Unagi",
+      "nameEn": "Unagi",
+      "nameVi": "Unagi",
+      "descriptionDe": "Flussaal",
+      "descriptionEn": "Freshwater eel",
+      "descriptionVi": "Lươn nước ngọt",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 450,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M17",
+      "categoryId": "maki",
+      "nameDe": "Inari",
+      "nameEn": "Inari",
+      "nameVi": "Inari",
+      "descriptionDe": "Marinierter Tofu",
+      "descriptionEn": "Marinated tofu",
+      "descriptionVi": "Đậu hũ ướp",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 390,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M18",
+      "categoryId": "maki",
+      "nameDe": "Shiitake",
+      "nameEn": "Shiitake",
+      "nameVi": "Shiitake",
+      "descriptionDe": "Japanischer Pilz",
+      "descriptionEn": "Japanese mushroom",
+      "descriptionVi": "Nấm Nhật",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 390,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M19",
+      "categoryId": "maki",
+      "nameDe": "Kampyo",
+      "nameEn": "Kampyo",
+      "nameVi": "Kampyo",
+      "descriptionDe": "Kürbis",
+      "descriptionEn": "Pumpkin",
+      "descriptionVi": "Bí đỏ",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 390,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M20",
+      "categoryId": "maki",
+      "nameDe": "Rucola",
+      "nameEn": "Rucola",
+      "nameVi": "Rucola",
+      "descriptionDe": "Rucola, Frischkäse, Sesam",
+      "descriptionEn": "Arugula, cream cheese, sesame",
+      "descriptionVi": "Rau arugula, phô mai kem, mè",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 390,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "M21",
+      "categoryId": "maki",
+      "nameDe": "Paprika",
+      "nameEn": "Paprika",
+      "nameVi": "Paprika",
+      "descriptionDe": "Paprika",
+      "descriptionEn": "Bell pepper",
+      "descriptionVi": "Ớt chuông",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 390,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "U1",
+      "categoryId": "inside-out",
+      "nameDe": "Sake I-O",
+      "nameEn": "Sake I-O",
+      "nameVi": "Sake I-O",
+      "descriptionDe": "Lachs, Avocado - umgedrehte Maki mit Sesam und Fischrogen",
+      "descriptionEn": "Salmon, avocado - inside-out maki with sesame and fish roe",
+      "descriptionVi": "Cá hồi, bơ - maki cuộn ngược với mè và trứng cá",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "categoryId": "inside-out",
+      "nameDe": "Maguro I-O",
+      "nameEn": "Maguro I-O",
+      "nameVi": "Maguro I-O",
+      "descriptionDe": "Thunfisch, Gurke - umgedrehte Maki mit Sesam und Fischrogen",
+      "descriptionEn": "Tuna, cucumber - inside-out maki with sesame and fish roe",
+      "descriptionVi": "Cá ngừ, dưa chuột - maki cuộn ngược với mè và trứng cá",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 890,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "categoryId": "inside-out",
+      "nameDe": "Ebi I-O",
+      "nameEn": "Ebi I-O",
+      "nameVi": "Ebi I-O",
+      "descriptionDe": "Garnelen, Avocado - umgedrehte Maki mit Sesam und Fischrogen",
+      "descriptionEn": "Shrimp, avocado - inside-out maki with sesame and fish roe",
+      "descriptionVi": "Tôm, bơ - maki cuộn ngược với mè và trứng cá",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 850,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "U4",
+      "categoryId": "inside-out",
+      "nameDe": "Ebi Tempura I-O",
+      "nameEn": "Ebi Tempura I-O",
+      "nameVi": "Ebi Tempura I-O",
+      "descriptionDe": "Panierte Garnelen, Frischkäse, Gurke - umgedrehte Maki mit Sesam und Fischrogen",
+      "descriptionEn": "Breaded shrimp, cream cheese, cucumber - inside-out maki with sesame and fish roe",
+      "descriptionVi": "Tôm tẩm bột chiên, phô mai kem, dưa chuột - maki cuộn ngược với mè và trứng cá",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 890,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "U5",
+      "categoryId": "inside-out",
+      "nameDe": "Veggie I-O",
+      "nameEn": "Veggie I-O",
+      "nameVi": "Veggie I-O",
+      "descriptionDe": "Kürbis, Rettich, Avocado, Sesam - umgedrehte Maki mit Sesam",
+      "descriptionEn": "Pumpkin, radish, avocado, sesame - inside-out maki with sesame",
+      "descriptionVi": "Bí đỏ, củ cải, bơ, mè - maki cuộn ngược với mè",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 720,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "U6",
+      "categoryId": "inside-out",
+      "nameDe": "Rucola Kappa I-O",
+      "nameEn": "Rucola Kappa I-O",
+      "nameVi": "Rucola Kappa I-O",
+      "descriptionDe": "Rucola, Gurke, Frischkäse - umgedrehte Maki mit Sesam",
+      "descriptionEn": "Arugula, cucumber, cream cheese - inside-out maki with sesame",
+      "descriptionVi": "Rau arugula, dưa chuột, phô mai kem - maki cuộn ngược với mè",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 720,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "U7",
+      "categoryId": "inside-out",
+      "nameDe": "California I-O",
+      "nameEn": "California I-O",
+      "nameVi": "California I-O",
+      "descriptionDe": "Krebsfleischimitat, Avocado - umgedrehte Maki mit Sesam und Fischrogen",
+      "descriptionEn": "Imitation crab meat, avocado - inside-out maki with sesame and fish roe",
+      "descriptionVi": "Thịt cua mô phỏng, bơ - maki cuộn ngược với mè và trứng cá",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "U8",
+      "categoryId": "inside-out",
+      "nameDe": "Ebi Spicy I-O",
+      "nameEn": "Ebi Spicy I-O",
+      "nameVi": "Ebi Spicy I-O",
+      "descriptionDe": "Scharfe Garnelen, Gurke, Lauch - umgedrehte Maki mit Sesam und Fischrogen",
+      "descriptionEn": "Spicy shrimp, cucumber, leek - inside-out maki with sesame and fish roe",
+      "descriptionVi": "Tôm cay, dưa chuột, tỏi tây - maki cuộn ngược với mè và trứng cá",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 820,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "U9",
+      "categoryId": "inside-out",
+      "nameDe": "Sake Spicy I-O",
+      "nameEn": "Sake Spicy I-O",
+      "nameVi": "Sake Spicy I-O",
+      "descriptionDe": "Scharfer Lachs, Gurke, Lauch - umgedrehte Maki mit Sesam und Fischrogen",
+      "descriptionEn": "Spicy salmon, cucumber, leek - inside-out maki with sesame and fish roe",
+      "descriptionVi": "Cá hồi cay, dưa chuột, tỏi tây - maki cuộn ngược với mè và trứng cá",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 820,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "U10",
+      "categoryId": "inside-out",
+      "nameDe": "Salmon Skin I-O",
+      "nameEn": "Salmon Skin I-O",
+      "nameVi": "Salmon Skin I-O",
+      "descriptionDe": "Lachshaut, Gurke, Aal - umgedrehte Maki mit Sesam und Fischrogen",
+      "descriptionEn": "Salmon skin, cucumber, eel - inside-out maki with sesame and fish roe",
+      "descriptionVi": "Da cá hồi, dưa chuột, lươn - maki cuộn ngược với mè và trứng cá",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "U11",
+      "categoryId": "inside-out",
+      "nameDe": "Maguro Spicy I-O",
+      "nameEn": "Maguro Spicy I-O",
+      "nameVi": "Maguro Spicy I-O",
+      "descriptionDe": "Scharfer Thunfisch, Gurke, Lauch - umgedrehte Maki mit Sesam und Fischrogen",
+      "descriptionEn": "Spicy tuna, cucumber, leek - inside-out maki with sesame and fish roe",
+      "descriptionVi": "Cá ngừ cay, dưa chuột, tỏi tây - maki cuộn ngược với mè và trứng cá",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 890,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "U12",
+      "categoryId": "inside-out",
+      "nameDe": "Tamago I-O",
+      "nameEn": "Tamago I-O",
+      "nameVi": "Tamago I-O",
+      "descriptionDe": "Omelett, Avocado, Sesam - umgedrehte Maki mit Sesam",
+      "descriptionEn": "Omelette, avocado, sesame - inside-out maki with sesame",
+      "descriptionVi": "Trứng cuộn, bơ, mè - maki cuộn ngược với mè",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 720,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "U13",
+      "categoryId": "inside-out",
+      "nameDe": "Lachs Cooked I-O",
+      "nameEn": "Salmon Cooked I-O",
+      "nameVi": "Cá hồi nấu chín I-O",
+      "descriptionDe": "Gekochter Lachs, Mayo, Chili, Lauch, Gurke - umgedrehte Maki mit Sesam und Fischrogen",
+      "descriptionEn": "Cooked salmon, mayo, chili, leek, cucumber - inside-out maki with sesame and fish roe",
+      "descriptionVi": "Cá hồi nấu chín, sốt mayonnaise, ớt, tỏi tây, dưa chuột - maki cuộn ngược với mè và trứng cá",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 780,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "U14",
+      "categoryId": "inside-out",
+      "nameDe": "Tuna Cooked I-O",
+      "nameEn": "Tuna Cooked I-O",
+      "nameVi": "Cá ngừ nấu chín I-O",
+      "descriptionDe": "Gekochter Thunfisch, Mayo, Chili, Lauch, Gurke - umgedrehte Maki mit Sesam und Fischrogen",
+      "descriptionEn": "Cooked tuna, mayo, chili, leek, cucumber - inside-out maki with sesame and fish roe",
+      "descriptionVi": "Cá ngừ nấu chín, sốt mayonnaise, ớt, tỏi tây, dưa chuột - maki cuộn ngược với mè và trứng cá",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 780,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "U15",
+      "categoryId": "inside-out",
+      "nameDe": "Tori I-O",
+      "nameEn": "Tori I-O",
+      "nameVi": "Tori I-O",
+      "descriptionDe": "Mariniertes Hühnerfleisch, Gurke, Sesam, Frischkäse - umgedrehte Maki mit Sesam",
+      "descriptionEn": "Marinated chicken, cucumber, sesame, cream cheese - inside-out maki with sesame",
+      "descriptionVi": "Thịt gà ướp, dưa chuột, mè, phô mai kem - maki cuộn ngược với mè",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "U16",
+      "categoryId": "inside-out",
+      "nameDe": "Lachs Rucola I-O",
+      "nameEn": "Salmon Rucola I-O",
+      "nameVi": "Cá hồi Rucola I-O",
+      "descriptionDe": "Lachs, Frischkäse, Rucola, Sesam - umgedrehte Maki mit Sesam",
+      "descriptionEn": "Salmon, cream cheese, arugula, sesame - inside-out maki with sesame",
+      "descriptionVi": "Cá hồi, phô mai kem, rau arugula, mè - maki cuộn ngược với mè",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 820,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "categoryId": "crunchy-inside-out",
+      "nameDe": "Sake Crunchy",
+      "nameEn": "Sake Crunchy",
+      "nameVi": "Sake Crunchy",
+      "descriptionDe": "Lachs, Avocado, Frischkäse - umhüllt mit knusprigen Tempura-Flocken, Spezialsoße und Sesam",
+      "descriptionEn": "Salmon, avocado, cream cheese - coated in crispy tempura flakes, special sauce and sesame",
+      "descriptionVi": "Cá hồi, bơ, phô mai kem - phủ vụn tempura giòn, sốt đặc biệt và mè",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "categoryId": "crunchy-inside-out",
+      "nameDe": "Maguro Crunchy",
+      "nameEn": "Maguro Crunchy",
+      "nameVi": "Maguro Crunchy",
+      "descriptionDe": "Scharfer Thunfisch, Lauch, Gurke - umhüllt mit knusprigen Tempura-Flocken, Spezialsoße und Sesam",
+      "descriptionEn": "Spicy tuna, leek, cucumber - coated in crispy tempura flakes, special sauce and sesame",
+      "descriptionVi": "Cá ngừ cay, tỏi tây, dưa chuột - phủ vụn tempura giòn, sốt đặc biệt và mè",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 890,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "categoryId": "crunchy-inside-out",
+      "nameDe": "Ebi Crunchy",
+      "nameEn": "Ebi Crunchy",
+      "nameVi": "Ebi Crunchy",
+      "descriptionDe": "Scharfe Garnelen, Lauch, Gurke - umhüllt mit knusprigen Tempura-Flocken, Spezialsoße und Sesam",
+      "descriptionEn": "Spicy shrimp, leek, cucumber - coated in crispy tempura flakes, special sauce and sesame",
+      "descriptionVi": "Tôm cay, tỏi tây, dưa chuột - phủ vụn tempura giòn, sốt đặc biệt và mè",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 850,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "categoryId": "crunchy-inside-out",
+      "nameDe": "Skin Crunchy",
+      "nameEn": "Skin Crunchy",
+      "nameVi": "Skin Crunchy",
+      "descriptionDe": "Gegrillte Lachshaut, Gurke, Aal - umhüllt mit knusprigen Tempura-Flocken, Spezialsoße und Sesam",
+      "descriptionEn": "Grilled salmon skin, cucumber, eel - coated in crispy tempura flakes, special sauce and sesame",
+      "descriptionVi": "Da cá hồi nướng, dưa chuột, lươn - phủ vụn tempura giòn, sốt đặc biệt và mè",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "categoryId": "crunchy-inside-out",
+      "nameDe": "Salmon Tempura Crunchy",
+      "nameEn": "Salmon Tempura Crunchy",
+      "nameVi": "Salmon Tempura Crunchy",
+      "descriptionDe": "Panierter Lachs, Frischkäse - umhüllt mit knusprigen Tempura-Flocken, Spezialsoße und Sesam",
+      "descriptionEn": "Breaded salmon, cream cheese - coated in crispy tempura flakes, special sauce and sesame",
+      "descriptionVi": "Cá hồi tẩm bột chiên, phô mai kem - phủ vụn tempura giòn, sốt đặc biệt và mè",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 820,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "categoryId": "crunchy-inside-out",
+      "nameDe": "Tuna Crunchy",
+      "nameEn": "Tuna Crunchy",
+      "nameVi": "Tuna Crunchy",
+      "descriptionDe": "Gekochter scharfer Thunfisch, Mayo, Gurke - umhüllt mit knusprigen Tempura-Flocken, Spezialsoße und Sesam",
+      "descriptionEn": "Cooked spicy tuna, mayo, cucumber - coated in crispy tempura flakes, special sauce and sesame",
+      "descriptionVi": "Cá ngừ nấu chín cay, sốt mayonnaise, dưa chuột - phủ vụn tempura giòn, sốt đặc biệt và mè",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 820,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "C7",
+      "categoryId": "crunchy-inside-out",
+      "nameDe": "Tori Crunchy",
+      "nameEn": "Tori Crunchy",
+      "nameVi": "Tori Crunchy",
+      "descriptionDe": "Panierte Hühnerfleisch- und Frischkäserollen mit Gurke - umhüllt mit knusprigen Tempura-Flocken, Spezialsoße und Sesam",
+      "descriptionEn": "Breaded chicken and cream cheese rolls with cucumber - coated in crispy tempura flakes, special sauce and sesame",
+      "descriptionVi": "Cuộn gà và phô mai kem tẩm bột chiên với dưa chuột - phủ vụn tempura giòn, sốt đặc biệt và mè",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 820,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sa1",
+      "categoryId": "sashimi",
+      "nameDe": "Sake (6 Stk.)",
+      "nameEn": "Sake (6 pcs)",
+      "nameVi": "Sake (6 miếng)",
+      "descriptionDe": "Lachs",
+      "descriptionEn": "Salmon",
+      "descriptionVi": "Cá hồi",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "6 Stk.",
+          "labelEn": "6 pcs",
+          "labelVi": "6 miếng",
+          "priceCents": 1390,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sa2",
+      "categoryId": "sashimi",
+      "nameDe": "Maguro (6 Stk.)",
+      "nameEn": "Maguro (6 pcs)",
+      "nameVi": "Maguro (6 miếng)",
+      "descriptionDe": "Thunfisch",
+      "descriptionEn": "Tuna",
+      "descriptionVi": "Cá ngừ",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "6 Stk.",
+          "labelEn": "6 pcs",
+          "labelVi": "6 miếng",
+          "priceCents": 1490,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sa3",
+      "categoryId": "sashimi",
+      "nameDe": "Sake & Maguro",
+      "nameEn": "Sake & Maguro",
+      "nameVi": "Sake & Maguro",
+      "descriptionDe": "Lachs (5 Stk.) & Thunfisch (5 Stk.)",
+      "descriptionEn": "Salmon (5 pcs) & tuna (5 pcs)",
+      "descriptionVi": "Cá hồi (5 miếng) & cá ngừ (5 miếng)",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 1800,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sa4",
+      "categoryId": "sashimi",
+      "nameDe": "Sake Special",
+      "nameEn": "Sake Special",
+      "nameVi": "Sake Special",
+      "descriptionDe": "Angebratener Lachs mit Spezial-Soße",
+      "descriptionEn": "Seared salmon with special sauce",
+      "descriptionVi": "Cá hồi áp chảo với sốt đặc biệt",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "6 Stk.",
+          "labelEn": "6 pcs",
+          "labelVi": "6 miếng",
+          "priceCents": 1490,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sa5",
+      "categoryId": "sashimi",
+      "nameDe": "Maguro Special",
+      "nameEn": "Maguro Special",
+      "nameVi": "Maguro Special",
+      "descriptionDe": "Angebratener Thunfisch mit Spezial-Soße",
+      "descriptionEn": "Seared tuna with special sauce",
+      "descriptionVi": "Cá ngừ áp chảo với sốt đặc biệt",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "6 Stk.",
+          "labelEn": "6 pcs",
+          "labelVi": "6 miếng",
+          "priceCents": 1490,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "N1",
+      "categoryId": "nigiri",
+      "nameDe": "Sake",
+      "nameEn": "Sake",
+      "nameVi": "Sake",
+      "descriptionDe": "Lachs",
+      "descriptionEn": "Salmon",
+      "descriptionVi": "Cá hồi",
+      "allergens": [
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "2 Stk.",
+          "labelEn": "2 pcs",
+          "labelVi": "2 miếng",
+          "priceCents": 390,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "N2",
+      "categoryId": "nigiri",
+      "nameDe": "Maguro",
+      "nameEn": "Maguro",
+      "nameVi": "Maguro",
+      "descriptionDe": "Thunfisch",
+      "descriptionEn": "Tuna",
+      "descriptionVi": "Cá ngừ",
+      "allergens": [
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "2 Stk.",
+          "labelEn": "2 pcs",
+          "labelVi": "2 miếng",
+          "priceCents": 450,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "N3",
+      "categoryId": "nigiri",
+      "nameDe": "Amaebi",
+      "nameEn": "Amaebi",
+      "nameVi": "Amaebi",
+      "descriptionDe": "Süßwasser-Garnelen",
+      "descriptionEn": "Freshwater shrimp",
+      "descriptionVi": "Tôm nước ngọt",
+      "allergens": [
+        "B"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "2 Stk.",
+          "labelEn": "2 pcs",
+          "labelVi": "2 miếng",
+          "priceCents": 450,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "N4",
+      "categoryId": "nigiri",
+      "nameDe": "Ebi",
+      "nameEn": "Ebi",
+      "nameVi": "Ebi",
+      "descriptionDe": "Garnelen",
+      "descriptionEn": "Shrimp",
+      "descriptionVi": "Tôm",
+      "allergens": [
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "2 Stk.",
+          "labelEn": "2 pcs",
+          "labelVi": "2 miếng",
+          "priceCents": 420,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "N5",
+      "categoryId": "nigiri",
+      "nameDe": "Ikura",
+      "nameEn": "Ikura",
+      "nameVi": "Ikura",
+      "descriptionDe": "Lachskaviar",
+      "descriptionEn": "Salmon roe",
+      "descriptionVi": "Trứng cá hồi",
+      "allergens": [
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "2 Stk.",
+          "labelEn": "2 pcs",
+          "labelVi": "2 miếng",
+          "priceCents": 450,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "N6",
+      "categoryId": "nigiri",
+      "nameDe": "Unagi",
+      "nameEn": "Unagi",
+      "nameVi": "Unagi",
+      "descriptionDe": "Süßwasseraal",
+      "descriptionEn": "Freshwater eel",
+      "descriptionVi": "Lươn nước ngọt",
+      "allergens": [
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "2 Stk.",
+          "labelEn": "2 pcs",
+          "labelVi": "2 miếng",
+          "priceCents": 450,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "N7",
+      "categoryId": "nigiri",
+      "nameDe": "Kani",
+      "nameEn": "Kani",
+      "nameVi": "Kani",
+      "descriptionDe": "Surimi",
+      "descriptionEn": "Surimi",
+      "descriptionVi": "Surimi",
+      "allergens": [
+        "A",
+        "B",
+        "D",
+        "1",
+        "2",
+        "4"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "2 Stk.",
+          "labelEn": "2 pcs",
+          "labelVi": "2 miếng",
+          "priceCents": 350,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "N8",
+      "categoryId": "nigiri",
+      "nameDe": "Tamago",
+      "nameEn": "Tamago",
+      "nameVi": "Tamago",
+      "descriptionDe": "Omelett",
+      "descriptionEn": "Omelette",
+      "descriptionVi": "Trứng cuộn",
+      "allergens": [
+        "C"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "2 Stk.",
+          "labelEn": "2 pcs",
+          "labelVi": "2 miếng",
+          "priceCents": 350,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "N9",
+      "categoryId": "nigiri",
+      "nameDe": "Ika",
+      "nameEn": "Ika",
+      "nameVi": "Ika",
+      "descriptionDe": "Tintenfisch",
+      "descriptionEn": "Squid",
+      "descriptionVi": "Mực",
+      "allergens": [
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "2 Stk.",
+          "labelEn": "2 pcs",
+          "labelVi": "2 miếng",
+          "priceCents": 390,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "N10",
+      "categoryId": "nigiri",
+      "nameDe": "Inari",
+      "nameEn": "Inari",
+      "nameVi": "Inari",
+      "descriptionDe": "Tofu",
+      "descriptionEn": "Tofu",
+      "descriptionVi": "Đậu hũ",
+      "allergens": [
+        "F"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "2 Stk.",
+          "labelEn": "2 pcs",
+          "labelVi": "2 miếng",
+          "priceCents": 350,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "N11",
+      "categoryId": "nigiri",
+      "nameDe": "Shiitake",
+      "nameEn": "Shiitake",
+      "nameVi": "Shiitake",
+      "descriptionDe": "Japanische Pilze",
+      "descriptionEn": "Japanese mushrooms",
+      "descriptionVi": "Nấm Nhật",
+      "allergens": [
+        "A",
+        "D",
+        "F"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "2 Stk.",
+          "labelEn": "2 pcs",
+          "labelVi": "2 miếng",
+          "priceCents": 350,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "N12",
+      "categoryId": "nigiri",
+      "nameDe": "Avocado",
+      "nameEn": "Avocado",
+      "nameVi": "Avocado",
+      "descriptionDe": "Avocado",
+      "descriptionEn": "Avocado",
+      "descriptionVi": "Bơ",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "2 Stk.",
+          "labelEn": "2 pcs",
+          "labelVi": "2 miếng",
+          "priceCents": 320,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "categoryId": "panierte-big",
+      "nameDe": "3S Roll",
+      "nameEn": "3S Roll",
+      "nameVi": "3S Roll",
+      "descriptionDe": "Lachs, Gurke, Avocado, Frischkäse - serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Salmon, cucumber, avocado, cream cheese - served with special sauces and sesame",
+      "descriptionVi": "Cá hồi, dưa chuột, bơ, phô mai kem - dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "D",
+        "G",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 820,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "categoryId": "panierte-big",
+      "nameDe": "Aiko Rolls",
+      "nameEn": "Aiko Rolls",
+      "nameVi": "Aiko Rolls",
+      "descriptionDe": "Gekochter Thunfisch, Lauch, Mayo, Chili, Gurke - serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Cooked tuna, leek, mayo, chili, cucumber - served with special sauces and sesame",
+      "descriptionVi": "Cá ngừ nấu chín, tỏi tây, sốt mayonnaise, ớt, dưa chuột - dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "D",
+        "G",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 820,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "categoryId": "panierte-big",
+      "nameDe": "Viet Rolls",
+      "nameEn": "Viet Rolls",
+      "nameVi": "Viet Rolls",
+      "descriptionDe": "Lachshaut, Aal, Surimi, Gurke, Frischkäse - serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Salmon skin, eel, surimi, cucumber, cream cheese - served with special sauces and sesame",
+      "descriptionVi": "Da cá hồi, lươn, surimi, dưa chuột, phô mai kem - dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "B",
+        "D",
+        "G",
+        "K",
+        "1",
+        "2",
+        "4"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 820,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "categoryId": "panierte-big",
+      "nameDe": "Fuji San Rolls",
+      "nameEn": "Fuji San Rolls",
+      "nameVi": "Fuji San Rolls",
+      "descriptionDe": "Garnelen, Gurke, Avocado, Frischkäse - serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Shrimp, cucumber, avocado, cream cheese - served with special sauces and sesame",
+      "descriptionVi": "Tôm, dưa chuột, bơ, phô mai kem - dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "D",
+        "G",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 850,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "categoryId": "panierte-big",
+      "nameDe": "Emilia Rolls",
+      "nameEn": "Emilia Rolls",
+      "nameVi": "Emilia Rolls",
+      "descriptionDe": "Avocado, Paprika, Gurke, Kürbis, Shiitake - serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Avocado, bell pepper, cucumber, pumpkin, shiitake - served with special sauces and sesame",
+      "descriptionVi": "Bơ, ớt chuông, dưa chuột, bí đỏ, nấm hương - dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 790,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "P6",
+      "categoryId": "panierte-big",
+      "nameDe": "Yakitori Rolls",
+      "nameEn": "Yakitori Rolls",
+      "nameVi": "Yakitori Rolls",
+      "descriptionDe": "Hähnchen, Avocado, Gurke, Frischkäse - serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Chicken, avocado, cucumber, cream cheese - served with special sauces and sesame",
+      "descriptionVi": "Thịt gà, bơ, dưa chuột, phô mai kem - dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "G",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 820,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "P7",
+      "categoryId": "panierte-big",
+      "nameDe": "Anna Rolls",
+      "nameEn": "Anna Rolls",
+      "nameVi": "Anna Rolls",
+      "descriptionDe": "Gekochter Lachs, Mayo, Chili, Gurke, Avocado - serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Cooked salmon, mayo, chili, cucumber, avocado - served with special sauces and sesame",
+      "descriptionVi": "Cá hồi nấu chín, sốt mayonnaise, ớt, dưa chuột, bơ - dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "D",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 820,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Pa1",
+      "categoryId": "panierte-mini",
+      "nameDe": "Sake Rolls",
+      "nameEn": "Sake Rolls",
+      "nameVi": "Sake Rolls",
+      "descriptionDe": "Lachs - serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Salmon - served with special sauces and sesame",
+      "descriptionVi": "Cá hồi - dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "D",
+        "G",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 650,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Pa2",
+      "categoryId": "panierte-mini",
+      "nameDe": "Ebi Rolls",
+      "nameEn": "Ebi Rolls",
+      "nameVi": "Ebi Rolls",
+      "descriptionDe": "Garnelen, Lauch, Frischkäse - serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Shrimp, leek, cream cheese - served with special sauces and sesame",
+      "descriptionVi": "Tôm, tỏi tây, phô mai kem - dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "B",
+        "G",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 690,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Pa3",
+      "categoryId": "panierte-mini",
+      "nameDe": "Spicy Rolls",
+      "nameEn": "Spicy Rolls",
+      "nameVi": "Spicy Rolls",
+      "descriptionDe": "Thunfisch, Chili, Lauch - serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Tuna, chili, leek - served with special sauces and sesame",
+      "descriptionVi": "Cá ngừ, ớt, tỏi tây - dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "D",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 690,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Pa4",
+      "categoryId": "panierte-mini",
+      "nameDe": "Anna Rolls",
+      "nameEn": "Anna Rolls",
+      "nameVi": "Anna Rolls",
+      "descriptionDe": "Gekochter Lachs, Mayo, Chili - serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Cooked salmon, mayo, chili - served with special sauces and sesame",
+      "descriptionVi": "Cá hồi nấu chín, sốt mayonnaise, ớt - dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "D",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 690,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Pa5",
+      "categoryId": "panierte-mini",
+      "nameDe": "Veggie Rolls",
+      "nameEn": "Veggie Rolls",
+      "nameVi": "Veggie Rolls",
+      "descriptionDe": "Shiitake, Kürbis - serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Shiitake, pumpkin - served with special sauces and sesame",
+      "descriptionVi": "Nấm hương, bí đỏ - dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 650,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Pa6",
+      "categoryId": "panierte-mini",
+      "nameDe": "Avocado Rolls",
+      "nameEn": "Avocado Rolls",
+      "nameVi": "Avocado Rolls",
+      "descriptionDe": "Avocado, Frischkäse - serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Avocado, cream cheese - served with special sauces and sesame",
+      "descriptionVi": "Bơ, phô mai kem - dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "G",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 650,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Pa7",
+      "categoryId": "panierte-mini",
+      "nameDe": "Tori Rolls",
+      "nameEn": "Tori Rolls",
+      "nameVi": "Tori Rolls",
+      "descriptionDe": "Hähnchen, Frischkäse - serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Chicken, cream cheese - served with special sauces and sesame",
+      "descriptionVi": "Thịt gà, phô mai kem - dùng kèm sốt đặc biệt và mè",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 650,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sp1",
+      "categoryId": "special-rolls",
+      "nameDe": "3S Rolls",
+      "nameEn": "3S Rolls",
+      "nameVi": "3S Rolls",
+      "descriptionDe": "Avocado, Inari und Gurke - umwickelt mit Avocado",
+      "descriptionEn": "Avocado, inari and cucumber - wrapped in avocado",
+      "descriptionVi": "Bơ, inari và dưa chuột - cuộn bọc bằng bơ",
+      "allergens": [
+        "A",
+        "C",
+        "F"
+      ],
+      "variants": [
+        {
+          "id": "4pcs",
+          "labelDe": "4 Stk.",
+          "labelEn": "4 pcs",
+          "labelVi": "4 miếng",
+          "priceCents": 650,
+          "allergens": []
+        },
+        {
+          "id": "8pcs",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sp2",
+      "categoryId": "special-rolls",
+      "nameDe": "Mango Thunfisch Roll",
+      "nameEn": "Mango Tuna Roll",
+      "nameVi": "Cuộn cá ngừ xoài",
+      "descriptionDe": "Gekochter Thunfisch, Mayonnaise, Lauch, Chili, Gurke - umwickelt mit Mango, serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Cooked tuna, mayonnaise, leek, chili, cucumber - wrapped in mango, served with special sauces and sesame",
+      "descriptionVi": "Cá ngừ nấu chín, sốt mayonnaise, tỏi tây, ớt, dưa chuột - cuộn bọc bằng xoài, dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "D",
+        "G"
+      ],
+      "variants": [
+        {
+          "id": "4pcs",
+          "labelDe": "4 Stk.",
+          "labelEn": "4 pcs",
+          "labelVi": "4 miếng",
+          "priceCents": 650,
+          "allergens": []
+        },
+        {
+          "id": "8pcs",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sp3",
+      "categoryId": "special-rolls",
+      "nameDe": "Fire Tuna",
+      "nameEn": "Fire Tuna",
+      "nameVi": "Fire Tuna",
+      "descriptionDe": "Paniertes Gemüse, Frischkäse - umwickelt mit flambiertem Thunfisch",
+      "descriptionEn": "Breaded vegetables, cream cheese - wrapped in flambéed tuna",
+      "descriptionVi": "Rau củ tẩm bột chiên, phô mai kem - cuộn bọc bằng cá ngừ nướng lửa",
+      "allergens": [
+        "A",
+        "D",
+        "G"
+      ],
+      "variants": [
+        {
+          "id": "4pcs",
+          "labelDe": "4 Stk.",
+          "labelEn": "4 pcs",
+          "labelVi": "4 miếng",
+          "priceCents": 650,
+          "allergens": []
+        },
+        {
+          "id": "8pcs",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sp4",
+      "categoryId": "special-rolls",
+      "nameDe": "Fire Salmon",
+      "nameEn": "Fire Salmon",
+      "nameVi": "Fire Salmon",
+      "descriptionDe": "Paniertes Gemüse, Frischkäse - umwickelt mit flambiertem Lachs",
+      "descriptionEn": "Breaded vegetables, cream cheese - wrapped in flambéed salmon",
+      "descriptionVi": "Rau củ tẩm bột chiên, phô mai kem - cuộn bọc bằng cá hồi nướng lửa",
+      "allergens": [
+        "A",
+        "D",
+        "G"
+      ],
+      "variants": [
+        {
+          "id": "4pcs",
+          "labelDe": "4 Stk.",
+          "labelEn": "4 pcs",
+          "labelVi": "4 miếng",
+          "priceCents": 650,
+          "allergens": []
+        },
+        {
+          "id": "8pcs",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sp5",
+      "categoryId": "special-rolls",
+      "nameDe": "Tiger Rolls",
+      "nameEn": "Tiger Rolls",
+      "nameVi": "Tiger Rolls",
+      "descriptionDe": "Garnelen-Tempura und Gurke - umwickelt mit Aal, serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Shrimp tempura and cucumber - wrapped in eel, served with special sauces and sesame",
+      "descriptionVi": "Tempura tôm và dưa chuột - cuộn bọc bằng lươn, dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "G",
+        "N",
+        "B"
+      ],
+      "variants": [
+        {
+          "id": "4pcs",
+          "labelDe": "4 Stk.",
+          "labelEn": "4 pcs",
+          "labelVi": "4 miếng",
+          "priceCents": 650,
+          "allergens": []
+        },
+        {
+          "id": "8pcs",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sp6",
+      "categoryId": "special-rolls",
+      "nameDe": "Chicken Rolls",
+      "nameEn": "Chicken Rolls",
+      "nameVi": "Chicken Rolls",
+      "descriptionDe": "Gegrillte Hähnchenfiletstreifen, Mango und Oshinko - umwickelt mit Gurke",
+      "descriptionEn": "Grilled chicken fillet strips, mango and oshinko - wrapped in cucumber",
+      "descriptionVi": "Thịt gà phi lê nướng cắt sợi, xoài và oshinko - cuộn bọc bằng dưa chuột",
+      "allergens": [
+        "1",
+        "2",
+        "4",
+        "11",
+        "G"
+      ],
+      "variants": [
+        {
+          "id": "4pcs",
+          "labelDe": "4 Stk.",
+          "labelEn": "4 pcs",
+          "labelVi": "4 miếng",
+          "priceCents": 650,
+          "allergens": []
+        },
+        {
+          "id": "8pcs",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sp7",
+      "categoryId": "special-rolls",
+      "nameDe": "Fire Ocean Rolls",
+      "nameEn": "Fire Ocean Rolls",
+      "nameVi": "Fire Ocean Rolls",
+      "descriptionDe": "Panierte Garnelen, Frischkäse, Gurke - umwickelt mit flambiertem Lachs und Thunfisch, serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Breaded shrimp, cream cheese, cucumber - wrapped in flambéed salmon and tuna, served with special sauces and sesame",
+      "descriptionVi": "Tôm tẩm bột chiên, phô mai kem, dưa chuột - cuộn bọc bằng cá hồi và cá ngừ nướng lửa, dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "B",
+        "G",
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "4pcs",
+          "labelDe": "4 Stk.",
+          "labelEn": "4 pcs",
+          "labelVi": "4 miếng",
+          "priceCents": 650,
+          "allergens": []
+        },
+        {
+          "id": "8pcs",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sp8",
+      "categoryId": "special-rolls",
+      "nameDe": "Tuna Rolls",
+      "nameEn": "Tuna Rolls",
+      "nameVi": "Tuna Rolls",
+      "descriptionDe": "Gekochter Thunfisch, Mayo, Lauch, Chili, Gurke - umwickelt mit Röstzwiebel, serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Cooked tuna, mayo, leek, chili, cucumber - wrapped in fried onions, served with special sauces and sesame",
+      "descriptionVi": "Cá ngừ nấu chín, sốt mayonnaise, tỏi tây, ớt, dưa chuột - cuộn bọc bằng hành phi, dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "D",
+        "G"
+      ],
+      "variants": [
+        {
+          "id": "4pcs",
+          "labelDe": "4 Stk.",
+          "labelEn": "4 pcs",
+          "labelVi": "4 miếng",
+          "priceCents": 650,
+          "allergens": []
+        },
+        {
+          "id": "8pcs",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sp9",
+      "categoryId": "special-rolls",
+      "nameDe": "Philadelphia Rolls",
+      "nameEn": "Philadelphia Rolls",
+      "nameVi": "Philadelphia Rolls",
+      "descriptionDe": "Gemüse-Tempura und Frischkäse - umwickelt mit Lachs, serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Vegetable tempura and cream cheese - wrapped in salmon, served with special sauces and sesame",
+      "descriptionVi": "Tempura rau củ và phô mai kem - cuộn bọc bằng cá hồi, dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "B",
+        "D",
+        "G"
+      ],
+      "variants": [
+        {
+          "id": "4pcs",
+          "labelDe": "4 Stk.",
+          "labelEn": "4 pcs",
+          "labelVi": "4 miếng",
+          "priceCents": 650,
+          "allergens": []
+        },
+        {
+          "id": "8pcs",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sp10",
+      "categoryId": "special-rolls",
+      "nameDe": "Kyoto Rolls",
+      "nameEn": "Kyoto Rolls",
+      "nameVi": "Kyoto Rolls",
+      "descriptionDe": "Lachs, Avocado, Gurke, Frischkäse - umwickelt mit Avocado, serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Salmon, avocado, cucumber, cream cheese - wrapped in avocado, served with special sauces and sesame",
+      "descriptionVi": "Cá hồi, bơ, dưa chuột, phô mai kem - cuộn bọc bằng bơ, dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "4pcs",
+          "labelDe": "4 Stk.",
+          "labelEn": "4 pcs",
+          "labelVi": "4 miếng",
+          "priceCents": 650,
+          "allergens": []
+        },
+        {
+          "id": "8pcs",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sp11",
+      "categoryId": "special-rolls",
+      "nameDe": "Sake Alaska Rolls",
+      "nameEn": "Sake Alaska Rolls",
+      "nameVi": "Sake Alaska Rolls",
+      "descriptionDe": "Lachs, Avocado, Gurke, Frischkäse - umwickelt mit Lachs, serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Salmon, avocado, cucumber, cream cheese - wrapped in salmon, served with special sauces and sesame",
+      "descriptionVi": "Cá hồi, bơ, dưa chuột, phô mai kem - cuộn bọc bằng cá hồi, dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "B",
+        "C",
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "4pcs",
+          "labelDe": "4 Stk.",
+          "labelEn": "4 pcs",
+          "labelVi": "4 miếng",
+          "priceCents": 650,
+          "allergens": []
+        },
+        {
+          "id": "8pcs",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sp12",
+      "categoryId": "special-rolls",
+      "nameDe": "Omelette Rolls",
+      "nameEn": "Omelette Rolls",
+      "nameVi": "Omelette Rolls",
+      "descriptionDe": "Omelett, Avocado, Surimi, Frischkäse - umwickelt mit Garnelen, serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Omelette, avocado, surimi, cream cheese - wrapped in shrimp, served with special sauces and sesame",
+      "descriptionVi": "Trứng cuộn, bơ, surimi, phô mai kem - cuộn bọc bằng tôm, dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "B",
+        "C"
+      ],
+      "variants": [
+        {
+          "id": "4pcs",
+          "labelDe": "4 Stk.",
+          "labelEn": "4 pcs",
+          "labelVi": "4 miếng",
+          "priceCents": 650,
+          "allergens": []
+        },
+        {
+          "id": "8pcs",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sp13",
+      "categoryId": "special-rolls",
+      "nameDe": "Dragon Rolls",
+      "nameEn": "Dragon Rolls",
+      "nameVi": "Dragon Rolls",
+      "descriptionDe": "Panierte Garnelen, Frischkäse, Gurke - umwickelt mit Lachs, serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Breaded shrimp, cream cheese, cucumber - wrapped in salmon, served with special sauces and sesame",
+      "descriptionVi": "Tôm tẩm bột chiên, phô mai kem, dưa chuột - cuộn bọc bằng cá hồi, dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "B",
+        "G",
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "4pcs",
+          "labelDe": "4 Stk.",
+          "labelEn": "4 pcs",
+          "labelVi": "4 miếng",
+          "priceCents": 650,
+          "allergens": []
+        },
+        {
+          "id": "8pcs",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sp14",
+      "categoryId": "special-rolls",
+      "nameDe": "Fuji Rolls",
+      "nameEn": "Fuji Rolls",
+      "nameVi": "Fuji Rolls",
+      "descriptionDe": "Ebi, Avocado, Gurke, Frischkäse - umwickelt mit Avocado, serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Ebi, avocado, cucumber, cream cheese - wrapped in avocado, served with special sauces and sesame",
+      "descriptionVi": "Ebi, bơ, dưa chuột, phô mai kem - cuộn bọc bằng bơ, dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "D",
+        "G"
+      ],
+      "variants": [
+        {
+          "id": "4pcs",
+          "labelDe": "4 Stk.",
+          "labelEn": "4 pcs",
+          "labelVi": "4 miếng",
+          "priceCents": 650,
+          "allergens": []
+        },
+        {
+          "id": "8pcs",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sp15",
+      "categoryId": "special-rolls",
+      "nameDe": "Tempura Special Rolls",
+      "nameEn": "Tempura Special Rolls",
+      "nameVi": "Tempura Special Rolls",
+      "descriptionDe": "Panierter Lachs, Frischkäse, Gurke - umwickelt mit Garnelen, serviert mit Spezialsoßen und Sesam",
+      "descriptionEn": "Breaded salmon, cream cheese, cucumber - wrapped in shrimp, served with special sauces and sesame",
+      "descriptionVi": "Cá hồi tẩm bột chiên, phô mai kem, dưa chuột - cuộn bọc bằng tôm, dùng kèm sốt đặc biệt và mè",
+      "allergens": [
+        "A",
+        "B",
+        "G",
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "4pcs",
+          "labelDe": "4 Stk.",
+          "labelEn": "4 pcs",
+          "labelVi": "4 miếng",
+          "priceCents": 650,
+          "allergens": []
+        },
+        {
+          "id": "8pcs",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Sp16",
+      "categoryId": "special-rolls",
+      "nameDe": "Taiko Rolls",
+      "nameEn": "Taiko Rolls",
+      "nameVi": "Taiko Rolls",
+      "descriptionDe": "Garnelen, Avocado, Gurke, Frischkäse - umwickelt mit Lachs und Thunfisch",
+      "descriptionEn": "Shrimp, avocado, cucumber, cream cheese - wrapped in salmon and tuna",
+      "descriptionVi": "Tôm, bơ, dưa chuột, phô mai kem - cuộn bọc bằng cá hồi và cá ngừ",
+      "allergens": [
+        "A",
+        "B",
+        "G",
+        "D"
+      ],
+      "variants": [
+        {
+          "id": "4pcs",
+          "labelDe": "4 Stk.",
+          "labelEn": "4 pcs",
+          "labelVi": "4 miếng",
+          "priceCents": 650,
+          "allergens": []
+        },
+        {
+          "id": "8pcs",
+          "labelDe": "8 Stk.",
+          "labelEn": "8 pcs",
+          "labelVi": "8 miếng",
+          "priceCents": 750,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "F1",
+      "categoryId": "fire-special-nigiri",
+      "nameDe": "Maguro Aburi",
+      "nameEn": "Maguro Aburi",
+      "nameVi": "Maguro Aburi",
+      "descriptionDe": "Thunfisch - Fliegender-Fisch-Kaviar, Sesam, Frühlingszwiebeln und Spezialsoße, flambiert",
+      "descriptionEn": "Tuna - flying fish roe, sesame, spring onions and special sauce, flambéed",
+      "descriptionVi": "Cá ngừ - trứng cá chuồn, mè, hành lá và sốt đặc biệt, nướng lửa",
+      "allergens": [
+        "D",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 520,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "categoryId": "fire-special-nigiri",
+      "nameDe": "Sake Aburi",
+      "nameEn": "Sake Aburi",
+      "nameVi": "Sake Aburi",
+      "descriptionDe": "Lachs - Fliegender-Fisch-Kaviar, Sesam, Frühlingszwiebeln und Spezialsoße, flambiert",
+      "descriptionEn": "Salmon - flying fish roe, sesame, spring onions and special sauce, flambéed",
+      "descriptionVi": "Cá hồi - trứng cá chuồn, mè, hành lá và sốt đặc biệt, nướng lửa",
+      "allergens": [
+        "D",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 450,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "categoryId": "fire-special-nigiri",
+      "nameDe": "Squid Aburi",
+      "nameEn": "Squid Aburi",
+      "nameVi": "Squid Aburi",
+      "descriptionDe": "Tintenfisch - Fliegender-Fisch-Kaviar, Sesam, Frühlingszwiebeln und Spezialsoße, flambiert",
+      "descriptionEn": "Squid - flying fish roe, sesame, spring onions and special sauce, flambéed",
+      "descriptionVi": "Mực - trứng cá chuồn, mè, hành lá và sốt đặc biệt, nướng lửa",
+      "allergens": [
+        "D",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 450,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "categoryId": "fire-special-nigiri",
+      "nameDe": "Maguro-Tatar",
+      "nameEn": "Maguro Tartare",
+      "nameVi": "Maguro Tartare",
+      "descriptionDe": "Gurkenhülle mit scharfem Thunfisch, Lauch - Fliegender-Fisch-Kaviar, Sesam, Frühlingszwiebeln und Spezialsoße, flambiert",
+      "descriptionEn": "Cucumber wrap with spicy tuna, leek - flying fish roe, sesame, spring onions and special sauce, flambéed",
+      "descriptionVi": "Lớp bọc dưa chuột với cá ngừ cay, tỏi tây - trứng cá chuồn, mè, hành lá và sốt đặc biệt, nướng lửa",
+      "allergens": [
+        "D",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 490,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "categoryId": "fire-special-nigiri",
+      "nameDe": "Salmon Rose",
+      "nameEn": "Salmon Rose",
+      "nameVi": "Salmon Rose",
+      "descriptionDe": "Flambierter gehackter Lachs, Mayonnaise, Lauch - Fliegender-Fisch-Kaviar, Sesam, Frühlingszwiebeln und Spezialsoße, flambiert",
+      "descriptionEn": "Flambéed chopped salmon, mayonnaise, leek - flying fish roe, sesame, spring onions and special sauce, flambéed",
+      "descriptionVi": "Cá hồi băm nướng lửa, sốt mayonnaise, tỏi tây - trứng cá chuồn, mè, hành lá và sốt đặc biệt, nướng lửa",
+      "allergens": [
+        "A",
+        "G",
+        "K"
+      ],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 550,
+          "allergens": []
+        }
+      ]
+    }
+  ]
+}

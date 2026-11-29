@@ -80,7 +80,7 @@ Thành công của giai đoạn 1: website được index trên Google, khách t
 
 | Hướng | Mô tả | Ưu điểm | Nhược điểm |
 |---|---|---|---|
-| **A. Custom Next.js + content nhẹ** | Next.js App Router, TypeScript, Tailwind; menu/giờ ở file dữ liệu có cấu trúc; Vercel; giai đoạn 3 thêm Supabase/Stripe | Nhanh, mobile-first, SEO tốt, thiết kế tự do, lên platform dễ, hosting rẻ | Sửa menu cần dev/Claude; muốn tự sửa phải thêm CMS nhẹ |
+| **A. Custom Next.js + content nhẹ** | Next.js App Router, TypeScript, Tailwind; menu/giờ ở file dữ liệu có cấu trúc; DigitalOcean Droplet; giai đoạn 3 thêm Supabase/Stripe | Nhanh, mobile-first, SEO tốt, thiết kế tự do, lên platform dễ, hosting rẻ | Sửa menu cần dev/Claude; muốn tự sửa phải thêm CMS nhẹ |
 | B. WordPress + WooCommerce | Theme + plugin đặt bàn/ordering | Chủ quán tự sửa; hệ sinh thái lớn; dễ bàn giao agency địa phương | Nặng, bảo trì/security, thiết kế bị khung, plugin dễ xung đột |
 | C. Webflow/Framer + dịch vụ ngoài | No-code; đặt bàn qua OpenTable/Resmio; ordering qua Lieferando/Wolt | Ra mắt nhanh nhất, mẫu đẹp, không cần code | Phí tháng, khó làm tài khoản/loyalty riêng, phụ thuộc bên thứ ba |
 
@@ -182,7 +182,7 @@ Không có section testimonial/review trong giai đoạn 1 vì chưa có Google 
   - Không kiểm tra chỗ trống thời gian thực; ghi rõ “Anfrage – wir bestätigen telefonisch oder per E-Mail”.
   - Giới hạn: trong vòng 30 ngày, giờ mở cửa, đặt trước tối thiểu 2 giờ; nhóm >12 gọi điện.
   - Validate client + server bằng Zod; honeypot + kiểm tra thời gian submit; rate limit best-effort in-memory (không thêm shared store giai đoạn 1).
-  - Gửi email đến quán qua Resend; env `RESEND_API_KEY`, `RESERVATION_TO_EMAIL`, `RESERVATION_FROM_EMAIL`. Đây là Route Handler chạy server-side trên Vercel; key chỉ nằm ở server/env, không bao giờ gửi xuống browser.
+  - Gửi email đến quán qua Resend; env `RESEND_API_KEY`, `RESERVATION_TO_EMAIL`, `RESERVATION_FROM_EMAIL`. Đây là Route Handler chạy server-side trên Node standalone/droplet; key chỉ nằm ở server/env, không bao giờ gửi xuống browser.
   - Success/error state rõ ràng; fallback hiển thị số điện thoại nếu gửi lỗi.
 - Không có form liên hệ chung ở giai đoạn 1; trang Kontakt dùng điện thoại/email.
 
@@ -202,7 +202,7 @@ Không có section testimonial/review trong giai đoạn 1 vì chưa có Google 
 
 **Impressum:** tên pháp lý, địa chỉ, điện thoại, email, người đại diện, mã số thuế/USt-IdNr nếu có. Cần chủ quán cung cấp; không launch nếu thiếu. Chỉ dùng địa chỉ/điện thoại/email doanh nghiệp; **không đăng** số CMND/CCCD/hộ chiếu, ngày sinh, số tài khoản ngân hàng, Steuernummer, chữ ký. USt-IdNr và số đăng ký kinh doanh (nếu có) là thông tin công khai theo luật. Nếu là hộ kinh doanh cá nhân, tên pháp lý có thể là tên chủ; không thể ẩn hoàn toàn sau brand — nên để luật sư/Steuerberater kiểm tra.
 
-**Datenschutz:** Vercel hosting/log, form đặt bàn (dữ liệu nào, mục đích, thời gian lưu), Resend là processor, Vercel Analytics không cookie, OpenStreetMap click-to-load, quyền của khách, liên hệ. Nếu nhúng Google Maps, phải có consent trước khi tải và khai báo Google trong Datenschutz. Không dùng Google Fonts/Google Maps mặc định.
+**Datenschutz:** DigitalOcean hosting/log, form đặt bàn (dữ liệu nào, mục đích, thời gian lưu), Resend là processor, Cloudflare Web Analytics không cookie, OpenStreetMap click-to-load, quyền của khách, liên hệ. Nếu nhúng Google Maps, phải có consent trước khi tải và khai báo Google trong Datenschutz. Không dùng Google Fonts/Google Maps mặc định.
 
 **Allergene:** trang này cần vì LMIV (EU) 1169/2011 yêu cầu 14 allergen phải có sẵn trước khi khách quyết định gọi món; khi bán online, phải hiển thị trước khi chốt đơn. “Zusatzstoffe” là phụ gia (chất màu, chất bảo quản, chất điều vị, sulfite, caffeine…), tách khỏi allergen. Trang giúp khách tự tra, giảm câu hỏi cho nhân viên và chuẩn bị cho ordering giai đoạn 3. Legend đã có (A–N, 1–13); hiển thị mã + legend cho món có mã, món thiếu mã ghi “Allergene auf Anfrage”. Cần xác nhận H/I (trùng “Schalenfrüchte”), sulfite (12), và cross-contamination trước launch.
 
@@ -304,11 +304,11 @@ Nếu menu giấy đen/vàng đã là nhận diện, giữ đen + vàng làm acc
 - `next-intl` cho DE/EN/VI; `localePrefix: "as-needed"`; DE tại `/`, EN tại `/en`, VI tại `/vi`; dùng localized pathnames như bảng mục 5.
 - `next/font` cho Bricolage Grotesque + Be Vietnam Pro; subset latin/latin-ext/vietnamese. Kiểm tra Bricolage có subset Vietnamese không; nếu không, dùng Be Vietnam Pro cho heading tiếng Việt hoặc chọn display font khác có Vietnamese.
 - `zod` cho validate dữ liệu và form.
-- Không database giai đoạn 1; content ở `src/content/`. Form đặt bàn dùng Route Handler server-side trên Vercel — đây là “backend tối thiểu”, không phải database.
-- Deploy Vercel; repo GitHub; Node 22 LTS + pnpm (cần cài trên máy dev).
-- Analytics: Vercel Analytics (không cookie) hoặc Plausible; không Google Analytics giai đoạn 1.
+- Không database giai đoạn 1; content ở `src/content/`. Form đặt bàn dùng Route Handler server-side trên Node standalone/droplet — đây là “backend tối thiểu”, không phải database.
+- Deploy DigitalOcean Droplet (standalone, CI build); repo GitHub; Node 22 LTS + pnpm (cần cài trên máy dev).
+- Analytics: Cloudflare Web Analytics (không cookie) hoặc Plausible; không Google Analytics giai đoạn 1.
 - Map: mặc định static map/OSM click-to-load + link Google Maps. Nếu dùng Google Maps embed: click-to-load + consent, API key/billing theo Google Maps Platform, cập nhật Datenschutz.
-- Email form: Resend qua Route Handler `POST /api/reservation`; `RESEND_API_KEY` và các env khác nằm trong Vercel Environment Variables (encrypted), không commit, không gửi xuống client. Local dev dùng `.env.local` (gitignored). Xác thực domain gửi với Resend (SPF/DKIM), dùng API key quyền tối thiểu, tách key dev/prod, rotate khi cần. Honeypot + kiểm tra thời gian submit + rate limit best-effort in-memory; nếu bị spam thì thêm Upstash/Vercel Firewall và cập nhật Datenschutz.
+- Email form: Resend qua Route Handler `POST /api/reservation`; `RESEND_API_KEY` và các env khác nằm trong environment variables trên droplet/CI (encrypted), không commit, không gửi xuống client. Local dev dùng `.env.local` (gitignored). Xác thực domain gửi với Resend (SPF/DKIM), dùng API key quyền tối thiểu, tách key dev/prod, rotate khi cần. Honeypot + kiểm tra thời gian submit + rate limit best-effort in-memory; nếu bị spam thì thêm Upstash/Cloudflare/Firewall và cập nhật Datenschutz.
 - Tests: Vitest cho logic menu/giờ; Playwright smoke test cho các trang chính và form (nếu thời gian cho phép).
 - Lint/format: ESLint + Prettier; `tsc --noEmit` trong CI.
 
@@ -375,7 +375,7 @@ public/
 ## 12. Pháp lý và quyền riêng tư
 
 - **Impressum** theo § 5 DDG: tên, địa chỉ, điện thoại, email, người đại diện, USt-IdNr nếu có. Cần dữ liệu thật trước launch.
-- **Datenschutz** theo Art. 13 DSGVO: hosting Vercel, server logs, form đặt bàn, Resend, analytics không cookie, map click-to-load, thời gian lưu, quyền truy cập/xóa, liên hệ.
+- **Datenschutz** theo Art. 13 DSGVO: hosting DigitalOcean, server logs, form đặt bàn, Resend, analytics không cookie, map click-to-load, thời gian lưu, quyền truy cập/xóa, liên hệ.
 - **Cookie consent** theo § 25 TDDDG: chỉ cần nếu dùng cookie/tracking không thiết yếu; thiết kế giai đoạn 1 tránh cookie để không cần banner. Nếu thêm analytics có cookie, phải có consent.
 - **Allergene** theo LMIV/LMIDV: 14 allergen; thông tin phải có trước khi khách đặt món. Legend đã có; phase 1 hiển thị mã cho món có mã, món thiếu mã ghi “auf Anfrage”; mapping đầy đủ trước khi mở online ordering giai đoạn 3. Cần xác nhận H/I và sulfite (12).
 - **Giá** theo Preisangabenverordnung: giá cuối cùng gồm VAT; phí giao hàng (giai đoạn sau) phải hiển thị rõ.
@@ -403,7 +403,7 @@ Thời gian là ước lượng khi nội dung/ảnh sẵn sàng. Giai đoạn 1
 - P/Pa đúng tên: P = Panierte Big Rolls, Pa = Panierte Mini Rolls; Pa5/Pa7 = 6,50 €. Allergen: legend + mã cho món có mã; món thiếu mã “auf Anfrage”; xem `docs/content-todo.md`.
 - Ảnh món: 4–8 signature có ảnh thật/được duyệt; không gán ảnh stock cho món cụ thể; món còn lại list text.
 - Bản đồ static/OSM click-to-load hoạt động; “Route planen” mở đúng địa chỉ trên Google Maps; phase 1 không nhúng Google Maps.
-- Form đặt bàn gửi email thành công trong test qua Resend Route Handler; API key chỉ ở Vercel env, không có trong client/repo; có success/error state; privacy checkbox; không lưu database.
+- Form đặt bàn gửi email thành công trong test qua Resend Route Handler; API key chỉ ở env trên droplet, không có trong client/repo; có success/error state; privacy checkbox; không lưu database.
 - Không có form liên hệ chung ở giai đoạn 1; trang Kontakt dùng điện thoại/email.
 - Impressum, Datenschutz, Allergene có nội dung; không launch nếu thiếu dữ liệu pháp lý. Allergene: legend + mã cho món có mã; món thiếu mã ghi “auf Anfrage”; mapping đầy đủ trước online ordering. Checklist: `docs/allergen-launch-checklist.md`.
 - Không có review/testimonial giả; không có link social giả.
@@ -432,7 +432,7 @@ Thời gian là ước lượng khi nội dung/ảnh sẵn sàng. Giai đoạn 1
 1. **Quan hệ thương hiệu:** Quán là mới hoàn toàn hay tiếp quản/rebrand từ quán cũ? Có Google Business Profile, domain, Lieferando/Wolt listing cũ không? Menu text do quán tự soạn hay lấy từ Leo Sushi? — Nếu là rebrand, phải claim/rename profile và redirect NAP; nếu menu copy, phải viết lại mô tả để tránh rủi ro bản quyền.
 2. **Phạm vi menu:** PDF có phải toàn bộ menu hiện tại? Ngoài PDF có đồ uống/tráng miệng/lunch không? Menu sushi sẽ bổ sung khi nào? Có biến thể size/portion/giá lunch không? — Ảnh hưởng IA, data model và khối lượng dịch.
 3. **Launch gate:** Có thể public launch với ảnh stock có license + “Allergene auf Anfrage” không, hay phải có ảnh thật/legal review? Bộ lọc vegan có bắt buộc launch? — Quyết định critical path và acceptance.
-4. **Tài khoản & ngày launch:** Có ngày khai trương cố định không? Ai đứng tên GitHub, Vercel, domain, Resend, Google Business Profile/Search Console? — Quyết định lịch và bước access.
+4. **Tài khoản & ngày launch:** Có ngày khai trương cố định không? Ai đứng tên GitHub, DigitalOcean, domain, Resend, Google Business Profile/Search Console? — Quyết định lịch và bước access.
 
 **Chi tiết phase 0:**
 
@@ -463,7 +463,7 @@ Thời gian là ước lượng khi nội dung/ảnh sẵn sàng. Giai đoạn 1
 - **Ba ngôn ngữ Đức/Anh/Việt** trong giai đoạn 1; DE mặc định, bản Việt do chủ quán review.
 - Ảnh món: ảnh thật cho 4–8 signature; không gán ảnh stock cho từng món cụ thể; data model có `image?`.
 - Bản đồ: **static map/OSM click-to-load + link Google Maps** (đã chốt); phase 1 không nhúng Google Maps.
-- Form đặt bàn dùng Route Handler server-side trên Vercel + Resend; API key trong Vercel env; không database; không có form liên hệ chung giai đoạn 1.
+- Form đặt bàn dùng Route Handler server-side trên Node standalone/droplet + Resend; API key trong env trên droplet; không database; không có form liên hệ chung giai đoạn 1.
 - Impressum chỉ dùng dữ liệu doanh nghiệp; không đăng giấy tờ cá nhân/số tài khoản/Steuernummer/chữ ký.
 - **Ước lượng phase 1:** 4–5 tuần do 2 menu + 3 ngôn ngữ + dark mode QA.
 - Giai đoạn 1 chưa có ordering/account/loyalty; ưu tiên giới thiệu, menu, đặt bàn, chỉ đường.
@@ -522,7 +522,7 @@ bản dựng hiện tại; các token cũ (Lora, paper/jade/turmeric) chỉ còn
 - **Filter vegan/vegetarian:** để sau (phase 2+); phase 1 không hiển thị filter/tag chưa xác nhận.
 - **Ảnh món:** không bắt buộc cho mọi món; ảnh thật cho 4–8 signature; không gán ảnh stock cho món cụ thể.
 - **Bản đồ:** static/OSM click-to-load + link Google Maps (đã chốt); phase 1 không nhúng Google Maps.
-- **Form đặt bàn:** Route Handler server-side trên Vercel + Resend; key ở Vercel env; không database; không có form liên hệ chung.
+- **Form đặt bàn:** Route Handler server-side trên Node standalone/droplet + Resend; key ở env trên droplet; không database; không có form liên hệ chung.
 - **Allergene:** legend đã có; phase 1 hiển thị mã + legend cho món có mã, món thiếu mã “auf Anfrage”; xác nhận H/I + sulfite (12) + legal review trước launch; mapping đầy đủ trước online ordering. Checklist: `docs/allergen-launch-checklist.md`.
 - **Content TODO:** P1–P7 = Panierte Big Rolls; Pa1–Pa7 = Panierte Mini Rolls; Pa5/Pa7 = 6,50 €; Special Rolls 4 pcs = 6,50 €, 8 pcs = 7,50 €. Các mục còn lại xem `docs/content-todo.md`.
 - **Impressum:** chỉ dữ liệu doanh nghiệp; không đăng giấy tờ cá nhân/số tài khoản/Steuernummer/chữ ký.

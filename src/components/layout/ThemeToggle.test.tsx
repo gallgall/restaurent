@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
@@ -23,6 +23,6 @@ describe("ThemeToggle", () => {
 
     expect(document.documentElement.dataset.theme).toBe("light");
     expect(window.localStorage.getItem("vf-theme")).toBe("light");
-    expect(button).toHaveAttribute("aria-pressed", "true");
+    await waitFor(() => expect(button).toHaveAttribute("aria-pressed", "true"));
   });
 });

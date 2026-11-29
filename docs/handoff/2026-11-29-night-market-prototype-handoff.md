@@ -222,7 +222,7 @@ Xem đầy đủ ở spec mục 15. Tối thiểu cần:
 7. Ai nhận email đặt bàn, thời gian phản hồi, số khách tối đa, chính sách hủy.
 8. Logo/ảnh thật: khi nào có? Có được dùng ảnh stock cho launch không?
 9. Bản dịch EN/VI có cần duyệt riêng không? (Bản Việt do chủ quán review.)
-10. Ai sở hữu GitHub/Vercel/domain/Resend/Google Business Profile?
+10. Ai sở hữu GitHub/DigitalOcean/domain/Resend/Google Business Profile?
 11. Ngày launch dự kiến.
 12. Menu sushi: giá/tên nhóm đã chốt (P = Panierte Big Rolls, Pa = Panierte Mini Rolls; Pa5/Pa7 = 6,50 €; Special Rolls 4 pcs = 6,50 / 8 pcs = 7,50). Legend allergen đã có; cần xác nhận H/I + sulfite (12) và món thiếu mã.
 
@@ -252,7 +252,7 @@ Không tự bịa câu trả lời; các placeholder phải được thay trư�
 7. Port `menu-data.js` + sushi menu (`sushi-menu-source.pdf`) sang content có type/Zod; sushi-first (tab Sushi mặc định, home/SEO dẫn sushi); giữ variant/giá cent; filter vegan/vegetarian để sau. Dùng đúng tên P = Panierte Big Rolls, Pa = Panierte Mini Rolls; Pa5/Pa7 = 6,50 €; allergen hiển thị mã + legend cho món có mã, món thiếu mã “auf Anfrage”. Xem `docs/content-todo.md`.
 8. Route handler đặt bàn + Resend; map static/OSM click-to-load + link Google Maps; analytics không cookie.
 9. SEO/schema/sitemap/hreflang; legal pages thật; images thật.
-10. Vitest + Playwright; CI (tsc, lint, test); deploy Vercel; kiểm tra Lighthouse/axe.
+10. Vitest + Playwright; CI (tsc, lint, test); deploy DigitalOcean; kiểm tra Lighthouse/axe.
 11. Đối chiếu acceptance criteria spec §14 trước khi launch.
 
 ---

@@ -6,9 +6,11 @@
 
 **Architecture:** Next.js App Router with TypeScript strict and Tailwind CSS. Content lives in typed TS modules validated by Zod; `next-intl` handles German (default), English, and Vietnamese routes. The reservation form posts to a server-side Route Handler that calls Resend; no database. The production build ports only the Night Market design system from the prototype, not its legacy CSS/HTML.
 
-**Tech Stack:** Node 22 LTS, pnpm, Next.js (latest stable, App Router), TypeScript strict, Tailwind CSS, next-intl, Zod, Resend, react-hook-form, @hookform/resolvers, lucide-react, Vitest, React Testing Library, Playwright, @axe-core/playwright, Vercel Analytics.
+**Tech Stack:** Node 22 LTS, pnpm, Next.js (latest stable, App Router), TypeScript strict, Tailwind CSS, next-intl, Zod, Resend, react-hook-form, @hookform/resolvers, lucide-react, Vitest, React Testing Library, Playwright, @axe-core/playwright, Cloudflare Web Analytics.
 
 **Spec:** `docs/superpowers/specs/2026-11-29-vietnam-food-website-design.md` (read §3, §5, §6, §7, §9, §10, §11, §12, §14, §18, §19). Supporting docs: `docs/decisions.md`, `docs/content-todo.md`, `docs/allergen-launch-checklist.md`, `docs/source/allergen-legend.md`, `docs/menu-inventory.md`, `docs/handoff/2026-11-29-night-market-prototype-handoff.md`.
+
+> **Hosting update — D-028 (2026-11-29):** Deploy target is a **DigitalOcean Droplet** in Frankfurt, not Vercel. Ignore Vercel-specific steps below: use server `.env` on the droplet instead of Vercel env; use Cloudflare Web Analytics instead of `@vercel/analytics`; record a local/CI build instead of a Vercel preview. See `docs/decisions.md` D-028.
 
 ## Global Constraints
 
@@ -21,7 +23,7 @@
 - Phase 1 does **not** include vegan/vegetarian filter, ordering, checkout, payments, accounts, loyalty, live availability, app, multi-location.
 - Allergens: legend A–N + additives 1–13 from `docs/source/allergen-legend.pdf`; show codes + legend for items with codes; items without codes show “Allergene auf Anfrage”, never blank/allergen-free. H/I duplicate and sulfite (12) remain pending confirmation.
 - Map: static map/OSM **click-to-load** only; “Route planen” opens Google Maps. No Google Maps embed in phase 1.
-- Reservation form: server-side Route Handler + Resend; `RESEND_API_KEY` only in env (`.env.local` / Vercel env), never in client code, repo, or logs. No database; no general contact form.
+- Reservation form: server-side Route Handler + Resend; `RESEND_API_KEY` only in env (`.env.local` / env trên droplet), never in client code, repo, or logs. No database; no general contact form.
 - Fonts: self-host **Bricolage Grotesque** + **Be Vietnam Pro** with latin/latin-ext/vietnamese subsets; no runtime Google Fonts.
 - No fake reviews/testimonials, no unverified claims, no stock photo assigned to a specific dish.
 - Accessibility WCAG 2.1 AA; Lighthouse mobile targets Performance ≥90, Accessibility ≥95, SEO ≥95, Best Practices ≥95.
@@ -103,7 +105,7 @@ The user explicitly requested Workflow with maximum safe parallelism. Use `super
 - **Wave 2 (sequential foundation):** design tokens/fonts/theme, content schemas/site config, i18n routing/messages, layout shell. These define interfaces every page consumes.
 - **Wave 3 (parallel, disjoint files):** main menu data, sushi menu data, EN/VI menu translation drafts, home page, menu page, visit page, about/contact pages, legal/allergen pages. Shared components are frozen before this wave; page agents do not edit `layout.tsx`, `messages/*`, or shared UI without the integrator.
 - **Wave 4 (parallel):** reservation API + tests, SEO/schema/sitemap, E2E/axe suite, independent code reviews. Reviewers get the diff and the spec, not the implementer’s conclusions.
-- **Wave 5 (single):** integrate, run `pnpm verify`, fix, deploy preview if Vercel access exists, update decision log/content TODO/artifact.
+- **Wave 5 (single):** integrate, run `pnpm verify`, fix, deploy preview if DigitalOcean/CI access exists, update decision log/content TODO/artifact.
 
 Each workflow agent must have a disjoint file list. The integrator owns `src/app/[locale]/layout.tsx`, `src/messages/*`, `package.json`, and shared UI; only the integrator edits them. If a task needs a new shared interface, it returns a request instead of editing shared files.
 
@@ -665,7 +667,7 @@ Test: home title includes “3S Sushi Leipzig” and sushi; schema has address/p
 
 - [ ] **Step 2: Implement SEO**
 
-Use `generateMetadata` per page/locale; canonical based on `NEXT_PUBLIC_SITE_URL` (fallback localhost); JSON-LD with `inLanguage`; no Google Maps/Google Fonts runtime. Add Vercel Analytics in layout (cookie-less) if package installed.
+Use `generateMetadata` per page/locale; canonical based on `NEXT_PUBLIC_SITE_URL` (fallback localhost); JSON-LD with `inLanguage`; no Google Maps/Google Fonts runtime. Add Cloudflare Web Analytics in layout (cookie-less) if package installed.
 
 - [ ] **Step 3: Run tests and build**
 
@@ -718,7 +720,7 @@ git commit -m "test: add E2E and accessibility checks"
 
 **Interfaces:**
 - Consumes: all prior tasks.
-- Produces: deploy preview (if Vercel access) or local production build; updated decision log/TODO; progress artifact updated to final tasks/tests.
+- Produces: deploy preview (if DigitalOcean/CI access) or local production build; updated decision log/TODO; progress artifact updated to final tasks/tests.
 
 - [ ] **Step 1: Build production locally**
 
@@ -727,7 +729,7 @@ Expected: app serves; smoke-check home/menu/visit in DE/EN/VI.
 
 - [ ] **Step 2: Deploy preview if access exists**
 
-If Vercel account/CLI available, deploy a preview and record URL; otherwise record “chưa deploy — thiếu quyền/domain” in `docs/qa/phase-1-report.md`. Do not push to git without approval.
+If DigitalOcean/CI access available, deploy a preview and record URL; otherwise record “chưa deploy — thiếu quyền/domain” in `docs/qa/phase-1-report.md`. Do not push to git without approval.
 
 - [ ] **Step 3: Final verification**
 

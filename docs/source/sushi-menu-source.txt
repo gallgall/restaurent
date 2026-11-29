@@ -1,0 +1,276 @@
+PAGES: 6
+
+=== PAGE 1 ===
+Sushi List
+Sushi Menüs
+S1. Menü 1 (A,D,F) : 9,90
+8 Kappa Maki,8 Kamayo Maki,8 Avocado Maki,2 Nigiri,1 Avocado,1 Shiitake
+S2. Menü 2 : 11,50
+8 Oshinko Maki,8 Avocado Rollen,2 Nigiri,1 Shiitake,1 Inari
+S3. Menü 3 : 14,90
+1 Miso,8 Paprika Maki,8 Veggie I-O,3 Nigiri,1 Kampyo,1 Avocado,1 Shiitake
+S4. Menü 4 : 10,90,
+8 Kali Maki,8 Sake Maki,2 Nigiri: Sake
+S5. Menü 5 : 11,90
+8 Sake Maki,4 Kali I-O,1 Maguro Nigiri,1 Sake Nigiri
+S6. Menü 6 : 13,90
+8 Sake Roll,8 Ebi Maki,2 Nigiri : Sake,Maguro
+S7. Nigiri Menü(B) : 14,90
+6 Nigiri: Sake,Maguro,Ebi,Ika,Avocado,Unagi
+S8. Philadelphia Menu(A,B,D,G,K,F) : 17,90
+8 Philadelphia I-O,8 Sake Avocado Maki,2 Ebi Nigiri & 2 Sake Nigiri
+S9. Aiko Menü : 18.90
+6 Aiko Rollen,8 Sake Avocado Maki,2 Maguro Nigiri % 2 Sake Nigiri
+S10. Tuna Menü : 17,90
+8 Maguro Crunchy,8 Sake Avocado Maki,2 Maguro Nigiri,2 Lachs Nigiri
+S11. Tori Menü : 15,90
+6 Yakitori Big Rolls,2 Tori Maki,8 Tori I-O
+S12. Deluxe Menü(Für 2 Personen) : 32,00
+8 Sake Maki,8 California Maki,8 Sake I-O,8 Sake Rolls,8 Ebi Rolls,2 Nigiri Sake,2 Nigiri
+Sake,2 Nigiri Maguro
+S13. Deluxe Menü 3S : 45,00
+8 Ebi Tempura I-O,8 Sake I-O,6 Sake Sashimi,6 3S Rollen,8 California Maki,8 Sake Maki,1
+Sake Nigiri,1 Maguro Nigiri & 1 Ebi Nigiri
+Maki (8 Stk.)
+M1. Sake(D) : 4,20
+Lachs
+M2. Sake Avocado(D) : 4,50
+Lachs Avocado
+M3. Sake Kappa(D) : 4,50
+Lachs,Gürke
+M4. Tekka(D) : 4,50
+Thunfisch
+M5. Spicy Tuna(D) : 4,80
+Thunfisch,Lauch,Chili
+M6. Ebi(B) : 4,20
+Garnelen
+M7. Ebi Avocado(B) : 4,50
+Garnelen,Avocado
+M8. California : 3,90
+Surimi,Avocado
+
+=== PAGE 2 ===
+M9. Salmon Skin : 3,90
+Gegrillte Lachshaut,Unagi Soße
+M10. Tuna Cooked : 4,50
+Gekochter,Thunfisch,Mayo,Chili,Lauch
+M11. Sake Cooked : 4,50
+Gekochter Lachs,Mayo,Chili
+M12. Tori : 4.20
+Hähnchenstreifen
+M13. Kappa : 3,90
+Gurke,Frischkäse
+M14. Avocado : 3,90
+Avocado
+M15. Tamago : 3,90
+Japanische-Omelette
+M16. Unagi : 4,50
+Flussaal
+M17. Inari : 3,90
+Marinierte Tofu
+M18. Shiitake : 3,90
+Japan-Pilz
+M19. Kampyo : 3,90
+Kürbis
+M20. Rucula : 3,90
+Rucola,Frischkäse,Sesam
+M21. Paprika : 3,90
+Paprika
+Inside Out Sushi (8 Stk.)
+U1. Sake I-O : 7,50
+Lachs,Avocado - umgedrehte Maki mit Sesam und Fischrogen
+U2. Maguro I-O : 8,90
+Thunfisch,Gurke - umgedrehte Maki mit Sesam und Fischrogen
+U3. Ebi I-O : 8,50
+Garnelen,Avocado - umgedrehte Maki mit Sesam und Fischrogen
+U4. Ebi Tempura I-O : 8,90
+Panierte Garnelen,Frischkäse,Gurke - umgedrehte Maki mit Sesam und Fischrogen
+U5.Veggie I-O : 7,20
+Kürbis,Rettich,Avocado,Sesam - umgedrehte Maki mit Sesam
+U6. Rucola Kappa I-O : 7,20
+Rucola,Gurke,Frischkäse - umgedrehte Maki mit Sesam
+U7.California I-O : 7,50
+Krebsfleischimitat,Avocado - umgedrehte Maki mit Sesam und Fischrogen
+U8. Ebi Spicy I-O : 8,20
+Scharfe Garnelen,Gurke,Lauch - umgedrehte Maki mit Sesam und Fischrogen
+U9. Sake Spicy I-O : 8,20
+Scharfe Lachs,Gurke,Lauch - umgedrehte Maki mit Sesam und Fischrogen
+U10.Salmon Skin I-O : 7.50
+Lachshaut,Gurke,Aal - umgedrehte Maki mit Sesam und Fischrogen
+
+=== PAGE 3 ===
+U11.Maguro Spicy I-O : 8,90
+Scharfer Thunfisch,Gurke,Lauch - umgedrehte Maki mit Sesam und Fischrogen
+U12. Tamago I-O : 7,20
+Omelett,Avocado,Sesam - umgedrehte Maki mit Sesam
+U13.Lachs Cooked I-O : 7,80
+Gekochter Lachs,Mayo,Chili,Lauch,Gurke - umgedrehte Maki mit Sesam und Fischrogen
+U14.Tuna Cooked I-O : 7,80
+Gekochter Thunfisch,Mayo,Chili,Lauch,Gurke - umgedrehte Maki mit Sesam und Fischrogen
+U15.Tori I-O : 7,50
+Mariniertes Hühnerfleisch,Gurke,Sesam.Frischkäse - umgedrehte Maki mit Sesam
+U16. Lachs Rucula I-O : 8,20
+Lachs,Frischkäse,Rucola,Sesam - umgedrehte Maki mit Sesam
+Crunchy Inside Out Sushi (8 Stk.)
+C1. Sake Crunchy : 7,50
+Lachs,Avocado,Frischkäse - umhüllt mit knusprigen Tempura-Flocken,Spezialsoße und
+Sesam
+C2. Maguro Crunchy : 8,90
+Scharfe Thunfisch,Lauch,Gurke - umhüllt mit knusprigen Tempura-Flocken,Spezialsoße und
+Sesam
+C3. Ebi Crunchy : 8.50
+Scharfe Garnelen,Lauch,Gurke - umhüllt mit knusprigen Tempura-Flocken,Spezialsoße und
+Sesam
+C4. Skin Crunchy : 7,50
+Gegrillte Lachshaut,Gurke,Aal - umhüllt mit knusprigen Tempura-Flocken,Spezialsoße und
+Sesam
+C5. Salmon Tempura Crunchy : 8.20
+Panierter Lachs,Frischkäse - umhüllt mit knusprigen Tempura-Flocken,Spezialsoße und
+Sesam
+C6. Tuna Crunchy : 8,20
+Gekochter,scharfer Thunfisch,Mayo,Gurke - umhüllt mit knusprigen Tempura-
+Flocken,Spezialsoße und Sesam
+C7. Tori Crunchy : 8,20
+Panierte Hühnerfleisch- und Frischkäserollen mit Gurken,umhüllt mit knusprigen Tempura-
+Flocken,Spezialsoße und Sesam
+Sashimi (6 Stk.)
+Sa1. Sake (6 Stk.) : 13,90
+Lachs
+Sa2. Maguro (6 Stk.) : 14,9
+Thunfisch
+Sa3. Sake & Maguro : 18,00
+Lachs (5 Stk.) & Thunfisch (5 Stk.)
+Sa4. Sake Special : 14,90
+angebratener Lachs mit Spezial-Soße
+Sa5. Maguro Special : 14,90
+angebratener Thunfisch mit Spezial-Soße
+
+=== PAGE 4 ===
+Nigiri (2 Stk.)
+N1. Sake(D) : 3,90
+Lachs
+N2. Maguro(D) : 4,50
+Thunfisch
+N3. Amaebi(B) : 4,50
+Süßwasser-Garnelen
+N4. Ebi(D) : 4,20
+Garnelen
+N5.Ikura(D) : 4,50
+Lachskaviar
+N6. Unagi(D) : 4,50
+Süßwasseraal
+N7.Kani(A,B,D,1,2,4) : 3,50
+Surimi
+N8. Tamago(C) : 3,50
+Omelett
+N9.Ika(D) : 3,90
+Titanic
+N10.Inari(F) : 3,50
+Tofu
+N11. Shiitake(A,D,F) : 3.50
+Japanische Piltze
+N12. Avocado : 3,20
+Avocado
+Panierte Mini Rolls (8 Stk.)
+P1. 3S Roll(A,D,G,K) : 8,20
+Lachs,Gurke,Avocado,Frischkäse - serviert mit Spezialsoßen und Sesam
+P2. Aiko Rolls(A,D,G,K) : 8,20
+Gekochter Thunfisch,Lauch,Mayo,Chili,Gurke - serviert mit Spezialsoßen und Sesam
+P3. Viet Rolls(A,B,D,G,K,1,2,4) : 8,20
+Lachshaut,Aal,Surimi,Gurke,Frischkäse - serviert mit Spezialsoßen und Sesam
+P4. Fuji San Rolls(A,D,G,K) : 8,50
+Garnelen,Gurke,Avocado,Frischkäse - serviert mit Spezialsoßen und Sesam
+P5. Emilia Rolls(A,K) : 7,90
+Avocado,Paprika,Gurke,Kürbis,Shiitake - serviert mit Spezialsoßen und Sesam
+P6. Yakitori Rolls(A,G,K) : 8,20
+Hähnchen,Avocado,Gurke,Frischkäse - serviert mit Spezialsoßen und Sesam
+P7. Anna Rolls(A,D,K) : 8,20
+Gekochter Lachs,Mayo,Chili,Gurke,Avocado - serviert mit Spezialsoßen und Sesam
+Panierte Mini Rolls (8 Stk.)
+Pa1. Sake Rolls(A,D,G,K) : 6,50
+Lachs - serviert mit Spezialsoßen und Sesam
+Pa2. Ebi Rolls(A,B,G,K) : 6,90
+Garnelen,Lauch,Frischkäse - serviert mit Spezialsoßen und Sesam
+Pa3. Spicy Rolls(A,D,K) : 6,90
+
+=== PAGE 5 ===
+Thunfisch,Chili,Lauch - serviert mit Spezialsoßen und Sesam
+Pa4. Anna Rolls(A,D,K) : 6,90
+Gekochter Lachs,Mayo,Chili - serviert mit Spezialsoßen und Sesam
+Pa5. Veggie Rolls(A,K)
+Shiitake,Kürbis - serviert mit Spezialsoßen und Sesam
+Pa6. Avocado Rolls(A,G,K) : 6,50
+Avocado,Frischkäse - serviert mit Spezialsoßen und Sesam
+Pa7. Tori Rolls
+Hähnchen,Frischkäse - serviert mit Spezialsoßen und Sesam
+Special Rolls 4 Stk. 8 Stk.
+Sp1. 3S Rolls(A,C,F) : 7.50 6,50
+Avocado,Inari und Gurke - umwickelt mit Avocado
+Sp2. Mango Thunfisch Roll(A,D,G) 7,50 6,50
+Gekochter Thunfisch,Mayonnaise,Lauch,Chili,Gurke - umwickelt mit Mango,serviert mit
+Spezialsoßen und Sesam
+Sp3. Fire Tuna(A,D,G) : 7,50 6,50
+Paniertes Gemüse,Frischkäse - umwickelt mit flambierten Thunfisch
+Sp4. Fire Salmon(A,D,G) : 7,50 6,50
+Paniertes Gemüse,Frischkäse - umwickelt mit flambiertem Lachs
+Sp5. Tiger Rolls(A,G,N,B) : 7,50 6,50
+Garnelen-Tempura und Gurke - umwickelt mit Aal.serviert mit Spezialsoßen und Sesam
+Sp6. Chicken Rolls(1,2,4,11,G) : 7,50 6,50
+Gegrillte Hähnchen Filetstreifen,Mango und Oshinko - umwickelt mit Gurke
+Sp7. Fire Ocean Rolls(A,B,G,D) : 7,50 6,50
+Panierte Garnelen,Frischkäse,Gurke - umwickelt mit flambiertem Lachs und
+Thunfisch,serviert mit Spezilsoßen und Sesam
+Sp8. Tuna Rolls(D,G) 7,50 6,50
+Gekochter Thunfisch,Mayo,Lauch,Chili,Gurke - umwickelt mit Röstzwiebel,serviert mit
+Spezialsoßen und Sesam
+Sp9. Philadelphia Rolls(A,B,D,G) : 7,50 6,50
+Gemüse-Tempura und Frischkäse - umwickelt mit Lachs,serviert mit Spezialsoßen und
+Sesam
+Sp10, Kyoto Rolls(C,D) : 7,50 6,50
+Lachs,Avocado,Gurke,Frischkäse - umwickelt mit Avocado,serviert mit Spezialsoßen und
+Sesam
+Sp11. Sake Alaska Rolls(B,C,D) : 7,50 6,50
+Lachs,Avocado,Gurke,Frischkäse - umwickelt mit Lachs,serviert mit Spezialsoßen und
+Sesam
+Sp12. Omelette Rolls(B,C) : 7,50 6,50
+Omelett,Avocado,Surimi,Frischkäse - umwickelt mit Garnelen,serviert mit Spezialsoßen und
+Sesam
+Sp13. Dragon Rolls(A,B,G,D) : 7,50 6,50
+Panierte Garnelen,Frischkäse,Gurke - umwickelt mit Lachs,serviert mit Spezialsoßen und
+Sesam
+Sp14. Fuji Rolls(A,D,G) : 7,50 6,50
+
+=== PAGE 6 ===
+Ebi,Avocado,Gurke,Frischkäse,Gurke - umwickelt mit Avocado,serviert mit Spezialsoßen
+und Sesam
+Sp15. Tempura Special Rolls(A,B,G,D) : 7,50 6,50
+Panierte Lachs,Frischkäse,Gurke - umwickelt mit Garnelen,serviert mit Spezialsoßen und
+Sesam
+Sp16. Taiko Rolls(A,B,G,D) : 7,50 6,50
+Garnelen,Avocado,Gurke,Frischkäse - umwickelt mit Lachs und Thunfisch
+Fire Special Nigiri
+F1. Maguro Aburi(D,K) : 5,20
+Thunfisch - Flugfisch-Kaviar,Sesam,Frühlingzwiebeln und Spezialsoße, flambiert
+F2.Sake Aburi(D,K) : 4,50
+Lachs - Flugfisch-Kaviar,Sesam,Frühlingzwiebeln und Spezialsoße, flambiert
+F3.Squid Aburi(D,K) : 4,50
+Tintenfisch - Flugfisch-Kaviar,Sesam,Frühlingzwiebeln und Spezialsoße, flambiert
+F4.Maguro-Tatar(D,K) : 4,90
+Gurkenhülle mit scharfem Thunfisch,Lauch - Flugfisch-Kaviar,Sesam,Frühlingzwiebeln und
+Spezialsoße, flambiert
+F5.Salmon Rose(A,G,K) : 5,50
+Flambierter gehackter Lachs,Mayonnaise,Lauch - Flugfisch-Kaviar,Sesam,Frühlingzwiebeln
+und Spezialsoße, flambiert
+Temaki
+Te1. Maguro Temaki : 5,90
+Thunfisch,Gurken,Avocado
+Te2. Sake Temaki : 4,90
+Lachs,Avocado.Gurken
+Te3. California Temaki : 4,60
+Surimi,Avocado,Gurken
+Te4. Salmon Skin Temaki : 4,90
+Lachshaut,Gurke,Aal
+Te5. Tamago Temaki : 4,60
+Omelett,Avocado,Gurken
+Te6. Inari Avocado Temaki : 4,60
+Tofu,Gurken,Avocado

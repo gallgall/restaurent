@@ -41,3 +41,29 @@
 - Wave 3: pages in parallel via Workflow.
 - Wave 4: SEO, E2E/axe, independent reviews.
 - Wave 5: integration, `pnpm verify`, preview, update artifact.
+
+## Wave 2 – foundation – 2026-11-29
+
+Completed tasks:
+- Task 1: scaffold and quality gates.
+- Task 2: Night Market tokens, self-hosted Bricolage Grotesque + Be Vietnam Pro via `next/font`, dark/light theme toggle; 8 tests total at this point.
+- Task 3: Zod content schemas, site config, provisional hours, A–N / 1–13 allergen legend, Europe/Berlin open-status logic.
+- Task 6: next-intl de/en/vi routing, localized pathnames, message dictionaries, Next 16 `proxy.ts` locale routing.
+- Task 7: localized layout, header/footer, mobile nav, locale switcher, theme toggle, skip link.
+
+Verification:
+- `pnpm typecheck` — pass
+- `pnpm lint` — pass
+- `pnpm test` — 6 files, 17 tests pass
+- `pnpm build` — pass; `/`, `/en`, `/vi` return 200 in dev
+- `pnpm verify` — not rerun after Wave 2 yet; build/test individually pass
+
+Workflow Wave 1:
+- `phase1-wave1-content` launched; drafts produced:
+  - `docs/drafts/main-menu.json` — 10 categories, 49 items, 175 variants (needs critic/QA; prototype said 146).
+  - `docs/drafts/sushi-menu.json` — 10 categories, 109 items, 125 variants.
+  - `docs/drafts/prototype-audit.md`, `docs/drafts/legal-outline.md`.
+- Critic pending; do not integrate drafts until its report is reviewed.
+
+Artifact:
+- Local dashboard updated to reflect Wave 2; publish still blocked by auth (see above).
