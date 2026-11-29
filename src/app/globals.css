@@ -15,6 +15,16 @@
   --font-body: var(--font-be-vietnam);
 }
 
+/* Horizontal chip rails scroll by touch/trackpad without a native bar. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 :root {
   --bg: #0a0f0c;
   --surface: #111813;

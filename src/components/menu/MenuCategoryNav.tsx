@@ -29,7 +29,7 @@ export function MenuCategoryNav({
       aria-label={copy[locale].label}
       className="sticky top-[78px] z-20 border-b border-line bg-bg/95 backdrop-blur"
     >
-      <Container className="flex gap-2 overflow-x-auto py-3">
+      <Container className="scrollbar-none flex gap-2 overflow-x-auto py-3">
         {categories.map((category) => {
           const active = category.id === activeId;
 
