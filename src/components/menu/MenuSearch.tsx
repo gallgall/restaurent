@@ -75,7 +75,7 @@ export function MenuSearch({
           }}
           placeholder={t("search")}
           autoComplete="off"
-          className="h-10 w-full rounded-[var(--radius)] border border-line bg-surface pr-4 pl-10 text-sm text-ink transition-colors placeholder:text-muted hover:border-muted focus:border-muted"
+          className="menu-search-input h-10 w-full rounded-[var(--radius)] border border-line bg-surface pr-4 pl-10 text-sm text-ink transition-colors placeholder:text-muted hover:border-muted focus:border-muted"
         />
       </div>
       <p

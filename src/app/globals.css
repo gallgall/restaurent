@@ -138,6 +138,10 @@ img {
   background-size: 160px 160px;
 }
 
+.menu-search-input:focus-visible {
+  outline-color: var(--muted);
+}
+
 .theme-toggle {
   display: inline-grid;
   width: 40px;
