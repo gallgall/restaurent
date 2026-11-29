@@ -281,7 +281,7 @@
       </div>
     </div>
     <div class="topbar-meta">
-      <strong>Cập nhật 30.11.2026 · 06:36</strong><br>
+      <strong>Cập nhật 30.11.2026 · 06:45</strong><br>
       Branch <code>feat/phase-1-production</code>
     </div>
   </header>
@@ -289,18 +289,18 @@
   <section class="hero" aria-labelledby="page-title">
     <div>
       <div class="eyebrow">Production progress</div>
-      <h1 id="page-title">Launch prep. Chờ dữ liệu chủ quán.</h1>
+      <h1 id="page-title">Owner preview CI/CD sẵn sàng.</h1>
       <p class="lede">
-        Code và QA đã xong: 129 unit + 56 E2E trên standalone build, axe pass, SEO DE/EN/VI. Đã thêm launch gate, workflow deploy tay, Caddyfile, systemd unit và runbook DigitalOcean. Public launch vẫn bị chặn bởi domain, dữ liệu pháp lý, giờ chính xác, xác nhận allergen, ảnh thật/duyệt VI và access deploy — không phải bởi code.
+        Code và QA đã xong: 129 unit + 56 E2E trên standalone build, axe pass, SEO DE/EN/VI. Workflow GitHub Actions giờ build và deploy preview lên droplet mỗi lần push <code>main</code>, dùng GitHub Secrets, basic auth + noindex và Resend test. Public launch vẫn chờ dữ liệu pháp lý/domain/ảnh/VI/allergen.
       </p>
-      <div class="status-pill"><span class="dot"></span> Launch prep · 129 unit + 56 E2E · gate blocked 6 · chưa deploy</div>
+      <div class="status-pill"><span class="dot"></span> Owner preview CI/CD · 129 unit + 56 E2E · chờ GitHub Secrets · chưa public launch</div>
     </div>
 
     <aside class="summary" aria-label="Tóm tắt tiến độ">
       <div class="summary-label">Tasks hoàn thành</div>
       <div class="summary-value">14 <span>/ 15</span></div>
       <div class="bar" role="progressbar" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100" aria-label="14 trên 15 task"><span></span></div>
-      <div class="summary-note">Task 15: local QA + deploy package · chờ owner inputs/access</div>
+      <div class="summary-note">Task 15: owner preview CI/CD · chờ GitHub Secrets để chạy</div>
       <dl class="summary-grid">
         <div><dt>Unit tests</dt><dd>129 / 129 pass</dd></div>
         <div><dt>E2E tests</dt><dd>56 / 56 pass</dd></div>
@@ -369,7 +369,7 @@
           <tr><td class="task-id">12</td><td class="task-name">Legal & Allergen pages</td><td><span class="chip done">Done</span></td><td>Impressum/Datenschutz placeholders</td></tr>
           <tr><td class="task-id">13</td><td class="task-name">SEO, schema, sitemap</td><td><span class="chip done">Done</span></td><td>hreflang de/en/vi · JSON-LD · sitemap 24 URL · OG</td></tr>
           <tr><td class="task-id">14</td><td class="task-name">E2E, axe, CI</td><td><span class="chip done">Done</span></td><td>56 tests · 6 axe runs · standalone server · CI</td></tr>
-          <tr><td class="task-id">15</td><td class="task-name">Preview, QA, artifact</td><td><span class="chip pending">Launch prep</span></td><td>Gate + deploy workflow + runbook · chờ domain/legal/access</td></tr>
+          <tr><td class="task-id">15</td><td class="task-name">Preview, QA, artifact</td><td><span class="chip pending">CI/CD ready</span></td><td>Preview workflow + basic auth/noindex · chờ GitHub Secrets</td></tr>
         </tbody>
       </table>
     </div>
@@ -395,7 +395,8 @@
           <li><span class="mark done">✓</span><span>DE luôn mặc định tại <code>/</code>; tắt redirect theo ngôn ngữ browser; nút đổi ngôn ngữ trên mobile header <small>D-042</small></span></li>
           <li><span class="mark done">✓</span><span>Signature Sushi dùng 4 ảnh sushi stock có nhãn “Symbolbild” + credit; thay ảnh thật trước launch <small>D-043</small></span></li>
           <li><span class="mark done">✓</span><span>Menu một trang hai section, bỏ switch; search thu gọn bằng kính lúp, chip flat list có emoji, hai hero đồng nhất <small>D-044</small></span></li>
-          <li><span class="mark done">✓</span><span>Launch gate + deploy package: check env/legal/hours, workflow deploy tay, Caddy/systemd/runbook <small>D-045</small></span></li>
+          <li><span class="mark done">✓</span><span>Launch gate + deploy package: check env/legal/hours, Caddy/systemd/runbook <small>D-045</small></span></li>
+          <li><span class="mark done">✓</span><span>Owner preview CI/CD: push main → GitHub Actions build/deploy, GitHub Secrets, basic auth + noindex, Resend test <small>D-046</small></span></li>
           <li><span class="mark done">✓</span><span>Deploy: set NEXT_PUBLIC_SITE_URL thật; Cloudflare Web Analytics cookieless khi deploy <small>D-039, D-040</small></span></li>
         </ul>
       </div>
@@ -403,7 +404,7 @@
         <h3>Chờ chủ quán</h3>
         <ul class="list">
           <li><span class="mark blocked">!</span><span>Domain + email doanh nghiệp · Impressum/Datenschutz thật <small>Chặn launch, không chặn build</small></span></li>
-          <li><span class="mark blocked">!</span><span>Access: GitHub environment/secrets, DigitalOcean droplet, Cloudflare DNS, Resend domain <small>docs/launch-runbook.md</small></span></li>
+          <li><span class="mark blocked">!</span><span>GitHub Secrets cho preview: DEPLOY_HOST/USER/SSH_KEY, PREVIEW_URL, basic auth, Resend test <small>docs/preview-cicd.md</small></span></li>
           <li><span class="mark open">·</span><span>Xác nhận H/I (Schalenfrüchte) + sulfite (12) và các món thiếu mã allergen <small>Allergen page</small></span></li>
           <li><span class="mark open">·</span><span>Review bản dịch VI · ảnh thật/logo · giờ chính xác · takeaway/delivery <small>Content TODO</small></span></li>
           <li><span class="mark open">·</span><span>Google Business Profile sau website + email <small>D-016</small></span></li>
@@ -434,6 +435,7 @@
     </div>
     <div class="panel">
       <ul class="list">
+        <li><span class="mark done">→</span><span>Owner preview CI/CD: <code>docs/preview-cicd.md</code> · <code>.github/workflows/deploy.yml</code></span></li>
         <li><span class="mark done">→</span><span>Launch gate: <code>pnpm launch:check</code> · Runbook: <code>docs/launch-runbook.md</code></span></li>
         <li><span class="mark done">→</span><span>Local preview: <code>pnpm build && node .next/standalone/server.js</code></span></li>
         <li><span class="mark done">→</span><span>Plan: <code>docs/superpowers/plans/2026-11-29-3s-sushi-phase-1-production.md</code></span></li>

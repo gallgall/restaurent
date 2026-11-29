@@ -1,38 +1,34 @@
-name: Deploy production
+name: Deploy owner preview
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      ref:
-        description: Git ref to deploy
-        required: true
-        default: main
-        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: deploy-production
+  group: deploy-owner-preview
   cancel-in-progress: false
 
 jobs:
   build:
-    name: Build release
+    name: Build preview release
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
       sha: ${{ steps.package.outputs.sha }}
+      site_url: ${{ steps.site.outputs.site_url }}
+      site_host: ${{ steps.site.outputs.site_host }}
     env:
-      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+      # The preview must remain a noindex, access-controlled review build.
       RESEND_API_KEY: ""
       RESERVATION_TO_EMAIL: ""
       RESERVATION_FROM_EMAIL: ""
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.ref }}
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
@@ -43,20 +39,41 @@ jobs:
           node-version: 22
           cache: pnpm
 
-      - name: Validate production URL
+      - name: Resolve preview URL
+        id: site
+        env:
+          PREVIEW_URL: ${{ secrets.PREVIEW_URL }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
         run: |
-          case "$NEXT_PUBLIC_SITE_URL" in
+          set -euo pipefail
+          if [ -z "${DEPLOY_HOST:-}" ]; then
+            echo "Missing GitHub secret: DEPLOY_HOST" >&2
+            exit 1
+          fi
+          SITE_URL="${PREVIEW_URL:-}"
+          if [ -z "$SITE_URL" ]; then
+            if [[ "$DEPLOY_HOST" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              SITE_URL="https://${DEPLOY_HOST}.sslip.io"
+            else
+              SITE_URL="https://${DEPLOY_HOST}"
+            fi
+          fi
+          SITE_URL="${SITE_URL%/}"
+          case "$SITE_URL" in
             https://*) ;;
-            *) echo "Set repository variable NEXT_PUBLIC_SITE_URL to the https production origin." >&2; exit 1 ;;
+            *) echo "PREVIEW_URL/DEPLOY_HOST must resolve to an https URL." >&2; exit 1 ;;
           esac
-          case "$NEXT_PUBLIC_SITE_URL" in
-            *localhost*|*127.0.0.1*|*0.0.0.0*) echo "Refusing to deploy with a local site URL." >&2; exit 1 ;;
-          esac
+          SITE_HOST="$(node -e 'const u=new URL(process.argv[1]); if(u.pathname!=="/"||u.search||u.hash) process.exit(1); console.log(u.hostname)' "$SITE_URL")"
+          echo "site_url=$SITE_URL" >> "$GITHUB_OUTPUT"
+          echo "site_host=$SITE_HOST" >> "$GITHUB_OUTPUT"
+          echo "Preview URL: $SITE_URL"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Verify
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ steps.site.outputs.site_url }}
         run: pnpm verify
 
       - name: Package standalone release
@@ -76,21 +93,71 @@ jobs:
       - name: Upload release archive
         uses: actions/upload-artifact@v4
         with:
-          name: release-${{ github.run_id }}
+          name: preview-release-${{ github.run_id }}
           path: release.tar.gz
           retention-days: 7
 
   deploy:
-    name: Deploy to droplet
+    name: Deploy preview to droplet
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    environment: production
+    timeout-minutes: 25
     steps:
+      - name: Checkout deploy assets
+        uses: actions/checkout@v4
+
       - name: Download release archive
         uses: actions/download-artifact@v4
         with:
-          name: release-${{ github.run_id }}
+          name: preview-release-${{ github.run_id }}
+
+      - name: Validate deploy secrets
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESERVATION_TO_EMAIL: ${{ secrets.RESERVATION_TO_EMAIL }}
+          RESERVATION_FROM_EMAIL: ${{ secrets.RESERVATION_FROM_EMAIL }}
+          PREVIEW_BASIC_AUTH_PASSWORD: ${{ secrets.PREVIEW_BASIC_AUTH_PASSWORD }}
+          ACME_EMAIL: ${{ secrets.ACME_EMAIL }}
+        run: |
+          set -euo pipefail
+          for name in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY RESEND_API_KEY RESERVATION_TO_EMAIL RESERVATION_FROM_EMAIL PREVIEW_BASIC_AUTH_PASSWORD ACME_EMAIL; do
+            if [ -z "${!name:-}" ]; then
+              echo "Missing GitHub secret: $name" >&2
+              exit 1
+            fi
+          done
+
+      - name: Render preview configuration
+        env:
+          PREVIEW_USER: ${{ secrets.PREVIEW_BASIC_AUTH_USER }}
+          PREVIEW_PASSWORD: ${{ secrets.PREVIEW_BASIC_AUTH_PASSWORD }}
+          ACME_EMAIL: ${{ secrets.ACME_EMAIL }}
+          SITE_URL: ${{ needs.build.outputs.site_url }}
+          SITE_HOST: ${{ needs.build.outputs.site_host }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESERVATION_TO_EMAIL: ${{ secrets.RESERVATION_TO_EMAIL }}
+          RESERVATION_FROM_EMAIL: ${{ secrets.RESERVATION_FROM_EMAIL }}
+        run: |
+          set -euo pipefail
+          PREVIEW_USER="${PREVIEW_USER:-owner}"
+          PASSWORD_HASH="$(docker run --rm caddy:2.10-alpine caddy hash-password --plaintext "$PREVIEW_PASSWORD")"
+          test -n "$PASSWORD_HASH"
+          umask 077
+          {
+            printf 'NEXT_PUBLIC_SITE_URL=%s\n' "$SITE_URL"
+            printf 'RESEND_API_KEY=%s\n' "$RESEND_API_KEY"
+            printf 'RESERVATION_TO_EMAIL=%s\n' "$RESERVATION_TO_EMAIL"
+            printf 'RESERVATION_FROM_EMAIL=%s\n' "$RESERVATION_FROM_EMAIL"
+          } > runtime.env
+          {
+            printf 'PREVIEW_DOMAIN=%s\n' "$SITE_HOST"
+            printf 'PREVIEW_USER=%s\n' "$PREVIEW_USER"
+            printf 'PREVIEW_PASSWORD_HASH=%s\n' "$PASSWORD_HASH"
+            printf 'ACME_EMAIL=%s\n' "$ACME_EMAIL"
+          } > preview-caddy.env
 
       - name: Configure SSH
         env:
@@ -105,20 +172,36 @@ jobs:
           PORT="${DEPLOY_PORT:-22}"
           ssh-keyscan -p "$PORT" -H "$DEPLOY_HOST" >> "$HOME/.ssh/known_hosts"
 
-      - name: Upload and activate release
+      - name: Upload and activate preview
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
-          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          PREVIEW_USER: ${{ secrets.PREVIEW_BASIC_AUTH_USER }}
+          PREVIEW_PASSWORD: ${{ secrets.PREVIEW_BASIC_AUTH_PASSWORD }}
+          SITE_HOST: ${{ needs.build.outputs.site_host }}
           RELEASE_SHA: ${{ needs.build.outputs.sha }}
         run: |
           set -euo pipefail
           PORT="${DEPLOY_PORT:-22}"
-          BASE="${DEPLOY_PATH:-/srv/3s-sushi}"
-          ARCHIVE="/tmp/3s-sushi-${RELEASE_SHA}.tar.gz"
-          scp -P "$PORT" -i "$HOME/.ssh/deploy_key" release.tar.gz \
-            "$DEPLOY_USER@$DEPLOY_HOST:$ARCHIVE"
+          PREVIEW_USER="${PREVIEW_USER:-owner}"
+          REMOTE="$(mktemp -d)"
+          cp release.tar.gz "$REMOTE/3s-sushi-${RELEASE_SHA}.tar.gz"
+          cp runtime.env preview-caddy.env deploy/3s-sushi.service \
+            deploy/Caddyfile.preview deploy/remote-preview-deploy.sh "$REMOTE/"
+          scp -P "$PORT" -i "$HOME/.ssh/deploy_key" \
+            "$REMOTE/3s-sushi-${RELEASE_SHA}.tar.gz" \
+            "$REMOTE/runtime.env" "$REMOTE/preview-caddy.env" \
+            "$REMOTE/3s-sushi.service" "$REMOTE/Caddyfile.preview" \
+            "$REMOTE/remote-preview-deploy.sh" \
+            "$DEPLOY_USER@$DEPLOY_HOST:/tmp/"
+          if [ "$DEPLOY_USER" = "root" ]; then
+            REMOTE_COMMAND="bash /tmp/remote-preview-deploy.sh '$RELEASE_SHA'"
+          else
+            REMOTE_COMMAND="sudo bash /tmp/remote-preview-deploy.sh '$RELEASE_SHA'"
+          fi
           ssh -p "$PORT" -i "$HOME/.ssh/deploy_key" \
-            "$DEPLOY_USER@$DEPLOY_HOST" \
-            "sudo /usr/local/bin/3s-sushi-deploy '$RELEASE_SHA' '$ARCHIVE' '$BASE'"
+            "$DEPLOY_USER@$DEPLOY_HOST" "$REMOTE_COMMAND"
+          curl --retry 12 --retry-delay 5 --retry-all-errors -fsS \
+            -u "$PREVIEW_USER:$PREVIEW_PASSWORD" \
+            "https://$SITE_HOST/" -o /dev/null

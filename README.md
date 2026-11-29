@@ -54,8 +54,10 @@ CI runs both verification commands and uploads the Playwright report on failure.
 ## Production build
 
 The build is generated in CI; the droplet only serves it (D-028).
-`.github/workflows/deploy.yml` builds, tests and deploys a standalone release on
-manual dispatch. Server setup, secrets and rollback are documented in
+`.github/workflows/deploy.yml` builds, tests and deploys the **access-controlled
+owner preview** on every push to `main`. Required GitHub Secrets and the
+preview URL rules are documented in
+[`docs/preview-cicd.md`](docs/preview-cicd.md); the production runbook is
 [`docs/launch-runbook.md`](docs/launch-runbook.md).
 
 ```bash
@@ -75,6 +77,7 @@ standalone server can redirect-loop on `/`. Do not build on the 512 MB droplet.
 
 - Source of truth for menu/allergens: `docs/source/`
 - Open content items and launch blockers: `docs/content-todo.md`
+- Owner preview CI/CD: `docs/preview-cicd.md`
 - Launch runbook and owner inputs: `docs/launch-runbook.md`
 - All team decisions: `docs/decisions.md`
 - Design/plan: `docs/superpowers/`

@@ -151,6 +151,7 @@ German default follow-up (D-042): `/` now always serves German regardless of the
 
 - Re-ran the complete gate on `main`: `pnpm verify` passes (129 unit tests) and `pnpm test:e2e` passes 56/56.
 - Added `pnpm launch:check` (`scripts/launch-check.mjs`). It blocks the public launch when the site URL is missing/local/HTTP, Resend env is missing, legal copy still contains placeholders, or opening hours are still provisional.
-- Added manual production deploy workflow (`.github/workflows/deploy.yml`), Caddyfile, systemd unit, environment template and remote release script under `deploy/`.
+- Added a manual production-oriented deploy workflow, Caddyfile, systemd unit, environment template and remote release script under `deploy/`.
 - Added `docs/launch-runbook.md` covering owner inputs, DNS/Cloudflare, droplet bootstrap, GitHub secrets, first deploy, smoke checks and rollback.
-- Current launch check: **BLOCKED (6)** — missing site URL, three Resend env values, legal placeholders and provisional hours. This is intentional; no deploy was attempted.
+- Added owner-preview CI/CD (D-046): `.github/workflows/deploy.yml` deploys on push to `main` using GitHub Secrets, installs Node 22/Caddy on the droplet, serves with basic auth + `X-Robots-Tag: noindex`, and uses Resend test credentials. See `docs/preview-cicd.md`.
+- Current launch check: **BLOCKED (6)** — missing site URL, three Resend env values, legal placeholders and provisional hours. This is intentional; no public deploy was attempted. The preview pipeline is a separate, access-controlled exception.

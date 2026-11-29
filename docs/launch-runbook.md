@@ -2,6 +2,8 @@
 
 Cập nhật 2026-11-30. Trạng thái: **code và QA sẵn sàng; public launch đang bị chặn bởi dữ liệu chủ quán và access deploy**, không phải bởi code.
 
+> **Owner preview CI/CD:** `.github/workflows/deploy.yml` hiện deploy preview tự động khi push `main`, có basic auth + noindex. Secrets và cách chạy: [`docs/preview-cicd.md`](preview-cicd.md). Các mục production dưới đây (domain thật, Cloudflare, launch gate) vẫn chưa chạy.
+
 ## 1. Launch gate
 
 Chạy trước mọi lần deploy:
@@ -125,27 +127,21 @@ Chưa start service trước lần deploy đầu vì `/srv/3s-sushi/current` ch�
 
 ## 5. GitHub cấu hình
 
-Repository variables:
+**Owner preview (đang dùng):** xem danh sách secret đầy đủ trong [`docs/preview-cicd.md`](preview-cicd.md). Workflow tự chạy khi push `main` và có thể chạy tay; không cần `.env.local` hay thao tác local.
 
-- `NEXT_PUBLIC_SITE_URL=https://<domain>`
+Các mục dưới đây là cấu hình **production** tương lai, chưa dùng cho preview:
 
-Environment `production` secrets:
+- Repository variable `NEXT_PUBLIC_SITE_URL=https://<domain>`.
+- Environment `production` secrets: `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_PORT`, `DEPLOY_SSH_KEY`.
+- Production workflow sẽ dùng Caddyfile production (không basic auth), build với domain thật và chạy sau khi `pnpm launch:check` PASS.
 
-- `DEPLOY_HOST` — IP/hostname droplet
-- `DEPLOY_USER` — `deploy`
-- `DEPLOY_PORT` — thường `22`
-- `DEPLOY_PATH` — `/srv/3s-sushi`
-- `DEPLOY_SSH_KEY` — private key của deploy user
-
-Workflow `.github/workflows/deploy.yml` chạy tay (`workflow_dispatch`), build và test, đóng gói standalone, rồi gọi `/usr/local/bin/3s-sushi-deploy`. Nó giữ 5 release gần nhất để rollback.
-
-## 6. Trình tự launch
+## 6. Trình tự launch production
 
 1. Chủ quán điền mục 2; cập nhật `src/components/legal/copy.ts`, `src/content/site.ts`, `docs/content-todo.md`.
 2. Cập nhật ảnh/VI xong; chạy `pnpm verify && pnpm test:e2e`.
 3. Tạo `.env.local` production tạm (không commit), chạy `pnpm launch:check` → PASS.
-4. Setup droplet + Caddy + systemd (mục 4).
-5. Cấu hình GitHub (mục 5), chạy workflow **Deploy production**.
+4. Setup droplet + Caddy + systemd production (mục 4) khi chuyển khỏi preview.
+5. Cấu hình GitHub production (mục 5), chạy workflow production (chưa tạo; sẽ tách khỏi preview).
 6. Kiểm tra:
 
 ```bash
@@ -180,11 +176,12 @@ Nếu lỗi do env/Resend, sửa `/etc/3s-sushi.env` rồi restart; không cần
 - Rà allergen H/I + sulfite và các món “auf Anfrage” trước khi mở online ordering.
 - Không thêm Google Analytics/cookie tracking nếu chưa có consent.
 
-## 9. Preview cho owner review (ngoại lệ có kiểm soát)
+## 9. Preview cho owner review (CI/CD)
 
 Khi chủ quán muốn xem bản hiện tại trước khi có đủ mục 2:
 
-- Dùng `deploy/Caddyfile.preview` thay Caddyfile production: basic auth + `X-Robots-Tag: noindex`.
+- Workflow `.github/workflows/deploy.yml` tự deploy khi push `main`; hướng dẫn secret: [`docs/preview-cicd.md`](preview-cicd.md).
+- Dùng `deploy/Caddyfile.preview`: basic auth + `X-Robots-Tag: noindex`; workflow tự cài Caddy/Node và cấu hình.
 - Domain preview có thể dùng `https://<droplet-ip>.sslip.io` để có HTTPS mà chưa cần domain thật; Caddy vẫn cấp certificate bình thường.
 - Build với `NEXT_PUBLIC_SITE_URL=https://<droplet-ip>.sslip.io`; **không** dùng URL này cho launch thật, sau này phải rebuild với domain thật.
 - Legal/giờ/allergen vẫn là placeholder và chỉ owner xem; không gửi link preview ra ngoài.
