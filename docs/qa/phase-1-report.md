@@ -68,3 +68,8 @@ Workflow Wave 1:
 
 Artifact:
 - Local dashboard updated to reflect Wave 2; publish still blocked by auth (see above).
+
+## Wave 3 – pages – in progress
+
+- Workflow `phase1-wave3-pages` launched with 5 parallel page agents (home, menu, visit/reservation, about/contact, legal/allergen) plus an independent reviewer.
+- Do not edit page-owned files until the workflow completes.
