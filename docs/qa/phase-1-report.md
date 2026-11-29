@@ -121,9 +121,18 @@ Verification:
 | Command | Result |
 |---|---|
 | `pnpm verify` | Pass — typecheck, lint, 129/129 unit tests, standalone build |
-| `pnpm test:e2e` | Pass — 53/53 (24 routes, German default, theme, mobile nav, overflow, menu, reservation, map, secret scan, 6 axe, 3 served-SEO) |
+| `pnpm test:e2e` | Pass — 54/54 (24 routes, German default, theme, mobile nav, overflow, menu, reservation, map, secret scan, signature images, 6 axe, 3 served-SEO) |
 | Light-mode axe (home/menu/visit @ 1440) | 0 violations |
 | Horizontal overflow @ 390 / 1440 (DE/EN/VI) | None |
 
 German default follow-up (D-042): `/` now always serves German regardless of the browser's `Accept-Language`; EN/VI remain explicit (`/en`, `/vi`) or via the mobile/desktop language switcher. Added unit + E2E regression coverage for this.
+
+### Signature Sushi photos (D-043)
+
+- Four local Unsplash sushi placeholders were added to `public/images/` and credited in `docs/source/image-credits.md`.
+- Every Signature card shows the localized “Symbolbild” badge; alt text starts with the localized prefix; the section has a “Symbolbilder · werden durch eigene Fotos ersetzt.” note.
+- The four sushi items, names, prices, variant chips, order and menu links are unchanged; images are local, not remote runtime URLs.
+- Unit test pins four images, four badges and four `Symbolbild:` alts. A new E2E test proves the images load in the production build (`naturalWidth > 0`).
+- `pnpm verify` passes (129/129 unit) and `pnpm test:e2e` passes 54/54, including six axe runs and overflow checks.
+- Real restaurant photos remain a launch blocker.
 
