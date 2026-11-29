@@ -281,7 +281,7 @@
       </div>
     </div>
     <div class="topbar-meta">
-      <strong>Cập nhật 29.11.2026 · 17:55</strong><br>
+      <strong>Cập nhật 29.11.2026 · 18:15</strong><br>
       Branch <code>feat/phase-1-production</code>
     </div>
   </header>
@@ -289,23 +289,23 @@
   <section class="hero" aria-labelledby="page-title">
     <div>
       <div class="eyebrow">Production progress</div>
-      <h1 id="page-title">Wave 3 pages xong. Wave 4 SEO/E2E đang chạy.</h1>
+      <h1 id="page-title">Wave 4 xong. Wave 5 QA sẵn sàng.</h1>
       <p class="lede">
-        Tasks 1–12 đã xong: foundation, menu data và 5 nhóm trang production. Independent reviewer pass minor; các fix W3-01..W3-07 đã áp dụng. Wave 4 SEO/E2E đang chạy song song với 2 agents; còn review và Wave 5 preview/QA.
+        Tasks 1–14 đã xong: foundation, menu data, 5 nhóm trang production, SEO localized và E2E trên standalone build. Reviewer tìm 6 lỗi axe blocking + 4 follow-up; tất cả đã fix hoặc defer có ghi quyết định. Còn Wave 5 preview/QA và các blocker nội dung trước launch.
       </p>
-      <div class="status-pill"><span class="dot"></span> Tasks 1–12 done · Wave 4 SEO/E2E đang chạy 2 agents · chưa deploy</div>
+      <div class="status-pill"><span class="dot"></span> Tasks 1–14 done · 128 unit + 52 E2E · Wave 5 QA chờ · chưa deploy</div>
     </div>
 
     <aside class="summary" aria-label="Tóm tắt tiến độ">
       <div class="summary-label">Tasks hoàn thành</div>
-      <div class="summary-value">12 <span>/ 15</span></div>
-      <div class="bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="12 trên 15 task"><span></span></div>
-      <div class="summary-note">Tasks 1–12 · foundation + menus + pages</div>
+      <div class="summary-value">14 <span>/ 15</span></div>
+      <div class="bar" role="progressbar" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100" aria-label="14 trên 15 task"><span></span></div>
+      <div class="summary-note">Tasks 1–14 · pages + SEO + E2E production</div>
       <dl class="summary-grid">
-        <div><dt>Unit tests</dt><dd>109 / 109 pass</dd></div>
-        <div><dt>Build</dt><dd>Pass</dd></div>
-        <div><dt>Quyết định</dt><dd>D-001 → D-036</dd></div>
-        <div><dt>Blockers launch</dt><dd>4 mục content</dd></div>
+        <div><dt>Unit tests</dt><dd>128 / 128 pass</dd></div>
+        <div><dt>E2E tests</dt><dd>52 / 52 pass</dd></div>
+        <div><dt>Build</dt><dd>Standalone pass</dd></div>
+        <div><dt>Quyết định</dt><dd>D-001 → D-040</dd></div>
       </dl>
     </aside>
   </section>
@@ -331,15 +331,15 @@
         <div class="wave-title">Pages song song</div>
         <div class="wave-state">Đã xong · review pass minor</div>
       </div>
-      <div class="wave is-current">
+      <div class="wave is-done">
         <div class="wave-kicker">Wave 4</div>
         <div class="wave-title">SEO + E2E + review</div>
-        <div class="wave-state">Đang chạy 2 agents</div>
+        <div class="wave-state">Đã xong · W4-01..05 resolved</div>
       </div>
-      <div class="wave">
+      <div class="wave is-current">
         <div class="wave-kicker">Wave 5</div>
         <div class="wave-title">Preview + QA</div>
-        <div class="wave-state">Chờ</div>
+        <div class="wave-state">Đang chờ · chưa deploy</div>
       </div>
     </div>
   </section>
@@ -347,7 +347,7 @@
   <section aria-labelledby="tasks-title">
     <div class="section-head">
       <h2 id="tasks-title">Task board</h2>
-      <span class="section-note">1 done · 14 còn lại</span>
+      <span class="section-note">14 done · 1 còn lại</span>
     </div>
     <div class="table-wrap">
       <table>
@@ -367,8 +367,8 @@
           <tr><td class="task-id">10</td><td class="task-name">Visit + reservation API</td><td><span class="chip done">Done</span></td><td>Resend Route Handler · OSM click-to-load</td></tr>
           <tr><td class="task-id">11</td><td class="task-name">About & Contact</td><td><span class="chip done">Done</span></td><td>No fake claims/reviews</td></tr>
           <tr><td class="task-id">12</td><td class="task-name">Legal & Allergen pages</td><td><span class="chip done">Done</span></td><td>Impressum/Datenschutz placeholders</td></tr>
-          <tr><td class="task-id">13</td><td class="task-name">SEO, schema, sitemap</td><td><span class="chip pending">Pending</span></td><td>hreflang de/en/vi · Restaurant JSON-LD</td></tr>
-          <tr><td class="task-id">14</td><td class="task-name">E2E, axe, CI</td><td><span class="chip pending">Pending</span></td><td>3 locales · mobile/desktop</td></tr>
+          <tr><td class="task-id">13</td><td class="task-name">SEO, schema, sitemap</td><td><span class="chip done">Done</span></td><td>hreflang de/en/vi · JSON-LD · sitemap 24 URL · OG</td></tr>
+          <tr><td class="task-id">14</td><td class="task-name">E2E, axe, CI</td><td><span class="chip done">Done</span></td><td>52 tests · 6 axe runs · standalone server · CI</td></tr>
           <tr><td class="task-id">15</td><td class="task-name">Preview, QA, artifact</td><td><span class="chip pending">Pending</span></td><td>CI build + DigitalOcean Droplet (D-028)</td></tr>
         </tbody>
       </table>
@@ -390,6 +390,8 @@
           <li><span class="mark done">✓</span><span>P = Panierte Big Rolls · Pa = Panierte Mini Rolls · Pa5/Pa7 6,50 € <small>D-021</small></span></li>
           <li><span class="mark done">✓</span><span>Special Rolls 4 pcs 6,50 € / 8 pcs 7,50 €; legend allergen A–N + 1–13 <small>D-015, D-011</small></span></li>
           <li><span class="mark done">✓</span><span>Static/OSM map + Google directions; Resend server-side; no contact form <small>D-012, D-013</small></span></li>
+          <li><span class="mark done">✓</span><span>SEO localized + E2E trên standalone build; 128 unit + 52 E2E, 6 axe runs <small>D-038</small></span></li>
+          <li><span class="mark done">✓</span><span>Deploy: set NEXT_PUBLIC_SITE_URL thật; Cloudflare Web Analytics cookieless khi deploy <small>D-039, D-040</small></span></li>
         </ul>
       </div>
       <div class="panel">
@@ -412,8 +414,10 @@
     <dl class="test-grid">
       <div class="test"><dt>Typecheck</dt><dd class="ok">Pass</dd></div>
       <div class="test"><dt>Lint</dt><dd class="ok">Pass</dd></div>
-      <div class="test"><dt>Unit tests</dt><dd class="ok">109 / 109</dd></div>
-      <div class="test"><dt>Build</dt><dd class="ok">Pass</dd></div>
+      <div class="test"><dt>Unit tests</dt><dd class="ok">128 / 128</dd></div>
+      <div class="test"><dt>E2E + axe</dt><dd class="ok">52 / 52</dd></div>
+      <div class="test"><dt>SEO served HTML</dt><dd class="ok">DE / EN / VI</dd></div>
+      <div class="test"><dt>Build</dt><dd class="ok">Standalone pass</dd></div>
     </dl>
   </section>
 

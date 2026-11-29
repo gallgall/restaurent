@@ -75,6 +75,27 @@ Artifact:
 - Reviewer verdict: pass with minor issues; all W3-01..W3-07 resolved in `docs/drafts/wave-3-resolution.md`.
 - `pnpm verify` passes; 18 test files / 109 tests; all public DE/EN/VI routes return 200 in dev.
 
-## Wave 4 – SEO + E2E – in progress
+## Wave 4 – SEO + E2E – completed
 
-- Workflow `phase1-wave4-seo-e2e` launched with parallel SEO and Playwright/axe agents plus a reviewer.
+- Workflow `phase1-wave4-seo-e2e` produced localized metadata, canonical/hreflang, Restaurant JSON-LD, 24-URL sitemap, robots, and localized OG images.
+- Independent reviewer found 6 blocking axe `label-content-name-mismatch` failures plus four follow-ups; all resolved or explicitly deferred in `docs/drafts/wave-4-resolution.md` (D-038..D-040).
+- Accessibility fixes: brand link no longer overrides its visible name; allergen links put the visible code sequence first and expose the decoded legend as hidden text.
+- Playwright now serves the real standalone production artifact (`node .next/standalone/server.js` with copied static assets), not `next dev`/`next start`.
+- Added served-HTML SEO assertions for DE/EN/VI canonical, hreflang, JSON-LD type/url/inLanguage, and absence of fake ratings/reviews.
+- `NEXT_PUBLIC_SITE_URL` is pinned to `http://localhost:3000` in CI/Playwright; the real domain is a documented deploy prerequisite (D-039).
+- Cloudflare Web Analytics deferred to the Cloudflare deploy step (D-040); no analytics script ships in phase 1.
+
+Verification:
+
+| Command | Result |
+|---|---|
+| `pnpm typecheck` | Pass |
+| `pnpm lint` | Pass |
+| `pnpm test` | Pass — 20 files / 128 tests |
+| `pnpm test:e2e` | Pass — 52 tests (24 routes, theme, mobile nav, overflow, menu, reservation, map, secret scan, 6 axe, 3 served-SEO) |
+
+## Wave 5 – preview + QA – pending
+
+- Local production standalone smoke test is covered by the E2E suite.
+- No deploy yet: domain, business email, legal data, exact hours, takeaway/delivery, VI review, real photos, H/I + sulfite confirmation, and Google Business Profile remain launch blockers (`docs/content-todo.md`).
+- Do not push/deploy without the owner’s approval.

@@ -27,7 +27,8 @@ Cập nhật 2026-11-29. Các mục dưới đây **chưa có dữ liệu chốt
 - [ ] **Giờ mở cửa** chính xác, ngày nghỉ/lễ.
 - [ ] **Takeaway/delivery** (nếu có): kênh nhận đơn, phí, khu vực giao.
 - [ ] **Impressum/Datenschutz**: tên pháp lý, người đại diện, USt-IdNr, email doanh nghiệp.
-- [ ] **Datenschutz D-028:** thêm Cloudflare CDN/DNS (processor), xác nhận Sentry/UptimeRobot/R2/GitHub Actions có xử lý dữ liệu cá nhân không; chốt Cloudflare Web Analytics (thay Vercel Analytics).
+- [ ] **Datenschutz D-028:** thêm Cloudflare CDN/DNS (processor), xác nhận Sentry/UptimeRobot/R2/GitHub Actions có xử lý dữ liệu cá nhân không; chốt Cloudflare Web Analytics (thay Vercel Analytics). **D-040:** bật analytics ở Cloudflare proxy khi deploy, không thêm script vào app; ghi tên dịch vụ vào Datenschutz.
+- [ ] **Build deploy:** set `NEXT_PUBLIC_SITE_URL=https://<domain>` trong CI/deploy build (D-039). Giá trị này được bake vào canonical, hreflang, JSON-LD, sitemap, robots và OG URL; thiếu nó build sẽ dùng `http://localhost:3000`. CI/E2E cố ý dùng localhost.
 - [ ] **Domain** + email doanh nghiệp.
 - [ ] **Google Business Profile** — sau khi có website + email; verify trước launch.
 
