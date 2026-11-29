@@ -33,7 +33,7 @@ export function MenuList({
             key={category.id}
             id={`cat-${category.id}`}
             aria-labelledby={headingId}
-            className="scroll-mt-36"
+            className="scroll-mt-14"
           >
             <div className="border-b border-line pb-3">
               <h2

@@ -139,9 +139,11 @@ German default follow-up (D-042): `/` now always serves German regardless of the
 ### Menu redesign (D-044)
 
 - The sushi/kitchen tab switch and `MenuTabs` were removed; the menu is one continuous scroll with two uniform hero sections (Sushi, Vietnamese Kitchen).
-- Heroes use the local `signature-deluxe.jpg` and `pho.jpg`, show `Symbolbild`, and share height, padding, type and count treatment. The chef/owner's real photos remain a launch improvement.
+- Heroes use the local `signature-deluxe.jpg` and `pho.jpg`, show `Symbolbild`, and share height, padding, type and count treatment: both stay 280px at 360/390px and 340px from `sm`, even when the kitchen title wraps at 360px. The chef/owner's real photos remain a launch improvement.
 - The compact page head carries the new slogan “Frisch gerollt, frisch gekocht – jeden Tag.” (localized DE/EN/VI) and a text link to the allergen page; no icon-only “i”, no menu ticker.
 - The sticky toolbar sits above the sushi hero. Search collapses to a magnifier; opening it shows a neutral-outline input, live count and close button; closing clears the query, restores the flat emoji chip rail and returns focus.
 - Category chips are a single flat rail with emoji and no `Sushi`/`Kitchen` group labels. Search is global across both menus; empty sections hide, and one global empty state remains.
-- Verification: 129/129 unit, 54/54 E2E including the updated menu test, six axe runs and 390/1440 overflow checks.
+- Category anchors account for the global 90px `scroll-padding-top`: `scroll-mt-14` lands the heading 10px below the sticky toolbar instead of the previous ~98px over-offset. A new E2E test measures the heading/toolbar boxes.
+- Review coverage now pins one status + one h1 + zero heroes on no match, the sushi/kitchen hero swap on “pho”, the restored 21-chip flat rail, the empty query on reopen, input-focused Escape, two visible `Symbolbild` badges, and the absence of the menu ticker.
+- Verification: 129/129 unit, 56/56 E2E including the updated menu test, anchor and 360px hero checks, six axe runs and 390/1440 overflow checks.
 

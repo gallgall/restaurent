@@ -59,6 +59,12 @@ describe("MenuExplorer", () => {
     expect(
       screen.getByRole("heading", { level: 2, name: "Gebratener Reis" }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Sushi" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Vietnamesische Küche" }),
+    ).toBeInTheDocument();
     expect(screen.getByText("115 Gerichte")).toBeInTheDocument();
     expect(screen.getByText("49 Gerichte")).toBeInTheDocument();
 
@@ -67,6 +73,7 @@ describe("MenuExplorer", () => {
     for (const image of images) {
       expect(image.getAttribute("alt")).toMatch(/^Symbolbild:/);
     }
+    expect(screen.getAllByText("Symbolbild")).toHaveLength(2);
   });
 
   it("opens and closes the collapsed search and restores the full menu", async () => {
@@ -93,6 +100,19 @@ describe("MenuExplorer", () => {
     expect(
       screen.getByRole("heading", { level: 2, name: "Maki" }),
     ).toBeInTheDocument();
+
+    const nav = screen.getByRole("navigation", { name: "Menükategorien" });
+    expect(within(nav).getAllByRole("link")).toHaveLength(21);
+    expect(nav.children).toHaveLength(21);
+    expect(nav.querySelectorAll('[aria-hidden="true"]')).toHaveLength(21);
+
+    await user.click(screen.getByRole("button", { name: "Gericht suchen" }));
+    const reopened = screen.getByRole("searchbox", {
+      name: "Gericht suchen",
+    });
+    expect(reopened).toHaveValue("");
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
   });
 
   it("maps every category to an emoji and localizes both heroes", () => {
@@ -126,6 +146,12 @@ describe("MenuExplorer", () => {
     expect(
       screen.queryByRole("heading", { level: 2, name: "Maki" }),
     ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { level: 2, name: "Sushi" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Vietnamesische Küche" }),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 2, name: "Nudelsuppen" }),
     ).toBeInTheDocument();

@@ -96,7 +96,10 @@ export function MenuExplorer({
 
   return (
     <div>
-      <div className="sticky top-[78px] z-30 border-b border-line bg-bg/95 backdrop-blur">
+      <div
+        id="menu-toolbar"
+        className="sticky top-[78px] z-30 border-b border-line bg-bg/95 backdrop-blur"
+      >
         <Container className="py-2">
           {searchOpen ? (
             <MenuSearch

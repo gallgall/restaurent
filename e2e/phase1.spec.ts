@@ -431,6 +431,7 @@ test("menu shows both sections, uniform heroes, and searches globally", async ({
   await page.goto("/speisekarte");
 
   await expect(page.getByRole("tab")).toHaveCount(0);
+  await expect(page.locator(".ticker")).toHaveCount(0);
   await expect(
     page.getByText("Frisch gerollt, frisch gekocht – jeden Tag."),
   ).toBeVisible();
@@ -447,6 +448,8 @@ test("menu shows both sections, uniform heroes, and searches globally", async ({
 
   const heroes = page.locator('img[alt^="Symbolbild"]');
   await expect(heroes).toHaveCount(2);
+  const badges = page.getByText("Symbolbild", { exact: true });
+  await expect(badges).toHaveCount(2);
   for (let index = 0; index < 2; index += 1) {
     await heroes.nth(index).scrollIntoViewIfNeeded();
     await expect
@@ -456,6 +459,7 @@ test("menu shows both sections, uniform heroes, and searches globally", async ({
           .evaluate((image) => (image as HTMLImageElement).naturalWidth),
       )
       .toBeGreaterThan(0);
+    await expect(badges.nth(index)).toBeVisible();
   }
 
   await page.getByRole("button", { name: "Gericht suchen" }).click();
@@ -466,6 +470,8 @@ test("menu shows both sections, uniform heroes, and searches globally", async ({
   await expect(page.locator("#menu-item-79-name")).toHaveText("Pho Tron");
   await expect(page.locator("#menu-item-83-name")).toHaveText("Pho Xao");
   await expect(page.locator("#cat-maki-title")).toHaveCount(0);
+  await expect(page.locator("#menu-sushi-title")).toHaveCount(0);
+  await expect(page.locator("#menu-kitchen-title")).toBeVisible();
   await expect(page.locator("#cat-nudelsuppen-title")).toHaveText(
     "Nudelsuppen",
   );
@@ -474,6 +480,54 @@ test("menu shows both sections, uniform heroes, and searches globally", async ({
   await page.getByRole("button", { name: "Suche schließen" }).click();
   await expect(page.locator("#menu-search")).toHaveCount(0);
   await expect(page.locator("#cat-maki-title")).toBeVisible();
+
+  await page.getByRole("button", { name: "Gericht suchen" }).click();
+  await page.locator("#menu-search").fill("zzzz");
+  await expect(page.getByRole("status")).toHaveCount(1);
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.locator("#menu-sushi-title")).toHaveCount(0);
+  await expect(page.locator("#menu-kitchen-title")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Suche schließen" }).click();
+  await expect(page.locator("#cat-maki-title")).toBeVisible();
+});
+
+test("menu category anchors land below the sticky toolbar", async ({
+  page,
+}) => {
+  await page.goto("/speisekarte");
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = "auto";
+  });
+
+  await page.getByRole("link", { name: "Maki", exact: true }).click();
+  await page.waitForTimeout(100);
+
+  const toolbarBox = await page.locator("#menu-toolbar").boundingBox();
+  const headingBox = await page.locator("#cat-maki-title").boundingBox();
+
+  expect(toolbarBox).not.toBeNull();
+  expect(headingBox).not.toBeNull();
+  const toolbarBottom = toolbarBox!.y + toolbarBox!.height;
+
+  expect(headingBox!.y).toBeGreaterThanOrEqual(toolbarBottom - 2);
+  expect(headingBox!.y).toBeLessThanOrEqual(toolbarBottom + 40);
+});
+
+test("menu heroes stay equal height at 360px", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/speisekarte");
+
+  const heights = await Promise.all([
+    page
+      .locator('section[aria-labelledby="menu-sushi-title"]')
+      .evaluate((element) => Math.round(element.getBoundingClientRect().height)),
+    page
+      .locator('section[aria-labelledby="menu-kitchen-title"]')
+      .evaluate((element) => Math.round(element.getBoundingClientRect().height)),
+  ]);
+
+  expect(Math.abs(heights[0] - heights[1])).toBeLessThanOrEqual(1);
 });
 
 test("Pa5/Pa7 are 6,50 € and Special Rolls switch between 4/8 pieces", async ({

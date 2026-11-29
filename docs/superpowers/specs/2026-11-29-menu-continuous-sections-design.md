@@ -52,9 +52,9 @@ No ticker on the menu page.
 
 Both heroes use the same component and identical treatment:
 
-- full-bleed image band, `min-h-[260px]` mobile / `min-h-[340px]` from `sm`;
+- full-bleed image band, `min-h-[280px]` mobile / `min-h-[340px]` from `sm`;
 - dark gradient, `Container` content aligned bottom;
-- kicker (`01 · Sushi`, `02 · Vietnamese Kitchen`), one-line `h2`, count (`115 dishes` / `49 dishes`), one short intro line;
+- kicker (`01 · Sushi`, `02 · Vietnamese Kitchen`), `h2`, count (`115 dishes` / `49 dishes`), one short intro line; the kitchen title may wrap at 360px, so both heroes share the 280px mobile floor to stay equal;
 - visible `Symbolbild` badge; localized alt starts with the localized “Symbolbild” prefix;
 - images: `signature-deluxe.jpg` (sushi) and `pho.jpg` (kitchen); both already local and credited.
 
@@ -129,5 +129,5 @@ Fallback for unknown IDs: 🍽️. Duplicates are acceptable; labels carry the m
 ## Verification
 
 - `pnpm verify` passes.
-- `pnpm test:e2e` passes with updated menu tests, six axe runs and 390/1440 overflow checks.
+- `pnpm test:e2e` passes with updated menu tests, six axe runs, 390/1440 overflow checks, a 360px hero-parity check and a category-anchor offset check.
 - Manual screenshots: two uniform heroes, flat emoji chips, collapsed search; search “pho” hides the sushi section and shows only kitchen results.

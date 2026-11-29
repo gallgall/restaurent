@@ -20,7 +20,7 @@ export function MenuHero({
   return (
     <section
       aria-labelledby={titleId}
-      className="relative isolate flex min-h-[260px] items-end overflow-hidden sm:min-h-[340px]"
+      className="relative isolate flex min-h-[280px] items-end overflow-hidden sm:min-h-[340px]"
     >
       <Image
         src={copy.imageSrc}

@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+> **Execution note (2026-11-29):** Executed natively on `feat/phase-1-production`. The final review added a category-anchor offset regression test and a 360px hero-parity test (plus coverage assertions for the Review Focus items), so the executed suite reports 56/56 E2E. The 54/54 expectations below are the plan-time counts.
+
 **Goal:** Replace the sushi/kitchen tab switch with one continuous menu: compact page head, uniform Sushi and Vietnamese Kitchen heroes, a sticky toolbar above the sushi hero with a collapsed search and a flat emoji chip rail, and global search.
 
 **Architecture:** The menu page server component renders a compact page head (h1, slogan, allergen link) and passes the four content arrays to `MenuExplorer`. `MenuExplorer` owns query/search-open state, renders the sticky toolbar, then the two `MenuHero` + `MenuList` sections, hiding a section when it has no matches. `MenuSearch` collapses to a magnifier until opened; `MenuCategoryNav` becomes a single flat rail with per-category emoji from a static map.
