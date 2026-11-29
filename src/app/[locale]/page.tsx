@@ -10,7 +10,7 @@ export default async function HomePage({
   const t = await getTranslations({ locale, namespace: "home" });
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-16">
+    <div className="mx-auto flex min-h-[60vh] max-w-3xl flex-col justify-center px-6 py-16">
       <p className="text-sm font-semibold tracking-[0.18em] text-accent uppercase">
         {t("eyebrow")}
       </p>
@@ -18,6 +18,6 @@ export default async function HomePage({
         {t("title")}
       </h1>
       <p className="mt-6 max-w-xl text-lg text-muted">{t("lede")}</p>
-    </main>
+    </div>
   );
 }

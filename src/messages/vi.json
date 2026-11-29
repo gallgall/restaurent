@@ -17,7 +17,10 @@
     "closed": "Đã đóng",
     "language": "Ngôn ngữ",
     "theme": "Giao diện",
-    "loading": "Đang tải…"
+    "loading": "Đang tải…",
+    "skip": "Bỏ qua đến nội dung",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu"
   },
   "home": {
     "eyebrow": "Sushi · Việt · Leipzig",
