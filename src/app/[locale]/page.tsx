@@ -6,8 +6,11 @@ import { Hero } from "@/components/home/Hero";
 import { RestaurantJsonLd } from "@/components/seo/JsonLd";
 import { SignatureDishes } from "@/components/home/SignatureDishes";
 import { StorySection } from "@/components/home/StorySection";
-import { UspStrip } from "@/components/home/UspStrip";
+import { Ticker } from "@/components/home/Ticker";
 import { VisitTeaser } from "@/components/home/VisitTeaser";
+import { homeCopy } from "@/components/home/copy";
+import { ReserveBand } from "@/components/ui/ReserveBand";
+import type { Locale } from "@/content/types";
 import { buildPageMetadata, resolveSeoLocale } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -31,11 +34,12 @@ export default async function HomePage({
     <>
       <RestaurantJsonLd locale={resolveSeoLocale(locale)} />
       <Hero />
-      <UspStrip />
+      <Ticker items={homeCopy[locale as Locale].ticker} />
       <SignatureDishes />
       <StorySection />
       <Gallery />
       <VisitTeaser />
+      <ReserveBand />
     </>
   );
 }

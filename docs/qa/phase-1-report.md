@@ -99,3 +99,29 @@ Verification:
 - The standalone production artifact is served locally at `http://localhost:3000` (Tailscale `http://100.124.110.58:3000`); home and `/en/menu` return 200 with localized metadata.
 - No deploy yet: domain, business email, legal data, exact hours, takeaway/delivery, VI review, real photos, H/I + sulfite confirmation, and Google Business Profile remain launch blockers (`docs/content-todo.md`).
 - Do not push/deploy without the owner’s approval.
+
+## Wave 5 – UI alignment with the Night Market prototype – 2026-11-29
+
+Owner feedback: the production UI was functionally correct but felt too formal/boring and far from the approved prototype. The redesign is recorded as D-041.
+
+Ported from `prototype/` while keeping content, routing, form/API and test contracts:
+
+- Full-bleed hero with gradient, oversized display headline, lime accent, status badge, daily sticker, scroll hint, and meta row.
+- Marquee ticker on home and menu, grain overlay, reveal-on-scroll motion, animated stickers; reduced-motion fallbacks.
+- Editorial type scale and eyebrow furniture; lime reserve band shared by home/menu/about/contact.
+- Signature sushi cards restyled typographically (no stock photos presented as specific sushi dishes).
+- Story section with floating sticker; gallery converted to a snap-scroll rail.
+- Visit block with large address, full hours table and patterned map card.
+- Menu: sticky toolbar, search + allergen link, two-row desktop category chips, flat rows with large category headings.
+- Header logo mark, nav hover underline, mobile action bar, locale switcher in the mobile panel.
+- Inner pages (visit/about/contact/legal) use the shared page-head treatment.
+
+Verification:
+
+| Command | Result |
+|---|---|
+| `pnpm verify` | Pass — typecheck, lint, 128/128 unit tests, standalone build |
+| `pnpm test:e2e` | Pass — 52/52 (24 routes, theme, mobile nav, overflow, menu, reservation, map, secret scan, 6 axe, 3 served-SEO) |
+| Light-mode axe (home/menu/visit @ 1440) | 0 violations |
+| Horizontal overflow @ 390 / 1440 (DE/EN/VI) | None |
+

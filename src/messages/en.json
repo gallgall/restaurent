@@ -25,6 +25,7 @@
   "home": {
     "eyebrow": "Sushi · Vietnamese · Leipzig",
     "title": "Sushi & Vietnamese kitchen in the heart of Leipzig.",
+    "titleAccent": "in the heart of Leipzig.",
     "lede": "Freshly rolled: maki, nigiri, special rolls – plus Vietnamese classics.",
     "ctaMenu": "View sushi menu",
     "ctaReserve": "Reserve a table",
@@ -39,7 +40,8 @@
     "noResults": "No dishes found.",
     "allergens": "Allergens & additives",
     "onRequest": "Allergens on request",
-    "from": "from"
+    "from": "from",
+    "priceNote": "All prices include VAT. Allergen information is available from our staff."
   },
   "visit": {
     "title": "Visit & Reservations",
@@ -50,7 +52,10 @@
     "mapNote": "The map loads only after you click.",
     "route": "Get directions",
     "reserveTitle": "Reserve a table",
-    "reserveNote": "Request – we confirm by phone or email."
+    "reserveNote": "Request – we confirm by phone or email.",
+    "reserveEyebrow": "Reservation",
+    "reserveBandNote": "For groups of up to 12. We confirm your request by phone or email.",
+    "reserveCta": "Request a reservation"
   },
   "legal": {
     "imprint": "Imprint",
@@ -59,7 +64,9 @@
   },
   "footer": {
     "rights": "All rights reserved.",
-    "placeholder": "Prototype – content provisional."
+    "placeholder": "Prototype – content provisional.",
+    "navigation": "Navigation",
+    "legal": "Legal"
   },
   "notFound": {
     "title": "Page not found",

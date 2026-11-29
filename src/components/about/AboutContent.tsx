@@ -1,12 +1,11 @@
-import { ArrowRight, Fish, Info, Leaf, Phone, UtensilsCrossed } from "lucide-react";
+import { ArrowRight, Fish, Info, Leaf, UtensilsCrossed } from "lucide-react";
 import Image from "next/image";
 
 import { buttonClass } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { OpenStatus } from "@/components/ui/OpenStatus";
-import { Section } from "@/components/ui/Section";
-import { siteConfig } from "@/content";
-import { toTelHref } from "@/lib/phone";
+import { PageHead } from "@/components/ui/PageHead";
+import { ReserveBand } from "@/components/ui/ReserveBand";
 import type { Locale } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 
@@ -35,32 +34,23 @@ export function AboutContent({
 
   return (
     <>
-      <Section className="pt-14 pb-10 sm:pt-20">
-        <Container>
-          <div className="flex flex-wrap items-center gap-3">
-            <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
-              {labels.about}
-            </p>
-            <OpenStatus />
-          </div>
-          <h1 className="mt-5 max-w-3xl text-4xl font-bold tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
-            {copy.title}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">{copy.lede}</p>
-          <p className="mt-6 flex max-w-2xl items-start gap-2 rounded-2xl border border-line bg-surface px-4 py-3 text-xs leading-5 text-muted">
-            <Info size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
-            <span>{copy.provisional}</span>
-          </p>
-        </Container>
-      </Section>
+      <PageHead eyebrow={labels.about} title={copy.title} lede={copy.lede}>
+        <OpenStatus />
+        <p className="flex max-w-2xl items-start gap-2 rounded-[var(--radius)] border border-line bg-surface px-4 py-3 text-xs leading-5 text-muted">
+          <Info
+            size={14}
+            aria-hidden="true"
+            className="mt-0.5 shrink-0 text-accent"
+          />
+          <span>{copy.provisional}</span>
+        </p>
+      </PageHead>
 
-      <Section className="pt-4">
-        <Container className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
-          <div>
-            <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
-              {copy.storyEyebrow}
-            </p>
-            <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
+      <section className="py-20 sm:py-24">
+        <Container className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
+          <div className="reveal">
+            <p className="eyebrow">{copy.storyEyebrow}</p>
+            <h2 className="mt-4 font-display text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.045em]">
               {copy.storyTitle}
             </h2>
             <div className="mt-5 grid gap-4 text-base leading-7 text-muted">
@@ -70,15 +60,18 @@ export function AboutContent({
             </div>
             <Link
               href="/speisekarte"
-              className={buttonClass({ variant: "secondary", className: "mt-7" })}
+              className={buttonClass({
+                variant: "secondary",
+                className: "mt-7",
+              })}
             >
               {labels.menu}
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
 
-          <figure className="overflow-hidden rounded-2xl border border-line bg-surface">
-            <div className="relative aspect-[3/2]">
+          <figure className="reveal min-w-0" style={{ transitionDelay: "80ms" }}>
+            <div className="relative aspect-[3/2] overflow-hidden rounded-[16px] border border-line bg-surface shadow-[0_24px_60px_-42px_rgba(0,0,0,0.9)]">
               <Image
                 src="/images/interior.jpg"
                 alt={copy.storyImageAlt}
@@ -87,17 +80,17 @@ export function AboutContent({
                 className="object-cover"
               />
             </div>
-            <figcaption className="px-4 py-3 text-xs text-muted">
+            <figcaption className="mt-3 text-[0.72rem] text-muted">
               {copy.storyImageCaption}
             </figcaption>
           </figure>
         </Container>
-      </Section>
+      </section>
 
-      <Section className="border-y border-line bg-surface">
-        <Container className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14">
-          <figure className="order-last overflow-hidden rounded-2xl border border-line bg-bg lg:order-first">
-            <div className="relative aspect-[4/3]">
+      <section className="border-y border-line bg-surface py-20 sm:py-24">
+        <Container className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">
+          <figure className="reveal order-last min-w-0 lg:order-first">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] border border-line bg-bg shadow-[0_24px_60px_-42px_rgba(0,0,0,0.9)]">
               <Image
                 src="/images/story.jpg"
                 alt={copy.ingredientsImageAlt}
@@ -106,16 +99,14 @@ export function AboutContent({
                 className="object-cover"
               />
             </div>
-            <figcaption className="px-4 py-3 text-xs text-muted">
+            <figcaption className="mt-3 text-[0.72rem] text-muted">
               {copy.ingredientsImageCaption}
             </figcaption>
           </figure>
 
-          <div>
-            <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
-              {copy.ingredientsEyebrow}
-            </p>
-            <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
+          <div className="reveal min-w-0" style={{ transitionDelay: "80ms" }}>
+            <p className="eyebrow">{copy.ingredientsEyebrow}</p>
+            <h2 className="mt-4 font-display text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.045em]">
               {copy.ingredientsTitle}
             </h2>
             <div className="mt-5 grid gap-4 text-base leading-7 text-muted">
@@ -123,8 +114,10 @@ export function AboutContent({
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-            <div className="mt-6 rounded-2xl border border-line bg-bg p-4">
-              <p className="text-sm leading-6 text-muted">{copy.allergensNote}</p>
+            <div className="mt-6 rounded-[var(--radius)] border border-line bg-bg p-4">
+              <p className="text-sm leading-6 text-muted">
+                {copy.allergensNote}
+              </p>
               <Link
                 href="/allergene"
                 className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline"
@@ -135,86 +128,45 @@ export function AboutContent({
             </div>
           </div>
         </Container>
-      </Section>
+      </section>
 
-      <Section ariaLabelledby="about-values-title">
+      <section
+        aria-labelledby="about-values-title"
+        className="py-20 sm:py-24"
+      >
         <Container>
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
-              {copy.valuesEyebrow}
-            </p>
+            <p className="eyebrow">{copy.valuesEyebrow}</p>
             <h2
               id="about-values-title"
-              className="mt-4 font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl"
+              className="mt-4 font-display text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.045em]"
             >
               {copy.valuesTitle}
             </h2>
           </div>
 
-          <ul className="mt-10 grid gap-5 md:grid-cols-3">
+          <ul className="mt-12 grid gap-8 md:grid-cols-3">
             {copy.values.map((value, index) => {
               const Icon = valueIcons[index] ?? Leaf;
               return (
-                <li
-                  key={value.title}
-                  className="rounded-2xl border border-line bg-surface p-6"
-                >
+                <li key={value.title} className="border-t-2 border-accent pt-6">
                   <span className="inline-grid size-11 place-items-center rounded-full bg-accent/10 text-accent">
                     <Icon size={20} aria-hidden="true" />
                   </span>
                   <h3 className="mt-5 font-display text-xl font-semibold tracking-[-0.02em]">
                     {value.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">{value.body}</p>
+                  <p className="mt-2 text-sm leading-6 text-muted">
+                    {value.body}
+                  </p>
                 </li>
               );
             })}
           </ul>
         </Container>
-      </Section>
+      </section>
 
-      <Section className="bg-accent text-accent-ink">
-        <Container className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <p className="text-xs font-semibold tracking-[0.18em] uppercase opacity-80">
-              {copy.ctaEyebrow}
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
-              {labels.reserveTitle}
-            </h2>
-            <p className="mt-3 max-w-xl text-sm leading-6 opacity-90">
-              {labels.reserveNote}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href={{ pathname: "/besuch", hash: "reservieren" }}
-              className={buttonClass({
-                variant: "secondary",
-                size: "lg",
-                className:
-                  "border-transparent bg-accent-ink text-accent hover:border-transparent hover:opacity-90 focus-visible:outline-accent-ink",
-              })}
-            >
-              {labels.reserve}
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            <a
-              href={toTelHref(siteConfig.phones[0])}
-              className={buttonClass({
-                variant: "outline",
-                size: "lg",
-                className:
-                  "border-accent-ink/40 text-accent-ink hover:border-accent-ink focus-visible:outline-accent-ink",
-              })}
-            >
-              <Phone size={16} aria-hidden="true" />
-              <span className="sr-only">{labels.call}: </span>
-              {siteConfig.phones[0]}
-            </a>
-          </div>
-        </Container>
-      </Section>
+      <ReserveBand cta={labels.reserve} />
     </>
   );
 }

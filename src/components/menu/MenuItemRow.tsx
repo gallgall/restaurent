@@ -42,42 +42,38 @@ export function MenuItemRow({ item }: { item: MenuItem }) {
   return (
     <article
       aria-labelledby={headingId}
-      className="grid gap-4 px-4 py-5 transition-colors hover:bg-surface-2/40 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-8 sm:px-6"
+      className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 gap-y-3 py-5 transition-colors hover:bg-surface-2/30 sm:grid-cols-[2.5rem_minmax(0,1fr)_15rem] sm:items-start sm:gap-x-4"
     >
-      <div className="min-w-0">
-        <div className="flex items-baseline gap-3">
-          <span
-            aria-hidden="true"
-            className="shrink-0 text-[11px] font-semibold tabular-nums text-muted"
-          >
-            {item.id}
-          </span>
-          <div className="min-w-0">
-            <h3
-              id={headingId}
-              className="font-display text-lg font-semibold leading-snug text-ink"
-            >
-              {item.name[locale]}
-            </h3>
-            <p className="mt-1 text-sm leading-6 text-muted">
-              {item.description[locale]}
-            </p>
-          </div>
-        </div>
+      <span
+        aria-hidden="true"
+        className="pt-1.5 text-[0.72rem] font-medium tabular-nums text-muted"
+      >
+        {item.id}
+      </span>
 
-        <div className="mt-3 pl-6 sm:pl-7">
+      <div className="min-w-0">
+        <h3
+          id={headingId}
+          className="font-display text-lg leading-snug font-semibold text-ink"
+        >
+          {item.name[locale]}
+        </h3>
+        <p className="mt-1 max-w-[68ch] text-sm leading-6 text-muted">
+          {item.description[locale]}
+        </p>
+        <div className="mt-2">
           <AllergenCodes codes={allergens} />
         </div>
       </div>
 
-      <div className="flex flex-col gap-2 sm:w-[15.5rem] sm:items-end">
-        <div className="flex w-full items-center justify-between gap-3 sm:justify-end">
+      <div className="col-start-2 flex flex-wrap items-center justify-between gap-2 sm:col-start-3 sm:w-[15rem] sm:flex-col sm:items-end">
+        <div className="flex items-baseline gap-2">
           {singleVariantLabel ? (
             <span className="text-[11px] text-muted">
               {singleVariantLabel}
             </span>
           ) : null}
-          <p className="font-display text-base font-semibold tabular-nums text-accent">
+          <p className="font-display text-lg font-semibold tabular-nums text-accent">
             {formatPriceCents(selectedVariant.priceCents, locale)}
           </p>
         </div>

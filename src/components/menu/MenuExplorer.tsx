@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale } from "next-intl";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 
 import { Container } from "@/components/ui/Container";
 import type { Locale, MenuCategory, MenuItem } from "@/content/types";
@@ -22,11 +22,13 @@ export function MenuExplorer({
   sushiMenu,
   kitchenCategories,
   kitchenMenu,
+  allergensLink,
 }: {
   sushiCategories: MenuCategory[];
   sushiMenu: MenuItem[];
   kitchenCategories: MenuCategory[];
   kitchenMenu: MenuItem[];
+  allergensLink?: ReactNode;
 }) {
   const locale = useLocale() as Locale;
   const [tab, setTab] = useState<MenuTab>("sushi");
@@ -69,18 +71,31 @@ export function MenuExplorer({
 
   return (
     <div>
-      <div className="border-b border-line bg-surface/60">
-        <Container className="flex flex-col gap-4 py-5 sm:py-6">
-          <MenuTabs value={tab} onChange={changeTab} />
-          <MenuSearch value={query} onChange={changeQuery} count={visibleItems.length} />
+      <div className="sticky top-[78px] z-30 border-b border-line bg-bg/95 backdrop-blur">
+        <Container className="py-3">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <MenuTabs value={tab} onChange={changeTab} />
+            <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:justify-between lg:w-auto lg:flex-1 lg:justify-end lg:gap-6">
+              <div className="w-full sm:max-w-sm">
+                <MenuSearch
+                  value={query}
+                  onChange={changeQuery}
+                  count={visibleItems.length}
+                />
+              </div>
+              {allergensLink ? (
+                <div className="shrink-0">{allergensLink}</div>
+              ) : null}
+            </div>
+          </div>
+
+          <MenuCategoryNav
+            categories={visibleCategories}
+            activeId={activeId}
+            onSelect={setActiveCategoryId}
+          />
         </Container>
       </div>
-
-      <MenuCategoryNav
-        categories={visibleCategories}
-        activeId={activeId}
-        onSelect={setActiveCategoryId}
-      />
 
       <Container className="py-10 sm:py-12">
         {(["sushi", "kitchen"] as const).map((panelTab) => (

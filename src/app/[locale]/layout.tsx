@@ -4,9 +4,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { MobileBar } from "@/components/layout/MobileBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ThemeScript } from "@/components/layout/ThemeScript";
+import { Reveal } from "@/components/ui/Reveal";
 import { routing } from "@/i18n/routing";
 import { bodyFont, displayFont } from "@/lib/fonts";
 import { getSiteUrl } from "@/lib/seo";
@@ -58,9 +60,12 @@ export default async function LocaleLayout({
           >
             {t("skip")}
           </a>
+          <div className="grain" aria-hidden="true" />
           <SiteHeader />
           <main id="main">{children}</main>
           <SiteFooter />
+          <MobileBar />
+          <Reveal />
         </NextIntlClientProvider>
       </body>
     </html>

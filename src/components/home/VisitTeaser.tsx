@@ -1,10 +1,10 @@
 import { ArrowRight, MapPin, Phone } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { MapCard } from "@/components/visit/MapCard";
 import { buttonClass } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Section } from "@/components/ui/Section";
+import { MapCard } from "@/components/visit/MapCard";
+import { OpeningHoursTable } from "@/components/visit/OpeningHoursTable";
 import { siteConfig } from "@/content";
 import type { Locale } from "@/content/types";
 import { Link } from "@/i18n/navigation";
@@ -16,126 +16,91 @@ export function VisitTeaser() {
   const locale = useLocale() as Locale;
   const t = useTranslations("visit");
   const common = useTranslations("common");
-  const nav = useTranslations("nav");
   const copy = homeCopy[locale].visit;
 
   return (
-    <Section ariaLabelledby="visit-title" className="border-t border-line">
-      <Container>
-        <div className="grid gap-6 lg:grid-cols-[1fr_0.95fr] lg:gap-10">
-          <div className="rounded-[24px] border border-line bg-surface p-6 sm:p-8">
-            <p className="text-[11px] font-semibold tracking-[0.16em] text-accent uppercase">
-              {copy.eyebrow}
-            </p>
-            <h2
-              id="visit-title"
-              className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl"
+    <section
+      aria-labelledby="visit-title"
+      className="border-b border-line bg-surface py-20 sm:py-24"
+    >
+      <Container className="grid gap-12 lg:grid-cols-[1fr_0.95fr] lg:gap-16">
+        <div className="reveal min-w-0">
+          <p className="eyebrow">{copy.eyebrow}</p>
+          <h2
+            id="visit-title"
+            className="mt-4 font-display text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.05] font-semibold tracking-[-0.045em]"
+          >
+            {t("title")}
+          </h2>
+
+          <p className="mt-7 font-display text-2xl leading-snug font-semibold tracking-[-0.04em] sm:text-3xl">
+            {siteConfig.address.street}
+            <br />
+            {siteConfig.address.postalCode} {siteConfig.address.city}
+          </p>
+          <p className="mt-2 text-sm text-muted">
+            Neulindenau · {common("directions")}{" "}
+            <a
+              href={mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-accent hover:underline"
             >
-              {t("title")}
-            </h2>
+              <MapPin size={13} aria-hidden="true" />
+              Google Maps
+            </a>
+          </p>
 
-            <div className="mt-6 grid gap-5 sm:grid-cols-2">
-              <div>
-                <p className="text-[11px] font-semibold tracking-[0.14em] text-muted uppercase">
-                  {t("address")}
-                </p>
-                <p className="mt-2 text-sm leading-6 text-ink">
-                  {siteConfig.address.street}
-                  <br />
-                  {siteConfig.address.postalCode} {siteConfig.address.city}
-                </p>
-                <a
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-accent transition-opacity hover:opacity-80"
-                >
-                  <MapPin size={13} aria-hidden="true" />
-                  {common("directions")}
-                </a>
-              </div>
-
-              <div>
-                <p className="text-[11px] font-semibold tracking-[0.14em] text-muted uppercase">
-                  {t("hours")}
-                </p>
-                <p className="mt-2 text-sm leading-6 text-ink">
-                  {siteConfig.hoursNote[locale]}
-                </p>
-                <Link
-                  href="/besuch"
-                  className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-accent transition-opacity hover:opacity-80"
-                >
-                  {copy.hoursLink}
-                  <ArrowRight size={13} aria-hidden="true" />
-                </Link>
-              </div>
-
-              <div className="sm:col-span-2">
-                <p className="text-[11px] font-semibold tracking-[0.14em] text-muted uppercase">
-                  {t("phone")}
-                </p>
-                <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
-                  {siteConfig.phones.map((phone) => (
-                    <li key={phone}>
-                      <a
-                        href={telHref(phone)}
-                        className="inline-flex items-center gap-1.5 text-sm text-ink transition-colors hover:text-accent"
-                      >
-                        <Phone size={13} aria-hidden="true" />
-                        {phone}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div className="relative overflow-hidden rounded-[24px] bg-accent p-6 text-accent-ink sm:p-8">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-16 -right-12 size-48 rounded-full border border-accent-ink/15"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-8 -right-4 size-32 rounded-full border border-accent-ink/15"
-            />
-
-            <p className="relative text-[11px] font-semibold tracking-[0.16em] uppercase">
-              {nav("reserve")}
-            </p>
-            <h3 className="relative mt-3 font-display text-3xl font-bold tracking-[-0.03em]">
-              {t("reserveTitle")}
+          <div className="mt-8">
+            <h3 className="text-[0.66rem] font-semibold tracking-[0.16em] text-muted uppercase">
+              {t("phone")}
             </h3>
-            <p className="relative mt-3 max-w-sm text-sm leading-6">
-              {t("reserveNote")}
-            </p>
-
-            <div className="relative mt-7 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href={{ pathname: "/besuch", hash: "reservieren" }}
-                className={buttonClass({
-                  size: "lg",
-                  className:
-                    "w-full bg-accent-ink text-accent hover:bg-accent-ink/90 sm:w-auto",
-                })}
-              >
-                {copy.reserveCta}
-                <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-              <a
-                href={telHref(siteConfig.phones[0])}
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-accent-ink/30 px-6 text-base font-semibold text-accent-ink transition-colors hover:border-accent-ink sm:w-auto"
-              >
-                <Phone size={17} aria-hidden="true" />
-                {siteConfig.phones[0]}
-              </a>
-            </div>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+              {siteConfig.phones.map((phone) => (
+                <li key={phone}>
+                  <a
+                    href={telHref(phone)}
+                    className="inline-flex items-center gap-2 text-base font-semibold text-ink transition-colors hover:text-accent"
+                  >
+                    <Phone size={15} aria-hidden="true" className="text-accent" />
+                    {phone}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
+
+          <div className="mt-8">
+            <h3 className="text-[0.66rem] font-semibold tracking-[0.16em] text-muted uppercase">
+              {t("hours")}
+            </h3>
+            <p className="mt-2 text-sm font-semibold text-ink">
+              {siteConfig.hoursNote[locale]}
+            </p>
+            <OpeningHoursTable
+              locale={locale}
+              caption={t("hours")}
+              className="mt-3 max-w-sm"
+            />
+            <Link
+              href="/besuch"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:underline"
+            >
+              {copy.hoursLink}
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <Link
+            href={{ pathname: "/besuch", hash: "reservieren" }}
+            className={buttonClass({ size: "lg", className: "mt-8" })}
+          >
+            {copy.reserveCta}
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
 
-        <div className="mt-6">
+        <div className="reveal min-w-0" style={{ transitionDelay: "80ms" }}>
           <MapCard
             locale={locale}
             loadLabel={t("mapLoad")}
@@ -143,6 +108,6 @@ export function VisitTeaser() {
           />
         </div>
       </Container>
-    </Section>
+    </section>
   );
 }

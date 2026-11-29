@@ -25,6 +25,7 @@
   "home": {
     "eyebrow": "Sushi · Việt · Leipzig",
     "title": "Sushi & ẩm thực Việt, ngay giữa Leipzig.",
+    "titleAccent": "ngay giữa Leipzig.",
     "lede": "Cuộn tươi mỗi ngày: maki, nigiri, special rolls – cùng các món Việt quen thuộc.",
     "ctaMenu": "Xem thực đơn sushi",
     "ctaReserve": "Đặt bàn",
@@ -39,7 +40,8 @@
     "noResults": "Không tìm thấy món.",
     "allergens": "Allergen & phụ gia",
     "onRequest": "Allergen hỏi nhân viên",
-    "from": "từ"
+    "from": "từ",
+    "priceNote": "Tất cả giá đã bao gồm VAT. Thông tin allergen có thể hỏi nhân viên."
   },
   "visit": {
     "title": "Ghé thăm & đặt bàn",
@@ -50,7 +52,10 @@
     "mapNote": "Bản đồ chỉ tải sau khi bấm.",
     "route": "Chỉ đường",
     "reserveTitle": "Đặt bàn",
-    "reserveNote": "Yêu cầu – chúng tôi xác nhận qua điện thoại hoặc email."
+    "reserveNote": "Yêu cầu – chúng tôi xác nhận qua điện thoại hoặc email.",
+    "reserveEyebrow": "Đặt bàn",
+    "reserveBandNote": "Cho nhóm tối đa 12 người. Chúng tôi xác nhận yêu cầu qua điện thoại hoặc email.",
+    "reserveCta": "Gửi yêu cầu đặt bàn"
   },
   "legal": {
     "imprint": "Impressum",
@@ -59,7 +64,9 @@
   },
   "footer": {
     "rights": "Bảo lưu mọi quyền.",
-    "placeholder": "Prototype – nội dung tạm thời."
+    "placeholder": "Prototype – nội dung tạm thời.",
+    "navigation": "Điều hướng",
+    "legal": "Pháp lý"
   },
   "notFound": {
     "title": "Không tìm thấy trang",

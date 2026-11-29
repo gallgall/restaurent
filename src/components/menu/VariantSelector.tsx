@@ -44,7 +44,7 @@ export function VariantSelector({
         id={selectId}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="h-9 max-w-[12rem] min-w-0 rounded-full border border-line bg-bg px-3 text-xs font-medium text-ink transition-colors hover:border-accent"
+        className="h-9 max-w-[13rem] min-w-0 rounded-[8px] border border-line bg-bg px-3 text-xs font-medium text-ink transition-colors hover:border-accent focus:border-accent"
       >
         {variants.map((variant) => (
           <option key={variant.id} value={variant.id}>

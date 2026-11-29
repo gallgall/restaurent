@@ -70,7 +70,7 @@ export function MenuTabs({
       role="tablist"
       aria-label={copy[locale].label}
       onKeyDown={handleKeyDown}
-      className="inline-flex w-full gap-1 rounded-full border border-line bg-surface p-1 sm:w-auto"
+      className="inline-flex w-full shrink-0 gap-1 rounded-[var(--radius)] border border-line bg-surface p-1 sm:w-auto"
     >
       {tabOrder.map((tab) => {
         const selected = value === tab;
@@ -89,7 +89,7 @@ export function MenuTabs({
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(tab)}
             className={cn(
-              "flex-1 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors sm:flex-none sm:px-6",
+              "flex-1 rounded-[10px] px-4 py-2.5 text-sm font-semibold transition-colors sm:flex-none sm:px-6",
               selected
                 ? "bg-accent text-accent-ink"
                 : "text-muted hover:text-ink",

@@ -2,7 +2,6 @@ import { useLocale } from "next-intl";
 import Image from "next/image";
 
 import { Container } from "@/components/ui/Container";
-import { Section } from "@/components/ui/Section";
 import type { Locale } from "@/content/types";
 
 import { homeCopy } from "./copy";
@@ -12,41 +11,54 @@ export function Gallery() {
   const copy = homeCopy[locale].gallery;
 
   return (
-    <Section ariaLabelledby="gallery-title">
+    <section
+      aria-labelledby="gallery-title"
+      className="border-b border-line py-20 sm:py-24"
+    >
       <Container>
-        <div className="max-w-xl">
-          <p className="text-[11px] font-semibold tracking-[0.16em] text-accent uppercase">
-            {copy.eyebrow}
-          </p>
-          <h2
-            id="gallery-title"
-            className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl"
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <p className="eyebrow">{copy.eyebrow}</p>
+            <h2
+              id="gallery-title"
+              className="mt-4 font-display text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[1.02] font-semibold tracking-[-0.045em]"
+            >
+              {copy.heading}
+            </h2>
+          </div>
+          <span
+            aria-hidden="true"
+            className="text-[0.7rem] font-bold tracking-[0.14em] text-muted uppercase"
           >
-            {copy.heading}
-          </h2>
+            {copy.swipe}
+          </span>
         </div>
 
-        <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {copy.images.map((image) => (
-            <li
+        <div
+          role="region"
+          aria-label={copy.label}
+          tabIndex={0}
+          className="gallery-rail reveal mt-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        >
+          {copy.images.map((image, index) => (
+            <figure
               key={image.src}
-              className="group relative overflow-hidden rounded-2xl border border-line bg-surface"
+              className="gallery-card group relative overflow-hidden rounded-[16px] border border-line bg-surface-2"
+              style={{ transitionDelay: `${index * 45}ms` }}
             >
-              <div className="relative aspect-[3/2]">
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  sizes="(min-width: 1024px) 380px, (min-width: 640px) 33vw, 50vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                />
-              </div>
-            </li>
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                sizes="(min-width: 1024px) 300px, 74vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              />
+            </figure>
           ))}
-        </ul>
+        </div>
 
         <p className="mt-4 text-xs text-muted">{copy.note}</p>
       </Container>
-    </Section>
+    </section>
   );
 }

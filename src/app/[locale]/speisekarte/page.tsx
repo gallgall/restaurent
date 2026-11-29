@@ -1,23 +1,23 @@
-import { Phone } from "lucide-react";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
+import { Ticker } from "@/components/home/Ticker";
+import { homeCopy } from "@/components/home/copy";
 import { MenuExplorer } from "@/components/menu/MenuExplorer";
-import { buttonClass } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Section } from "@/components/ui/Section";
+import { PageHead } from "@/components/ui/PageHead";
+import { ReserveBand } from "@/components/ui/ReserveBand";
 import {
   mainCategories,
   mainMenu,
-  siteConfig,
   sushiCategories,
   sushiMenu,
 } from "@/content";
 import type { Locale } from "@/content/types";
-import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 import { buildPageMetadata, resolveSeoLocale } from "@/lib/seo";
 
 const copy: Record<Locale, { eyebrow: string }> = {
@@ -49,79 +49,42 @@ export default async function MenuPage({
   setRequestLocale(locale);
 
   const t = await getTranslations({ locale, namespace: "menu" });
-  const visit = await getTranslations({ locale, namespace: "visit" });
-  const nav = await getTranslations({ locale, namespace: "nav" });
-  const common = await getTranslations({ locale, namespace: "common" });
-
-  const phone = siteConfig.phones[0];
+  const currentLocale = locale as Locale;
 
   return (
     <>
-      <Section className="border-b border-line pt-10 pb-8 sm:pt-14 sm:pb-10">
-        <Container>
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end">
-            <div>
-              <p className="text-[11px] font-semibold tracking-[0.22em] text-accent uppercase">
-                {copy[locale].eyebrow}
-              </p>
-              <h1 className="mt-4 max-w-2xl font-display text-4xl font-bold tracking-[-0.04em] text-balance text-ink sm:text-5xl">
-                {t("title")}
-              </h1>
-            </div>
+      <PageHead
+        eyebrow={copy[currentLocale].eyebrow}
+        title={t("title")}
+        lede={t("intro")}
+      />
 
-            <div className="flex flex-col items-start gap-4 lg:pb-1">
-              <p className="max-w-xl text-base leading-7 text-muted sm:text-lg">
-                {t("intro")}
-              </p>
-              <Link
-                href="/allergene"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
-              >
-                {t("allergens")}
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </Section>
+      <Ticker items={homeCopy[currentLocale].ticker} />
 
       <MenuExplorer
         sushiCategories={sushiCategories}
         sushiMenu={sushiMenu}
         kitchenCategories={mainCategories}
         kitchenMenu={mainMenu}
+        allergensLink={
+          <Link
+            href="/allergene"
+            className="text-xs font-semibold text-muted underline decoration-line underline-offset-4 transition-colors hover:text-accent"
+          >
+            {t("allergens")}
+          </Link>
+        }
       />
 
-      <Section className="pt-4 pb-16 sm:pb-20">
-        <Container>
-          <div className="flex flex-col gap-5 rounded-3xl border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <div>
-              <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink sm:text-3xl">
-                {visit("reserveTitle")}
-              </h2>
-              <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
-                {visit("reserveNote")}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href={{ pathname: "/besuch", hash: "reservieren" }}
-                className={buttonClass()}
-              >
-                {nav("reserve")}
-              </Link>
-              <a
-                href={`tel:${phone.replace(/\s/g, "")}`}
-                aria-label={`${common("call")}: ${phone}`}
-                className={buttonClass({ variant: "secondary" })}
-              >
-                <Phone size={16} aria-hidden="true" />
-                {phone}
-              </a>
-            </div>
-          </div>
+      <div className="border-t border-line">
+        <Container className="py-8">
+          <p className="max-w-3xl text-xs leading-6 text-muted">
+            {t("priceNote")}
+          </p>
         </Container>
-      </Section>
+      </div>
+
+      <ReserveBand />
     </>
   );
 }

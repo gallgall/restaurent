@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Container } from "@/components/ui/Container";
 import { OpenStatus } from "@/components/ui/OpenStatus";
+import { PageHead } from "@/components/ui/PageHead";
 import { Section } from "@/components/ui/Section";
 import { buttonClass } from "@/components/ui/Button";
 import { MapCard } from "@/components/visit/MapCard";
@@ -45,30 +46,21 @@ export default async function VisitPage({
 
   return (
     <>
-      <section className="border-b border-line bg-surface">
-        <Container className="py-14 sm:py-20">
-          <p className="text-sm font-semibold tracking-[0.18em] text-accent uppercase">
-            {copy.eyebrow}
-          </p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-[-0.04em] text-balance sm:text-5xl">
-            {copy.title}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg text-muted">{copy.intro}</p>
-          <div className="mt-6">
-            <OpenStatus />
-          </div>
-        </Container>
-      </section>
+      <PageHead
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        lede={copy.intro}
+      >
+        <OpenStatus />
+      </PageHead>
 
       <Section ariaLabelledby="visit-address">
-        <Container className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+        <Container className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div>
-            <p className="text-sm font-semibold tracking-[0.18em] text-accent uppercase">
-              {t("address")}
-            </p>
+            <p className="eyebrow">{t("address")}</p>
             <h2
               id="visit-address"
-              className="mt-2 text-3xl font-bold tracking-[-0.03em] sm:text-4xl"
+              className="mt-4 font-display text-[clamp(2rem,4vw,3.2rem)] leading-[1.05] font-semibold tracking-[-0.045em]"
             >
               {siteConfig.address.street}
             </h2>
@@ -105,7 +97,10 @@ export default async function VisitPage({
             <div className="mt-10">
               <div className="flex items-center gap-2">
                 <Clock size={16} aria-hidden="true" className="text-accent" />
-                <h2 id="visit-hours" className="text-xl font-bold">
+                <h2
+                  id="visit-hours"
+                  className="font-display text-xl font-semibold tracking-[-0.02em]"
+                >
                   {t("hours")}
                 </h2>
               </div>
@@ -134,12 +129,10 @@ export default async function VisitPage({
       >
         <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <div>
-            <p className="text-sm font-semibold tracking-[0.18em] text-accent uppercase">
-              {copy.reserveEyebrow}
-            </p>
+            <p className="eyebrow">{copy.reserveEyebrow}</p>
             <h2
               id="reserve-title"
-              className="mt-2 text-3xl font-bold tracking-[-0.03em] sm:text-4xl"
+              className="mt-4 font-display text-[clamp(2rem,4vw,3.2rem)] leading-[1.05] font-semibold tracking-[-0.045em]"
             >
               {t("reserveTitle")}
             </h2>

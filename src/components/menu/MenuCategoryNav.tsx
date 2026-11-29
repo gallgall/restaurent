@@ -1,8 +1,8 @@
 "use client";
 
 import { useLocale } from "next-intl";
+import { Fragment } from "react";
 
-import { Container } from "@/components/ui/Container";
 import type { Locale, MenuCategory } from "@/content/types";
 import { cn } from "@/lib/cn";
 
@@ -27,30 +27,33 @@ export function MenuCategoryNav({
   return (
     <nav
       aria-label={copy[locale].label}
-      className="sticky top-[78px] z-20 border-b border-line bg-bg/95 backdrop-blur"
+      className="scrollbar-none mt-3 flex gap-2 gap-y-2 overflow-x-auto lg:flex-wrap lg:overflow-visible"
     >
-      <Container className="scrollbar-none flex gap-2 overflow-x-auto py-3">
-        {categories.map((category) => {
-          const active = category.id === activeId;
+      {categories.map((category, index) => {
+        const active = category.id === activeId;
+        const breakBefore = Math.ceil(categories.length / 2);
 
-          return (
+        return (
+          <Fragment key={category.id}>
+            {index === breakBefore ? (
+              <span aria-hidden="true" className="hidden basis-full lg:block" />
+            ) : null}
             <a
-              key={category.id}
               href={`#cat-${category.id}`}
               onClick={() => onSelect(category.id)}
               aria-current={active ? "true" : undefined}
               className={cn(
-                "shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors",
+                "shrink-0 rounded-full border px-3 py-1.5 text-[0.74rem] font-medium whitespace-nowrap transition-colors",
                 active
-                  ? "border-accent bg-accent/10 text-accent"
-                  : "border-line bg-surface text-muted hover:border-accent hover:text-ink",
+                  ? "border-ink bg-ink text-bg"
+                  : "border-line bg-surface text-muted hover:border-ink hover:text-ink",
               )}
             >
               {category.name[locale]}
             </a>
-          );
-        })}
-      </Container>
+          </Fragment>
+        );
+      })}
     </nav>
   );
 }

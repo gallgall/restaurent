@@ -25,6 +25,7 @@
   "home": {
     "eyebrow": "Sushi · Vietnamesisch · Leipzig",
     "title": "Sushi & vietnamesische Küche, mitten in Leipzig.",
+    "titleAccent": "mitten in Leipzig.",
     "lede": "Frisch gerollt: Maki, Nigiri, Special Rolls – und vietnamesische Klassiker.",
     "ctaMenu": "Sushi-Karte ansehen",
     "ctaReserve": "Tisch reservieren",
@@ -39,7 +40,8 @@
     "noResults": "Keine Gerichte gefunden.",
     "allergens": "Allergene & Zusatzstoffe",
     "onRequest": "Allergene auf Anfrage",
-    "from": "ab"
+    "from": "ab",
+    "priceNote": "Alle Preise inkl. MwSt. Allergeninformationen erhalten Sie bei unserem Personal."
   },
   "visit": {
     "title": "Besuch & Reservierung",
@@ -50,7 +52,10 @@
     "mapNote": "Die Karte wird erst nach Klick geladen.",
     "route": "Route planen",
     "reserveTitle": "Tisch reservieren",
-    "reserveNote": "Anfrage – wir bestätigen telefonisch oder per E-Mail."
+    "reserveNote": "Anfrage – wir bestätigen telefonisch oder per E-Mail.",
+    "reserveEyebrow": "Reservierung",
+    "reserveBandNote": "Für Gruppen bis 12 Personen. Wir bestätigen Ihre Anfrage telefonisch oder per E-Mail.",
+    "reserveCta": "Reservierung anfragen"
   },
   "legal": {
     "imprint": "Impressum",
@@ -59,7 +64,9 @@
   },
   "footer": {
     "rights": "Alle Rechte vorbehalten.",
-    "placeholder": "Prototyp – Inhalte vorläufig."
+    "placeholder": "Prototyp – Inhalte vorläufig.",
+    "navigation": "Navigation",
+    "legal": "Rechtliches"
   },
   "notFound": {
     "title": "Seite nicht gefunden",

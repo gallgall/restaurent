@@ -13,6 +13,8 @@ import type { ReactNode } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { OpenStatus } from "@/components/ui/OpenStatus";
+import { PageHead } from "@/components/ui/PageHead";
+import { ReserveBand } from "@/components/ui/ReserveBand";
 import { Section } from "@/components/ui/Section";
 import { siteConfig } from "@/content";
 import { toTelHref } from "@/lib/phone";
@@ -44,7 +46,7 @@ function InfoCard({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-line bg-surface p-6">
+    <div className="rounded-[16px] border border-line bg-surface p-6">
       <div className="flex items-center gap-2 text-accent">
         <Icon size={18} aria-hidden="true" />
         <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-ink">
@@ -72,22 +74,11 @@ export function ContactContent({
 
   return (
     <>
-      <Section className="pt-14 pb-10 sm:pt-20">
-        <Container>
-          <div className="flex flex-wrap items-center gap-3">
-            <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
-              {labels.contact}
-            </p>
-            <OpenStatus />
-          </div>
-          <h1 className="mt-5 max-w-3xl text-4xl font-bold tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
-            {copy.title}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">{copy.lede}</p>
-        </Container>
-      </Section>
+      <PageHead eyebrow={labels.contact} title={copy.title} lede={copy.lede}>
+        <OpenStatus />
+      </PageHead>
 
-      <Section className="pt-0">
+      <Section>
         <Container className="grid gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:items-start">
           <div className="grid gap-5 sm:grid-cols-2">
             <InfoCard icon={MapPin} title={labels.address}>
@@ -167,7 +158,7 @@ export function ContactContent({
           </div>
 
           <div className="grid gap-5">
-            <figure className="overflow-hidden rounded-2xl border border-line bg-surface">
+            <figure className="overflow-hidden rounded-[16px] border border-line bg-surface">
               <div className="relative aspect-[3/2]">
                 <Image
                   src="/images/interior.jpg"
@@ -182,7 +173,7 @@ export function ContactContent({
               </figcaption>
             </figure>
 
-            <div className="rounded-2xl border border-line bg-surface p-6">
+            <div className="rounded-[16px] border border-line bg-surface p-6">
               <h2 className="font-display text-xl font-semibold tracking-[-0.02em]">
                 {copy.mapTitle}
               </h2>
@@ -211,38 +202,7 @@ export function ContactContent({
         </Container>
       </Section>
 
-      <Section className="border-y border-line bg-surface">
-        <Container className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
-              {copy.reserveEyebrow}
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
-              {labels.reserveTitle}
-            </h2>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-muted">
-              {labels.reserveNote}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href={{ pathname: "/besuch", hash: "reservieren" }}
-              className={buttonClass({ size: "lg" })}
-            >
-              {labels.reserve}
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            <a
-              href={callHref}
-              className={buttonClass({ variant: "outline", size: "lg" })}
-            >
-              <Phone size={16} aria-hidden="true" />
-              <span className="sr-only">{labels.call}: </span>
-              {primaryPhone}
-            </a>
-          </div>
-        </Container>
-      </Section>
+      <ReserveBand cta={labels.reserve} />
     </>
   );
 }

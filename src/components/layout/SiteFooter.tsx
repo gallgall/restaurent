@@ -15,35 +15,58 @@ const links = [
 
 export function SiteFooter() {
   const t = useTranslations("nav");
+  const visit = useTranslations("visit");
   const legal = useTranslations("legal");
   const footer = useTranslations("footer");
   const locale = useLocale() as Locale;
   const year = 2026;
-  const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `${siteConfig.address.street}, ${siteConfig.address.postalCode} ${siteConfig.address.city}`,
-  )}`;
 
   return (
-    <footer className="border-t border-line bg-surface">
-      <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="border-t border-line bg-surface pb-24 md:pb-0">
+      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div>
-          <p className="font-display text-xl font-bold tracking-[-0.03em]">3S Sushi</p>
-          <p className="mt-3 text-sm leading-6 text-muted">
+          <p className="font-display text-2xl font-semibold tracking-[-0.03em]">
+            3S Sushi
+          </p>
+          <p className="mt-4 text-sm leading-7 text-muted">
             {siteConfig.address.street}
             <br />
             {siteConfig.address.postalCode} {siteConfig.address.city}
+            <br />
+            {siteConfig.phones.map((phone, index) => (
+              <span key={phone}>
+                {index > 0 ? " · " : null}
+                <a
+                  href={toTelHref(phone)}
+                  className="transition-colors hover:text-accent"
+                >
+                  {phone}
+                </a>
+              </span>
+            ))}
           </p>
-          <p className="mt-3 text-sm text-muted">{siteConfig.hoursNote[locale]}</p>
         </div>
 
         <div>
-          <p className="text-[11px] font-semibold tracking-[0.14em] text-muted uppercase">
-            {t("menu")}
+          <h2 className="text-[0.66rem] font-semibold tracking-[0.16em] text-muted uppercase">
+            {visit("hours")}
+          </h2>
+          <p className="mt-4 text-sm leading-7 text-muted">
+            {siteConfig.hoursNote[locale]}
           </p>
-          <ul className="mt-4 grid gap-2 text-sm">
+        </div>
+
+        <div>
+          <h2 className="text-[0.66rem] font-semibold tracking-[0.16em] text-muted uppercase">
+            {footer("navigation")}
+          </h2>
+          <ul className="mt-4 grid gap-2.5 text-sm">
             {links.map((link) => (
               <li key={link.key}>
-                <Link href={link.href} className="text-muted hover:text-ink">
+                <Link
+                  href={link.href}
+                  className="text-muted transition-colors hover:text-accent"
+                >
                   {t(link.key)}
                 </Link>
               </li>
@@ -52,62 +75,43 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <p className="text-[11px] font-semibold tracking-[0.14em] text-muted uppercase">
-            {legal("imprint")}
-          </p>
-          <ul className="mt-4 grid gap-2 text-sm">
+          <h2 className="text-[0.66rem] font-semibold tracking-[0.16em] text-muted uppercase">
+            {footer("legal")}
+          </h2>
+          <ul className="mt-4 grid gap-2.5 text-sm">
             <li>
-              <Link href="/impressum" className="text-muted hover:text-ink">
+              <Link
+                href="/impressum"
+                className="text-muted transition-colors hover:text-accent"
+              >
                 {legal("imprint")}
               </Link>
             </li>
             <li>
-              <Link href="/datenschutz" className="text-muted hover:text-ink">
+              <Link
+                href="/datenschutz"
+                className="text-muted transition-colors hover:text-accent"
+              >
                 {legal("privacy")}
               </Link>
             </li>
             <li>
-              <Link href="/allergene" className="text-muted hover:text-ink">
+              <Link
+                href="/allergene"
+                className="text-muted transition-colors hover:text-accent"
+              >
                 {legal("allergens")}
               </Link>
             </li>
           </ul>
         </div>
-
-        <div>
-          <p className="text-[11px] font-semibold tracking-[0.14em] text-muted uppercase">
-            {t("contact")}
-          </p>
-          <ul className="mt-4 grid gap-2 text-sm">
-            {siteConfig.phones.map((phone) => (
-              <li key={phone}>
-                <a
-                  href={toTelHref(phone)}
-                  className="text-muted hover:text-ink"
-                >
-                  {phone}
-                </a>
-              </li>
-            ))}
-            <li>
-              <a
-                href={directions}
-                target="_blank"
-                rel="noreferrer"
-                className="text-muted hover:text-ink"
-              >
-                {t("visit")} · Google Maps
-              </a>
-            </li>
-          </ul>
-        </div>
       </Container>
 
-      <Container className="flex flex-col gap-2 border-t border-line py-5 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
+      <Container className="flex flex-col gap-2 border-t border-line py-5 text-[0.7rem] leading-6 text-muted sm:flex-row sm:items-start sm:justify-between">
         <span>
           © {year} 3S Sushi · {footer("rights")}
         </span>
-        <span>{footer("placeholder")}</span>
+        <span className="max-w-[62ch]">{footer("placeholder")}</span>
       </Container>
     </footer>
   );

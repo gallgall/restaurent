@@ -13,10 +13,10 @@ interface GalleryImage {
 export interface HomeCopy {
   hero: {
     imageAlt: string;
-    imageCaption: string;
     stickerTop: string;
     stickerBottom: string;
   };
+  ticker: readonly string[];
   usp: {
     heading: string;
     items: UspItem[];
@@ -36,11 +36,15 @@ export interface HomeCopy {
     imageAlt: string;
     caption: string;
     linkLabel: string;
+    stickerTop: string;
+    stickerBottom: string;
   };
   gallery: {
     eyebrow: string;
     heading: string;
     note: string;
+    swipe: string;
+    label: string;
     images: GalleryImage[];
   };
   visit: {
@@ -57,11 +61,21 @@ export interface HomeCopy {
 export const homeCopy = {
   de: {
     hero: {
-      imageAlt: "Symbolbild: Warm beleuchteter Gastraum eines Restaurants",
-      imageCaption: "Symbolbild · Gastraum",
-      stickerTop: "3S",
-      stickerBottom: "Sushi",
+      imageAlt:
+        "Symbolbild: Vietnamesische Gerichte auf einem gedeckten Tisch mit frischen Kräutern",
+      stickerTop: "Täglich",
+      stickerBottom: "12–22",
     },
+    ticker: [
+      "Maki",
+      "Nigiri",
+      "Special Rolls",
+      "Phở",
+      "Bún Bò Nam Bộ",
+      "Mango-Curry",
+      "Frische Kräuter",
+      "Lützner Str. 133",
+    ],
     usp: {
       heading: "Was uns ausmacht",
       items: [
@@ -89,11 +103,15 @@ export const homeCopy = {
       imageAlt: "Symbolbild: Hände bereiten frisches Gemüse und Kräuter zu",
       caption: "Symbolbild · Küche und Zutaten",
       linkLabel: "Mehr über uns",
+      stickerTop: "Frische",
+      stickerBottom: "Kräuter",
     },
     gallery: {
       eyebrow: "Ein Vorgeschmack",
       heading: "Küche und Zutaten.",
       note: "Symbolbilder · Platzhalter für eigene Fotos.",
+      swipe: "Wischen →",
+      label: "Bildergalerie",
       images: [
         {
           src: "/images/gallery-1.jpg",
@@ -129,11 +147,21 @@ export const homeCopy = {
   },
   en: {
     hero: {
-      imageAlt: "Symbol image: warmly lit restaurant dining room",
-      imageCaption: "Symbol image · dining room",
-      stickerTop: "3S",
-      stickerBottom: "Sushi",
+      imageAlt:
+        "Symbol image: Vietnamese dishes on a set table with fresh herbs",
+      stickerTop: "Daily",
+      stickerBottom: "12–22",
     },
+    ticker: [
+      "Maki",
+      "Nigiri",
+      "Special rolls",
+      "Phở",
+      "Bún Bò Nam Bộ",
+      "Mango curry",
+      "Fresh herbs",
+      "Lützner Str. 133",
+    ],
     usp: {
       heading: "What to expect",
       items: [
@@ -161,11 +189,15 @@ export const homeCopy = {
       imageAlt: "Symbol image: hands preparing fresh vegetables and herbs",
       caption: "Symbol image · kitchen and ingredients",
       linkLabel: "More about us",
+      stickerTop: "Fresh",
+      stickerBottom: "Herbs",
     },
     gallery: {
       eyebrow: "A taste",
       heading: "Kitchen and ingredients.",
       note: "Symbol images · placeholders for our own photos.",
+      swipe: "Swipe →",
+      label: "Image gallery",
       images: [
         {
           src: "/images/gallery-1.jpg",
@@ -201,11 +233,21 @@ export const homeCopy = {
   },
   vi: {
     hero: {
-      imageAlt: "Hình minh họa: không gian nhà hàng với ánh sáng ấm",
-      imageCaption: "Hình minh họa · không gian quán",
-      stickerTop: "3S",
-      stickerBottom: "Sushi",
+      imageAlt:
+        "Hình minh họa: món ăn Việt trên bàn ăn cùng rau thơm tươi",
+      stickerTop: "Hàng ngày",
+      stickerBottom: "12–22",
     },
+    ticker: [
+      "Maki",
+      "Nigiri",
+      "Special rolls",
+      "Phở",
+      "Bún Bò Nam Bộ",
+      "Cà ri xoài",
+      "Rau thơm tươi",
+      "Lützner Str. 133",
+    ],
     usp: {
       heading: "Điều tạo nên 3S",
       items: [
@@ -233,11 +275,15 @@ export const homeCopy = {
       imageAlt: "Hình minh họa: đôi tay chuẩn bị rau củ và rau thơm tươi",
       caption: "Hình minh họa · nhà bếp và nguyên liệu",
       linkLabel: "Tìm hiểu về chúng tôi",
+      stickerTop: "Rau thơm",
+      stickerBottom: "tươi",
     },
     gallery: {
       eyebrow: "Một chút hương vị",
       heading: "Nhà bếp và nguyên liệu.",
       note: "Hình minh họa · sẽ thay bằng ảnh của quán.",
+      swipe: "Vuốt →",
+      label: "Thư viện ảnh",
       images: [
         {
           src: "/images/gallery-1.jpg",

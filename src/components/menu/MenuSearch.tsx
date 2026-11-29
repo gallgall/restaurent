@@ -26,7 +26,7 @@ export function MenuSearch({
 
   return (
     <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-      <div className="relative w-full sm:max-w-sm">
+      <div className="relative w-full">
         <label htmlFor="menu-search" className="sr-only">
           {t("search")}
         </label>
@@ -41,12 +41,12 @@ export function MenuSearch({
           onChange={(event) => onChange(event.target.value)}
           placeholder={t("search")}
           autoComplete="off"
-          className="h-11 w-full rounded-full border border-line bg-bg pr-4 pl-10 text-sm text-ink transition-colors placeholder:text-muted hover:border-accent/60 focus:border-accent"
+          className="h-10 w-full rounded-[var(--radius)] border border-line bg-surface pr-4 pl-10 text-sm text-ink transition-colors placeholder:text-muted hover:border-muted focus:border-accent focus:shadow-[0_0_0_3px_rgba(217,255,107,0.12)]"
         />
       </div>
       <p
         aria-live="polite"
-        className="text-xs font-medium tracking-wide text-muted"
+        className="shrink-0 text-xs font-medium tracking-wide text-muted"
       >
         {copy[locale].count(count)}
       </p>

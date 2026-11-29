@@ -289,11 +289,11 @@
   <section class="hero" aria-labelledby="page-title">
     <div>
       <div class="eyebrow">Production progress</div>
-      <h1 id="page-title">Wave 4 xong. Local preview sẵn sàng.</h1>
+      <h1 id="page-title">Wave 4 xong. UI đã bám prototype.</h1>
       <p class="lede">
-        Tasks 1–14 đã xong: foundation, menu data, 5 nhóm trang production, SEO localized và E2E trên standalone build. Reviewer tìm 6 lỗi axe blocking + 4 follow-up; tất cả đã fix hoặc defer có ghi quyết định. Production artifact đang chạy local để xem; deploy vẫn chờ domain và dữ liệu pháp lý.
+        Tasks 1–14 đã xong: foundation, menu data, 5 nhóm trang production, SEO localized và E2E trên standalone build. Sau feedback “quá formal, khác xa prototype”, UI đã được port lại theo Night Market: hero full-bleed, ticker, type scale lớn, menu phẳng, gallery rail, reserve band, grain/reveal và mobile action bar. Deploy vẫn chờ domain và dữ liệu pháp lý.
       </p>
-      <div class="status-pill"><span class="dot"></span> Tasks 1–14 done · 128 unit + 52 E2E · local preview :3000 · chưa deploy</div>
+      <div class="status-pill"><span class="dot"></span> Tasks 1–14 done · 128 unit + 52 E2E · UI prototype port pass · chưa deploy</div>
     </div>
 
     <aside class="summary" aria-label="Tóm tắt tiến độ">
@@ -305,7 +305,7 @@
         <div><dt>Unit tests</dt><dd>128 / 128 pass</dd></div>
         <div><dt>E2E tests</dt><dd>52 / 52 pass</dd></div>
         <div><dt>Build</dt><dd>Standalone pass</dd></div>
-        <div><dt>Quyết định</dt><dd>D-001 → D-040</dd></div>
+        <div><dt>Quyết định</dt><dd>D-001 → D-041</dd></div>
       </dl>
     </aside>
   </section>
@@ -339,7 +339,7 @@
       <div class="wave is-current">
         <div class="wave-kicker">Wave 5</div>
         <div class="wave-title">Preview + QA</div>
-        <div class="wave-state">Local QA pass · deploy chờ</div>
+        <div class="wave-state">Local QA pass · UI port prototype · deploy chờ</div>
       </div>
     </div>
   </section>
@@ -362,8 +362,8 @@
           <tr><td class="task-id">05</td><td class="task-name">Sushi menu data</td><td><span class="chip done">Done</span></td><td>115 món · 131 variants · Temaki+F5 · critic resolved</td></tr>
           <tr><td class="task-id">06</td><td class="task-name">i18n routing & messages</td><td><span class="chip done">Done</span></td><td>de / en / vi · localized pathnames · proxy</td></tr>
           <tr><td class="task-id">07</td><td class="task-name">Layout, header, footer</td><td><span class="chip done">Done</span></td><td>Theme toggle · locale switcher · mobile nav</td></tr>
-          <tr><td class="task-id">08</td><td class="task-name">Home page</td><td><span class="chip done">Done</span></td><td>Sushi-first hero + signatures</td></tr>
-          <tr><td class="task-id">09</td><td class="task-name">Menu page</td><td><span class="chip done">Done</span></td><td>Tabs · search · variants · allergens</td></tr>
+          <tr><td class="task-id">08</td><td class="task-name">Home page</td><td><span class="chip done">Done</span></td><td>Full-bleed hero · ticker · signature cards · story · gallery rail · reserve band <small>D-041</small></td></tr>
+          <tr><td class="task-id">09</td><td class="task-name">Menu page</td><td><span class="chip done">Done</span></td><td>Sticky toolbar · 2-row categories · flat rows · variants · allergens <small>D-041</small></td></tr>
           <tr><td class="task-id">10</td><td class="task-name">Visit + reservation API</td><td><span class="chip done">Done</span></td><td>Resend Route Handler · OSM click-to-load</td></tr>
           <tr><td class="task-id">11</td><td class="task-name">About & Contact</td><td><span class="chip done">Done</span></td><td>No fake claims/reviews</td></tr>
           <tr><td class="task-id">12</td><td class="task-name">Legal & Allergen pages</td><td><span class="chip done">Done</span></td><td>Impressum/Datenschutz placeholders</td></tr>
@@ -391,6 +391,7 @@
           <li><span class="mark done">✓</span><span>Special Rolls 4 pcs 6,50 € / 8 pcs 7,50 €; legend allergen A–N + 1–13 <small>D-015, D-011</small></span></li>
           <li><span class="mark done">✓</span><span>Static/OSM map + Google directions; Resend server-side; no contact form <small>D-012, D-013</small></span></li>
           <li><span class="mark done">✓</span><span>SEO localized + E2E trên standalone build; 128 unit + 52 E2E, 6 axe runs <small>D-038</small></span></li>
+          <li><span class="mark done">✓</span><span>UI port Night Market từ prototype: hero/ticker/type scale, menu phẳng, gallery rail, reserve band, motion, mobile bar <small>D-041</small></span></li>
           <li><span class="mark done">✓</span><span>Deploy: set NEXT_PUBLIC_SITE_URL thật; Cloudflare Web Analytics cookieless khi deploy <small>D-039, D-040</small></span></li>
         </ul>
       </div>

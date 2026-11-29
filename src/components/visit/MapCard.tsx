@@ -24,13 +24,13 @@ export function MapCard({
   const osmUrl = getOsmLinkUrl();
 
   return (
-    <div className="overflow-hidden rounded-[var(--radius)] border border-line bg-surface">
+    <div className="map-pattern overflow-hidden rounded-[16px] border border-line bg-surface">
       {loaded ? (
         <div>
           <iframe
             title={copy.mapIframeTitle}
             src={getOsmEmbedUrl()}
-            className="h-[360px] w-full border-0"
+            className="h-[420px] w-full border-0"
             loading="lazy"
             referrerPolicy="no-referrer"
           />
@@ -39,21 +39,21 @@ export function MapCard({
               href={osmUrl}
               target="_blank"
               rel="noreferrer"
-              className="text-accent underline underline-offset-2"
+              className="font-semibold text-accent underline underline-offset-2"
             >
               {copy.mapOpen}
             </a>
           </div>
         </div>
       ) : (
-        <div className="flex min-h-[360px] flex-col items-center justify-center gap-3 p-6 text-center">
+        <div className="flex min-h-[420px] flex-col items-center justify-center gap-3 p-6 text-center">
           <span
             aria-hidden="true"
-            className="grid size-12 place-items-center rounded-full border border-line bg-bg text-accent"
+            className="grid size-14 place-items-center rounded-full border border-line bg-bg text-accent"
           >
-            <MapPin size={22} />
+            <MapPin size={24} />
           </span>
-          <h3 className="font-display text-lg font-bold">
+          <h3 className="font-display text-xl font-semibold tracking-[-0.03em]">
             {siteConfig.address.street}
           </h3>
           <p className="max-w-xs text-sm text-muted">{noteLabel}</p>
@@ -65,7 +65,7 @@ export function MapCard({
             href={osmUrl}
             target="_blank"
             rel="noreferrer"
-            className="text-xs text-muted underline underline-offset-2 hover:text-ink"
+            className="text-xs text-muted underline underline-offset-2 transition-colors hover:text-ink"
           >
             {copy.mapOpen}
           </a>

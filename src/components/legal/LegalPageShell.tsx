@@ -25,12 +25,10 @@ export function LegalPageShell({
 }) {
   return (
     <div className="bg-bg">
-      <Container className="pt-14 pb-10 sm:pt-20">
+      <Container className="pt-12 pb-12 sm:pt-16">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
-            {eyebrow}
-          </p>
-          <h1 className="mt-4 font-display text-4xl font-bold tracking-[-0.04em] text-balance text-ink sm:text-5xl">
+          <p className="eyebrow">{eyebrow}</p>
+          <h1 className="mt-5 font-display text-[clamp(2.5rem,6vw,4.6rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-ink">
             {title}
           </h1>
           <p className="mt-5 text-base leading-7 text-muted sm:text-lg">
