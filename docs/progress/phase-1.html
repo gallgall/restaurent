@@ -1,0 +1,440 @@
+<title>3S Sushi Phase 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:wght@500;600;700;800&display=swap">
+<style>
+  :root {
+    --bg: #0a0f0c;
+    --surface: #111813;
+    --surface-2: #152019;
+    --ink: #f2f6ee;
+    --muted: #9aa79c;
+    --line: #26332a;
+    --accent: #d9ff6b;
+    --coral: #ff7a59;
+    --done: #7ddc9a;
+    --warn: #ffc857;
+    --danger: #ff7a59;
+    --font-display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+    --font-body: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+    --radius: 14px;
+    --max: 1120px;
+    color-scheme: dark;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f1ede1;
+      --surface: #fffdf6;
+      --surface-2: #f7f2e7;
+      --ink: #0b120e;
+      --muted: #5c665c;
+      --line: #d5cec0;
+      --accent: #3f6200;
+      --coral: #b9553f;
+      --done: #2f7a4f;
+      --warn: #8a6100;
+      --danger: #a24432;
+      color-scheme: light;
+    }
+  }
+
+  :root[data-theme="light"] {
+    --bg: #f1ede1;
+    --surface: #fffdf6;
+    --surface-2: #f7f2e7;
+    --ink: #0b120e;
+    --muted: #5c665c;
+    --line: #d5cec0;
+    --accent: #3f6200;
+    --coral: #b9553f;
+    --done: #2f7a4f;
+    --warn: #8a6100;
+    --danger: #a24432;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-bottom: 56px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 0 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: grid; place-items: center;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-weight: 800; font-size: 15px;
+    flex: 0 0 auto;
+  }
+  .brand-name {
+    font-family: var(--font-display);
+    font-weight: 700; font-size: 18px; letter-spacing: -.02em;
+    line-height: 1.1;
+  }
+  .brand-sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .topbar-meta { text-align: right; color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .topbar-meta strong { color: var(--ink); font-weight: 600; }
+
+  .hero {
+    padding: 42px 0 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, .8fr);
+    gap: 32px;
+    align-items: end;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--accent); font-size: 12px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+  }
+  .eyebrow::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent);
+  }
+  h1 {
+    margin: 12px 0 12px;
+    font-family: var(--font-display);
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: .98;
+    letter-spacing: -.045em;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+  .lede { margin: 0; color: var(--muted); max-width: 56ch; font-size: 15px; }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 20px; padding: 7px 12px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--surface);
+    font-size: 12px; color: var(--ink);
+  }
+  .status-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+  .summary {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .summary-label { color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+  .summary-value {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 8vw, 64px);
+    font-weight: 800; letter-spacing: -.04em; line-height: 1;
+    margin: 6px 0 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .summary-value span { color: var(--muted); font-size: .45em; letter-spacing: 0; }
+  .bar {
+    height: 8px; border-radius: 999px; background: var(--line);
+    overflow: hidden; margin: 16px 0 12px;
+  }
+  .bar > span { display: block; height: 100%; width: 6.7%; background: var(--accent); border-radius: inherit; }
+  .summary-note { color: var(--muted); font-size: 12px; }
+  .summary-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line);
+  }
+  .summary-grid dt { color: var(--muted); font-size: 11px; }
+  .summary-grid dd { margin: 2px 0 0; font-weight: 600; font-size: 13px; }
+
+  section { padding-top: 34px; }
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; margin-bottom: 14px;
+  }
+  h2 {
+    margin: 0; font-family: var(--font-display);
+    font-size: clamp(22px, 3vw, 30px); font-weight: 700;
+    letter-spacing: -.03em;
+  }
+  .section-note { color: var(--muted); font-size: 12px; }
+
+  .waves {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .wave {
+    border: 1px solid var(--line); border-radius: 12px;
+    background: var(--surface); padding: 14px;
+    min-height: 112px;
+  }
+  .wave.is-current { border-color: var(--accent); background: var(--surface-2); }
+  .wave.is-done { border-color: var(--done); }
+  .wave-kicker { color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+  .wave-title { font-family: var(--font-display); font-weight: 700; margin-top: 4px; font-size: 15px; line-height: 1.2; }
+  .wave-state { margin-top: 12px; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+  .wave.is-done .wave-state { color: var(--done); }
+  .wave.is-current .wave-state { color: var(--accent); }
+  .wave:not(.is-done):not(.is-current) .wave-state { color: var(--muted); }
+
+  .table-wrap {
+    border: 1px solid var(--line); border-radius: 12px;
+    overflow-x: auto; background: var(--surface);
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 640px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+  td { font-size: 13px; }
+  tr:last-child td { border-bottom: 0; }
+  .task-id { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .task-name { font-weight: 600; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 8px; border-radius: 999px;
+    border: 1px solid var(--line); font-size: 10px; font-weight: 700;
+    letter-spacing: .04em; white-space: nowrap;
+  }
+  .chip.done { color: var(--done); border-color: color-mix(in srgb, var(--done) 40%, var(--line)); }
+  .chip.next { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .chip.pending { color: var(--muted); }
+  .chip.blocked { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 40%, var(--line)); }
+
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+  .panel {
+    border: 1px solid var(--line); border-radius: 12px;
+    background: var(--surface); padding: 18px;
+    min-width: 0;
+  }
+  .panel h3 {
+    margin: 0 0 12px; font-family: var(--font-display);
+    font-size: 17px; letter-spacing: -.02em;
+  }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; font-size: 13px; }
+  .mark { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; margin-top: 2px; font-size: 10px; font-weight: 800; }
+  .mark.done { background: color-mix(in srgb, var(--done) 18%, transparent); color: var(--done); }
+  .mark.open { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+  .mark.blocked { background: color-mix(in srgb, var(--danger) 18%, transparent); color: var(--danger); }
+  .list small { display: block; color: var(--muted); font-size: 11px; line-height: 1.45; margin-top: 2px; }
+
+  .test-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .test {
+    border: 1px solid var(--line); border-radius: 10px; padding: 12px;
+    background: var(--surface-2);
+  }
+  .test dt { color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+  .test dd { margin: 4px 0 0; font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -.03em; }
+  .test dd.ok { color: var(--done); }
+
+  .footer {
+    margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; gap: 18px;
+    color: var(--muted); font-size: 11px;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: .92em; background: var(--surface-2);
+    border: 1px solid var(--line); border-radius: 5px;
+    padding: 1px 5px; overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .waves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .split { grid-template-columns: 1fr; }
+    .test-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .topbar { align-items: flex-start; flex-direction: column; gap: 8px; }
+    .topbar-meta { text-align: left; white-space: normal; }
+    .waves { grid-template-columns: 1fr; }
+    .summary-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">3S</div>
+      <div>
+        <div class="brand-name">3S Sushi · Phase 1</div>
+        <div class="brand-sub">Leipzig · Lützner Straße 133</div>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <strong>Cập nhật 29.11.2026 · 16:45</strong><br>
+      Branch <code>feat/phase-1-production</code>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div>
+      <div class="eyebrow">Production progress</div>
+      <h1 id="page-title">Wave 0 đã xong. Menu sushi-first đang vào build.</h1>
+      <p class="lede">
+        Bản production Next.js đã có nền móng: Node 22, pnpm, Next.js 16, TypeScript strict, Tailwind 4,
+        Vitest, Playwright và test format giá. Các wave tiếp theo chạy song song theo plan 15 task.
+      </p>
+      <div class="status-pill"><span class="dot"></span> Đang ở Wave 1–2 · scaffold pass, chưa deploy</div>
+    </div>
+
+    <aside class="summary" aria-label="Tóm tắt tiến độ">
+      <div class="summary-label">Tasks hoàn thành</div>
+      <div class="summary-value">1 <span>/ 15</span></div>
+      <div class="bar" role="progressbar" aria-valuenow="7" aria-valuemin="0" aria-valuemax="100" aria-label="1 trên 15 task"><span></span></div>
+      <div class="summary-note">Task 1 · scaffold & quality gates</div>
+      <dl class="summary-grid">
+        <div><dt>Unit tests</dt><dd>2 / 2 pass</dd></div>
+        <div><dt>Build</dt><dd>Pass</dd></div>
+        <div><dt>Quyết định</dt><dd>D-001 → D-022</dd></div>
+        <div><dt>Blockers launch</dt><dd>4 mục content</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  <section aria-labelledby="waves-title">
+    <div class="section-head">
+      <h2 id="waves-title">Các wave</h2>
+      <span class="section-note">Theo plan production</span>
+    </div>
+    <div class="waves">
+      <div class="wave is-done">
+        <div class="wave-kicker">Wave 0</div>
+        <div class="wave-title">Scaffold</div>
+        <div class="wave-state">Đã xong</div>
+      </div>
+      <div class="wave is-current">
+        <div class="wave-kicker">Wave 1–2</div>
+        <div class="wave-title">Content + foundation</div>
+        <div class="wave-state">Đang làm</div>
+      </div>
+      <div class="wave">
+        <div class="wave-kicker">Wave 3</div>
+        <div class="wave-title">Pages song song</div>
+        <div class="wave-state">Chờ</div>
+      </div>
+      <div class="wave">
+        <div class="wave-kicker">Wave 4</div>
+        <div class="wave-title">SEO + E2E + review</div>
+        <div class="wave-state">Chờ</div>
+      </div>
+      <div class="wave">
+        <div class="wave-kicker">Wave 5</div>
+        <div class="wave-title">Preview + QA</div>
+        <div class="wave-state">Chờ</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="tasks-title">
+    <div class="section-head">
+      <h2 id="tasks-title">Task board</h2>
+      <span class="section-note">1 done · 14 còn lại</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Task</th><th>Tên</th><th>Trạng thái</th><th>Ghi chú</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="task-id">01</td><td class="task-name">Scaffold & quality gates</td><td><span class="chip done">Done</span></td><td>Node 22.23.5 · pnpm 12.23 · Next 16.4.6 · build pass</td></tr>
+          <tr><td class="task-id">02</td><td class="task-name">Design tokens, fonts, theme</td><td><span class="chip next">Next</span></td><td>Port Night Market; Bricolage + Be Vietnam Pro</td></tr>
+          <tr><td class="task-id">03</td><td class="task-name">Content schemas, hours, allergens</td><td><span class="chip pending">Pending</span></td><td>Zod; legend A–N + 1–13</td></tr>
+          <tr><td class="task-id">04</td><td class="task-name">Main menu data</td><td><span class="chip pending">Pending</span></td><td>49 món gốc · 146 biến thể · DE/EN/VI</td></tr>
+          <tr><td class="task-id">05</td><td class="task-name">Sushi menu data</td><td><span class="chip pending">Pending</span></td><td>~108 món · P/Pa · Special Rolls 4/8</td></tr>
+          <tr><td class="task-id">06</td><td class="task-name">i18n routing & messages</td><td><span class="chip pending">Pending</span></td><td>de / en / vi · localized pathnames</td></tr>
+          <tr><td class="task-id">07</td><td class="task-name">Layout, header, footer</td><td><span class="chip pending">Pending</span></td><td>Theme toggle · locale switcher</td></tr>
+          <tr><td class="task-id">08</td><td class="task-name">Home page</td><td><span class="chip pending">Pending</span></td><td>Sushi-first hero + signatures</td></tr>
+          <tr><td class="task-id">09</td><td class="task-name">Menu page</td><td><span class="chip pending">Pending</span></td><td>Tabs · search · variants · allergens</td></tr>
+          <tr><td class="task-id">10</td><td class="task-name">Visit + reservation API</td><td><span class="chip pending">Pending</span></td><td>Resend Route Handler · OSM click-to-load</td></tr>
+          <tr><td class="task-id">11</td><td class="task-name">About & Contact</td><td><span class="chip pending">Pending</span></td><td>No fake claims/reviews</td></tr>
+          <tr><td class="task-id">12</td><td class="task-name">Legal & Allergen pages</td><td><span class="chip pending">Pending</span></td><td>Impressum/Datenschutz placeholders</td></tr>
+          <tr><td class="task-id">13</td><td class="task-name">SEO, schema, sitemap</td><td><span class="chip pending">Pending</span></td><td>hreflang de/en/vi · Restaurant JSON-LD</td></tr>
+          <tr><td class="task-id">14</td><td class="task-name">E2E, axe, CI</td><td><span class="chip pending">Pending</span></td><td>3 locales · mobile/desktop</td></tr>
+          <tr><td class="task-id">15</td><td class="task-name">Preview, QA, artifact</td><td><span class="chip pending">Pending</span></td><td>Deploy preview nếu có quyền Vercel</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="state-title">
+    <div class="section-head">
+      <h2 id="state-title">Đã chốt & còn chờ</h2>
+      <span class="section-note">Chi tiết trong docs/decisions.md</span>
+    </div>
+    <div class="split">
+      <div class="panel">
+        <h3>Đã chốt</h3>
+        <ul class="list">
+          <li><span class="mark done">✓</span><span>3S Sushi · sushi-first · dine-in <small>D-002, D-003, D-005</small></span></li>
+          <li><span class="mark done">✓</span><span>DE mặc định + EN + VI · dark/light <small>D-008, D-009</small></span></li>
+          <li><span class="mark done">✓</span><span>2 menu: 49 món Việt/Á + ~108 món sushi <small>D-004, D-020</small></span></li>
+          <li><span class="mark done">✓</span><span>P = Panierte Big Rolls · Pa = Panierte Mini Rolls · Pa5/Pa7 6,50 € <small>D-021</small></span></li>
+          <li><span class="mark done">✓</span><span>Special Rolls 4 pcs 6,50 € / 8 pcs 7,50 €; legend allergen A–N + 1–13 <small>D-015, D-011</small></span></li>
+          <li><span class="mark done">✓</span><span>Static/OSM map + Google directions; Resend server-side; no contact form <small>D-012, D-013</small></span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Chờ chủ quán</h3>
+        <ul class="list">
+          <li><span class="mark blocked">!</span><span>Domain + email doanh nghiệp · Impressum/Datenschutz thật <small>Chặn launch, không chặn build</small></span></li>
+          <li><span class="mark open">·</span><span>Xác nhận H/I (Schalenfrüchte) + sulfite (12) và các món thiếu mã allergen <small>Allergen page</small></span></li>
+          <li><span class="mark open">·</span><span>Review bản dịch VI · ảnh thật/logo · giờ chính xác · takeaway/delivery <small>Content TODO</small></span></li>
+          <li><span class="mark open">·</span><span>Google Business Profile sau website + email <small>D-016</small></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="tests-title">
+    <div class="section-head">
+      <h2 id="tests-title">Kiểm chứng hiện tại</h2>
+      <span class="section-note">Chạy trên branch feat/phase-1-production</span>
+    </div>
+    <dl class="test-grid">
+      <div class="test"><dt>Typecheck</dt><dd class="ok">Pass</dd></div>
+      <div class="test"><dt>Lint</dt><dd class="ok">Pass</dd></div>
+      <div class="test"><dt>Unit tests</dt><dd class="ok">2 / 2</dd></div>
+      <div class="test"><dt>Build</dt><dd class="ok">Pass</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="links-title">
+    <div class="section-head">
+      <h2 id="links-title">Nguồn</h2>
+      <span class="section-note">Local repo</span>
+    </div>
+    <div class="panel">
+      <ul class="list">
+        <li><span class="mark done">→</span><span>Plan: <code>docs/superpowers/plans/2026-11-29-3s-sushi-phase-1-production.md</code></span></li>
+        <li><span class="mark done">→</span><span>Spec: <code>docs/superpowers/specs/2026-11-29-vietnam-food-website-design.md</code></span></li>
+        <li><span class="mark done">→</span><span>Decisions: <code>docs/decisions.md</code> · Content TODO: <code>docs/content-todo.md</code></span></li>
+        <li><span class="mark done">→</span><span>Allergen: <code>docs/source/allergen-legend.pdf</code> · <code>docs/allergen-launch-checklist.md</code></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>3S Sushi Leipzig · Phase 1 · dashboard cập nhật theo từng wave</span>
+    <span>Prototype tham chiếu: <code>prototype/</code> · production: <code>src/</code></span>
+  </footer>
+</div>

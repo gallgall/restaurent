@@ -26,6 +26,7 @@ Mọi quyết định của team được ghi ở đây theo thứ tự. Cập n
 | D-020 | 2026-11-29 | Source menu: `docs/source/menu-source.pdf`; sushi: `docs/source/sushi-menu-source.pdf`; legend: `docs/source/allergen-legend.pdf` | Tập trung nguồn chuẩn | File ngoài repo | Accepted |
 | D-021 | 2026-11-29 | **P1–P7 = Panierte Big Rolls**; **Pa1–Pa7 = Panierte Mini Rolls**; **Pa5 và Pa7 = 6,50 €**. Không ẩn Pa5/Pa7 nữa | Chủ dự án bổ sung dữ liệu | Giữ tên tạm/ẩn món | Accepted; supersedes D-014 |
 | D-022 | 2026-11-29 | Duyệt implementation plan và bắt đầu **Wave 0**; thực thi bằng Workflow waves + superpowers TDD/review; commit local, không push | Chủ dự án: “OK, bắt đầu theo plan” | Làm tuần tự | Accepted |
+| D-023 | 2026-11-29 | Progress dashboard tạo tại `docs/progress/phase-1.html`; Artifact publish tạm hoãn vì session dùng `ANTHROPIC_AUTH_TOKEN`, cần `/login` claude.ai để publish | Artifact tool từ chối publish; local file vẫn dùng được | Chờ login rồi publish | Blocked |
 
 ## Quy ước
 
