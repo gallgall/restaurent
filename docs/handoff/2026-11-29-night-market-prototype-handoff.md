@@ -17,7 +17,7 @@
    - ticker marquee, hero glow, sticker, hover/reveal animation;
    - menu/search/variant, form demo, map, mobile bar vẫn hoạt động.
 3. **B và C** vẫn còn trong `prototype/design-lab.html` để tham khảo, không phải hướng production.
-4. Đã commit prototype + docs trên branch **`prototype/night-market`**; `main` vẫn ở initial commit `ab067dd` cho đến khi merge. Chưa push/deploy.
+4. Prototype + docs đã được merge vào **`main`**; branch **`prototype/night-market`** vẫn còn trong lịch sử. Chưa push/deploy.
 5. **Chưa có Node** trên máy; muốn build Next.js production cần cài Node 22 LTS + pnpm.
 6. Nội dung/giá/giờ/ảnh/pháp lý vẫn là **placeholder**; form không gửi email; site `noindex` và chưa deploy.
 
@@ -202,8 +202,8 @@ Không cần Node, npm hay build gì để xem prototype.
 - **Menu render bằng JS:** anchor từ home cần JS; nếu tắt JS menu trống (có noscript).
 - **`vf-mode`** là key theme của site; **`vf-lab-*`** là của Design Lab. Đừng lẫn.
 - **Site `noindex`**, chưa deploy, chưa analytics/cookie. Map OSM chỉ tải khi click.
-- **Git:** branch `prototype/night-market` chứa commit prototype + docs; `main` chưa merge;
-  chưa push. Trước khi sửa lớn, hỏi chủ dự án nếu cần merge/backup.
+- **Git:** `main` đã merge commit prototype + docs; branch `prototype/night-market` vẫn còn;
+  chưa push. Trước khi sửa lớn, hỏi chủ dự án nếu cần push/backup.
 
 ---
 
@@ -258,8 +258,8 @@ Không tự bịa câu trả lời; các placeholder phải được thay trư�
 ## 9. Checklist 15 phút đầu cho session sau
 
 1. Đọc file này + `prototype/README.md` + spec (đặc biệt §14, §15, §18).
-2. `git status` – kiểm tra branch/commit. Nếu đang ở `main`, xem/merge
-   `prototype/night-market` nếu chủ dự án muốn.
+2. `git status` – `main` đã có prototype + handoff; branch `prototype/night-market`
+   vẫn còn nếu cần đối chiếu.
 3. Chạy server; mở home/menu/besuch; thử theme toggle, menu, form, map, mobile nav.
 4. Hỏi chủ dự án: tiếp tục chỉnh prototype hay chuyển sang plan/build production.
 5. Nếu production: chốt blockers ở mục 7 trước, không tự bịa giờ/pháp lý/ảnh.
@@ -273,7 +273,7 @@ Không tự bịa câu trả lời; các placeholder phải được thay trư�
 - 3 hướng Design Lab: A đã áp dụng, B/C tham khảo.
 - Theme key site: `vf-mode`; Design Lab: `vf-lab-theme`, `vf-lab-mode`, `vf-lab-override`.
 - Server: Python `http.server`, port `4173`.
-- Git: branch `prototype/night-market`; `main` ở initial `ab067dd`; chưa push/merge.
+- Git: `main` đã merge (initial `ab067dd`); branch `prototype/night-market`; chưa push.
 - Máy: Python 3.14 có; Node/npm/pnpm chưa cài.
 - Axe: 32/32 site checks + 12/12 Design Lab checks pass.
 - Ảnh: Unsplash, credit ở `CREDITS.md`; chưa phải ảnh quán.
