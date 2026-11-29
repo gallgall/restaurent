@@ -120,8 +120,10 @@ Verification:
 
 | Command | Result |
 |---|---|
-| `pnpm verify` | Pass — typecheck, lint, 128/128 unit tests, standalone build |
-| `pnpm test:e2e` | Pass — 52/52 (24 routes, theme, mobile nav, overflow, menu, reservation, map, secret scan, 6 axe, 3 served-SEO) |
+| `pnpm verify` | Pass — typecheck, lint, 129/129 unit tests, standalone build |
+| `pnpm test:e2e` | Pass — 53/53 (24 routes, German default, theme, mobile nav, overflow, menu, reservation, map, secret scan, 6 axe, 3 served-SEO) |
 | Light-mode axe (home/menu/visit @ 1440) | 0 violations |
 | Horizontal overflow @ 390 / 1440 (DE/EN/VI) | None |
+
+German default follow-up (D-042): `/` now always serves German regardless of the browser's `Accept-Language`; EN/VI remain explicit (`/en`, `/vi`) or via the mobile/desktop language switcher. Added unit + E2E regression coverage for this.
 

@@ -243,6 +243,24 @@ for (const locale of LOCALES) {
 }
 
 // ---------------------------------------------------------------------------
+// German default: no browser-language redirect at /
+// ---------------------------------------------------------------------------
+
+test.describe("German is always the unprefixed default", () => {
+  test.use({ locale: "en-US" });
+
+  test("keeps / in German for an English browser", async ({ page }) => {
+    const response = await page.goto("/");
+
+    expect(response?.status()).toBe(200);
+    expect(new URL(page.url()).pathname).toBe("/");
+    await expect(page.locator("h1")).toHaveText(
+      "Sushi & vietnamesische Küche, mitten in Leipzig.",
+    );
+  });
+});
+
+// ---------------------------------------------------------------------------
 // 2. Served SEO output: canonical, hreflang, Restaurant JSON-LD
 // ---------------------------------------------------------------------------
 

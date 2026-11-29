@@ -5,6 +5,9 @@ export const routing = defineRouting({
   defaultLocale: "de",
   localePrefix: "as-needed",
   localeCookie: false,
+  // German is the restaurant's primary language: never redirect `/` to EN/VI
+  // based on the visitor's browser. EN/VI remain available via the switcher.
+  localeDetection: false,
   pathnames: {
     "/": "/",
     "/speisekarte": { de: "/speisekarte", en: "/menu", vi: "/thuc-don" },
