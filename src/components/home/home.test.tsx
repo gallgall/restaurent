@@ -149,8 +149,18 @@ describe("home page", () => {
       expect(link).toHaveAttribute("href", "/speisekarte");
     }
 
-    // No stock photo may be presented as a specific sushi dish.
-    expect(screen.queryAllByRole("img")).toHaveLength(0);
+    // Stock photos are allowed only when visibly labelled as Symbolbild.
+    const images = screen.getAllByRole("img");
+    expect(images).toHaveLength(4);
+    for (const image of images) {
+      expect(image.getAttribute("alt")).toMatch(/^Symbolbild:/);
+    }
+    expect(
+      screen.getAllByText(homeCopy.de.signature.imageBadge),
+    ).toHaveLength(4);
+    expect(
+      screen.getByText(homeCopy.de.signature.imageNote),
+    ).toBeInTheDocument();
   });
 
   it("shows only clearly labelled placeholder imagery in the story and gallery", () => {

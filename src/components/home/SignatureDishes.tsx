@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import Image from "next/image";
 
 import { Container } from "@/components/ui/Container";
 import { sushiCategories, sushiMenu } from "@/content/menu/sushi";
@@ -8,11 +9,23 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { formatPriceCents } from "@/lib/format";
 
-import { homeCopy } from "./copy";
+import { homeCopy, type SignatureId } from "./copy";
 
-const signatureIds = ["S13", "S8", "Sp1", "U4"] as const;
+const signatureIds = [
+  "S13",
+  "S8",
+  "Sp1",
+  "U4",
+] as const satisfies readonly SignatureId[];
 
-function findSignature(id: string) {
+const signatureMedia: Record<SignatureId, string> = {
+  S13: "/images/signature-deluxe.jpg",
+  S8: "/images/signature-philadelphia.jpg",
+  Sp1: "/images/signature-3s-rolls.jpg",
+  U4: "/images/signature-ebi-tempura.jpg",
+};
+
+function findSignature(id: SignatureId) {
   const item = sushiMenu.find((entry) => entry.id === id);
   if (!item) {
     throw new Error(`Missing signature sushi item: ${id}`);
@@ -64,6 +77,9 @@ export function SignatureDishes() {
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {signatures.map((item, index) => {
             const featured = index === 0;
+            const id = signatureIds[index];
+            const imageSrc = signatureMedia[id];
+            const imageAlt = copy.imageAlts[id];
 
             return (
               <li
@@ -74,113 +90,81 @@ export function SignatureDishes() {
                 <Link
                   href="/speisekarte"
                   className={cn(
-                    "group relative flex h-full flex-col overflow-hidden rounded-[18px] border p-6 transition-all duration-300 hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+                    "group relative flex h-full flex-col overflow-hidden rounded-[18px] border bg-surface transition-all duration-300 hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
                     featured
-                      ? "border-pop bg-pop text-pop-ink shadow-[0_30px_70px_-34px_rgba(217,255,107,0.45)]"
-                      : "border-line bg-surface hover:border-accent hover:shadow-[0_30px_70px_-34px_rgba(0,0,0,0.85)]",
+                      ? "border-pop shadow-[0_30px_70px_-34px_rgba(217,255,107,0.45)]"
+                      : "border-line hover:border-accent hover:shadow-[0_30px_70px_-34px_rgba(0,0,0,0.85)]",
                   )}
                 >
-                  {featured ? (
-                    <>
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -top-16 -right-14 size-48 rounded-full border border-pop-ink/15"
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -top-8 -right-6 size-32 rounded-full border border-pop-ink/15"
-                      />
-                    </>
-                  ) : (
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -top-12 -right-10 size-40 rounded-full bg-accent/5"
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-2 sm:aspect-[4/5]">
+                    <Image
+                      src={imageSrc}
+                      alt={imageAlt}
+                      fill
+                      sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     />
-                  )}
-
-                  <div className="relative flex items-start justify-between gap-3">
-                    <span
-                      className={cn(
-                        "truncate rounded-full border px-2.5 py-1 text-[10px] font-semibold tracking-[0.1em] uppercase",
-                        featured
-                          ? "border-pop-ink/25 text-pop-ink/75"
-                          : "border-line text-muted",
-                      )}
-                    >
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent"
+                    />
+                    <span className="absolute top-3 left-3 rounded-full bg-pop px-2.5 py-1 text-[10px] font-semibold tracking-[0.1em] text-pop-ink uppercase">
                       {categoryNames.get(item.categoryId) ?? "Sushi"}
+                    </span>
+                    <span className="absolute top-3 right-3 rounded-full border border-white/20 bg-black/55 px-2 py-1 text-[9px] font-semibold tracking-[0.08em] text-[#f6f2e7] uppercase backdrop-blur">
+                      {copy.imageBadge}
                     </span>
                     <span
                       aria-hidden="true"
-                      className={cn(
-                        "font-display text-5xl leading-none font-semibold tracking-[-0.06em]",
-                        featured ? "text-pop-ink/25" : "text-line",
-                      )}
+                      className="absolute right-3 bottom-3 font-display text-5xl font-semibold tracking-[-0.06em] text-[#f6f2e7]/60"
                     >
                       0{index + 1}
                     </span>
+                    {featured ? (
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-3 left-3 rounded-full bg-pop px-2 py-1 text-[9px] font-bold tracking-[0.1em] text-pop-ink uppercase"
+                      >
+                        Signature
+                      </span>
+                    ) : null}
                   </div>
 
-                  <div className="relative mt-10">
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <h3 className="font-display text-2xl font-semibold tracking-[-0.03em]">
                       {item.name[locale]}
                     </h3>
-                    <p
-                      className={cn(
-                        "mt-3 line-clamp-3 text-sm leading-6",
-                        featured ? "text-pop-ink/75" : "text-muted",
-                      )}
-                    >
+                    <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted">
                       {item.description[locale]}
                     </p>
-                  </div>
 
-                  <div className="relative mt-6 flex flex-1 flex-col justify-end">
-                    <ul className="flex flex-wrap gap-1.5">
-                      {item.variants.map((variant) => (
-                        <li
-                          key={variant.id}
-                          className={cn(
-                            "rounded-full border px-2.5 py-1 text-[11px]",
-                            featured
-                              ? "border-pop-ink/25 text-pop-ink"
-                              : "border-line bg-bg/60 text-ink",
-                          )}
-                        >
-                          {variant.id !== "standard" ? (
-                            <span
-                              className={
-                                featured ? "text-pop-ink/70" : "text-muted"
-                              }
-                            >
-                              {variant.label[locale]} ·{" "}
+                    <div className="mt-5 flex flex-1 flex-col justify-end">
+                      <ul className="flex flex-wrap gap-1.5">
+                        {item.variants.map((variant) => (
+                          <li
+                            key={variant.id}
+                            className="rounded-full border border-line bg-bg/60 px-2.5 py-1 text-[11px] text-ink"
+                          >
+                            {variant.id !== "standard" ? (
+                              <span className="text-muted">
+                                {variant.label[locale]} ·{" "}
+                              </span>
+                            ) : null}
+                            <span className="font-semibold">
+                              {formatPriceCents(variant.priceCents, locale)}
                             </span>
-                          ) : null}
-                          <span className="font-semibold">
-                            {formatPriceCents(variant.priceCents, locale)}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+                          </li>
+                        ))}
+                      </ul>
 
-                    <div
-                      className={cn(
-                        "mt-5 flex items-center justify-between border-t pt-3 text-xs",
-                        featured ? "border-pop-ink/20" : "border-line",
-                      )}
-                    >
-                      <span
-                        className={featured ? "text-pop-ink/70" : "text-muted"}
-                      >
-                        {copy.cardLinkLabel}
-                      </span>
-                      <ArrowUpRight
-                        size={15}
-                        aria-hidden="true"
-                        className={cn(
-                          "transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none",
-                          featured ? "text-pop-ink" : "text-accent",
-                        )}
-                      />
+                      <div className="mt-5 flex items-center justify-between border-t border-line pt-3 text-xs">
+                        <span className="text-muted">{copy.cardLinkLabel}</span>
+                        <ArrowUpRight
+                          size={15}
+                          aria-hidden="true"
+                          className="text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                        />
+                      </div>
                     </div>
                   </div>
                 </Link>
@@ -190,6 +174,7 @@ export function SignatureDishes() {
         </ul>
 
         <p className="mt-5 text-xs text-muted">{copy.priceNote}</p>
+        <p className="mt-2 text-xs text-muted">{copy.imageNote}</p>
       </Container>
     </section>
   );

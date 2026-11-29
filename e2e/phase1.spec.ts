@@ -261,6 +261,32 @@ test.describe("German is always the unprefixed default", () => {
 });
 
 // ---------------------------------------------------------------------------
+// Signature photos: local assets load and stay labelled as placeholders
+// ---------------------------------------------------------------------------
+
+test("signature sushi photos load and are labelled Symbolbild", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const section = page.locator('section[aria-labelledby="signature-title"]');
+  await section.scrollIntoViewIfNeeded();
+
+  const images = section.locator("img");
+  await expect(images).toHaveCount(4);
+
+  await expect
+    .poll(async () => {
+      const widths = await images.evaluateAll((nodes) =>
+        nodes.map((node) => (node as HTMLImageElement).naturalWidth),
+      );
+      return widths.filter((width) => width > 0).length;
+    })
+    .toBe(4);
+
+  await expect(section.getByText("Symbolbild", { exact: true })).toHaveCount(4);
+});
+
+// ---------------------------------------------------------------------------
 // 2. Served SEO output: canonical, hreflang, Restaurant JSON-LD
 // ---------------------------------------------------------------------------
 

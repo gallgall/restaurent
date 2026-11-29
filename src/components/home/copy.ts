@@ -1,5 +1,7 @@
 import type { Locale } from "@/content/types";
 
+export type SignatureId = "S13" | "S8" | "Sp1" | "U4";
+
 interface UspItem {
   title: string;
   body: string;
@@ -28,6 +30,9 @@ export interface HomeCopy {
     linkLabel: string;
     cardLinkLabel: string;
     cardLinkAria: string;
+    imageBadge: string;
+    imageNote: string;
+    imageAlts: Record<SignatureId, string>;
   };
   story: {
     eyebrow: string;
@@ -92,6 +97,14 @@ export const homeCopy = {
       linkLabel: "Ganze Karte ansehen",
       cardLinkLabel: "Zur Karte",
       cardLinkAria: "{name} – in der Speisekarte ansehen",
+      imageBadge: "Symbolbild",
+      imageNote: "Symbolbilder · werden durch eigene Fotos ersetzt.",
+      imageAlts: {
+        S13: "Symbolbild: Große Sushi-Platte mit verschiedenen Rollen und Nigiri",
+        S8: "Symbolbild: Lachs-Nigiri mit Maki-Rollen auf dunklem Schiefer",
+        Sp1: "Symbolbild: Nahaufnahme von Sushi-Rollen mit Lachs und Avocado",
+        U4: "Symbolbild: Nigiri-Auswahl mit Garnelen und Lachs",
+      },
     },
     story: {
       eyebrow: "Unsere Küche",
@@ -178,6 +191,14 @@ export const homeCopy = {
       linkLabel: "View the full menu",
       cardLinkLabel: "View menu",
       cardLinkAria: "{name} – view in the menu",
+      imageBadge: "Symbol image",
+      imageNote: "Symbol images · will be replaced with our own photos.",
+      imageAlts: {
+        S13: "Symbol image: large sushi platter with assorted rolls and nigiri",
+        S8: "Symbol image: salmon nigiri with maki rolls on dark slate",
+        Sp1: "Symbol image: close-up of sushi rolls with salmon and avocado",
+        U4: "Symbol image: nigiri selection with prawn and salmon",
+      },
     },
     story: {
       eyebrow: "Our kitchen",
@@ -264,6 +285,14 @@ export const homeCopy = {
       linkLabel: "Xem toàn bộ thực đơn",
       cardLinkLabel: "Xem thực đơn",
       cardLinkAria: "{name} – xem trong thực đơn",
+      imageBadge: "Hình minh họa",
+      imageNote: "Hình minh họa · sẽ thay bằng ảnh của quán.",
+      imageAlts: {
+        S13: "Hình minh họa: đĩa sushi lớn với nhiều loại cuộn và nigiri",
+        S8: "Hình minh họa: nigiri cá hồi cùng maki trên đá đen",
+        Sp1: "Hình minh họa: cận cảnh sushi cuộn cá hồi và bơ",
+        U4: "Hình minh họa: các loại nigiri tôm và cá hồi",
+      },
     },
     story: {
       eyebrow: "Nhà bếp của chúng tôi",
