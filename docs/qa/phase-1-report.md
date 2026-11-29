@@ -94,8 +94,8 @@ Verification:
 | `pnpm test` | Pass — 20 files / 128 tests |
 | `pnpm test:e2e` | Pass — 52 tests (24 routes, theme, mobile nav, overflow, menu, reservation, map, secret scan, 6 axe, 3 served-SEO) |
 
-## Wave 5 – preview + QA – pending
+## Wave 5 – preview + QA – local portion complete
 
-- Local production standalone smoke test is covered by the E2E suite.
+- The standalone production artifact is served locally at `http://localhost:3000` (Tailscale `http://100.124.110.58:3000`); home and `/en/menu` return 200 with localized metadata.
 - No deploy yet: domain, business email, legal data, exact hours, takeaway/delivery, VI review, real photos, H/I + sulfite confirmation, and Google Business Profile remain launch blockers (`docs/content-todo.md`).
 - Do not push/deploy without the owner’s approval.

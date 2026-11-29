@@ -289,18 +289,18 @@
   <section class="hero" aria-labelledby="page-title">
     <div>
       <div class="eyebrow">Production progress</div>
-      <h1 id="page-title">Wave 4 xong. Wave 5 QA sẵn sàng.</h1>
+      <h1 id="page-title">Wave 4 xong. Local preview sẵn sàng.</h1>
       <p class="lede">
-        Tasks 1–14 đã xong: foundation, menu data, 5 nhóm trang production, SEO localized và E2E trên standalone build. Reviewer tìm 6 lỗi axe blocking + 4 follow-up; tất cả đã fix hoặc defer có ghi quyết định. Còn Wave 5 preview/QA và các blocker nội dung trước launch.
+        Tasks 1–14 đã xong: foundation, menu data, 5 nhóm trang production, SEO localized và E2E trên standalone build. Reviewer tìm 6 lỗi axe blocking + 4 follow-up; tất cả đã fix hoặc defer có ghi quyết định. Production artifact đang chạy local để xem; deploy vẫn chờ domain và dữ liệu pháp lý.
       </p>
-      <div class="status-pill"><span class="dot"></span> Tasks 1–14 done · 128 unit + 52 E2E · Wave 5 QA chờ · chưa deploy</div>
+      <div class="status-pill"><span class="dot"></span> Tasks 1–14 done · 128 unit + 52 E2E · local preview :3000 · chưa deploy</div>
     </div>
 
     <aside class="summary" aria-label="Tóm tắt tiến độ">
       <div class="summary-label">Tasks hoàn thành</div>
       <div class="summary-value">14 <span>/ 15</span></div>
       <div class="bar" role="progressbar" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100" aria-label="14 trên 15 task"><span></span></div>
-      <div class="summary-note">Tasks 1–14 · pages + SEO + E2E production</div>
+      <div class="summary-note">Tasks 1–14 · Task 15 local QA pass · deploy chờ</div>
       <dl class="summary-grid">
         <div><dt>Unit tests</dt><dd>128 / 128 pass</dd></div>
         <div><dt>E2E tests</dt><dd>52 / 52 pass</dd></div>
@@ -339,7 +339,7 @@
       <div class="wave is-current">
         <div class="wave-kicker">Wave 5</div>
         <div class="wave-title">Preview + QA</div>
-        <div class="wave-state">Đang chờ · chưa deploy</div>
+        <div class="wave-state">Local QA pass · deploy chờ</div>
       </div>
     </div>
   </section>
@@ -369,7 +369,7 @@
           <tr><td class="task-id">12</td><td class="task-name">Legal & Allergen pages</td><td><span class="chip done">Done</span></td><td>Impressum/Datenschutz placeholders</td></tr>
           <tr><td class="task-id">13</td><td class="task-name">SEO, schema, sitemap</td><td><span class="chip done">Done</span></td><td>hreflang de/en/vi · JSON-LD · sitemap 24 URL · OG</td></tr>
           <tr><td class="task-id">14</td><td class="task-name">E2E, axe, CI</td><td><span class="chip done">Done</span></td><td>52 tests · 6 axe runs · standalone server · CI</td></tr>
-          <tr><td class="task-id">15</td><td class="task-name">Preview, QA, artifact</td><td><span class="chip pending">Pending</span></td><td>CI build + DigitalOcean Droplet (D-028)</td></tr>
+          <tr><td class="task-id">15</td><td class="task-name">Preview, QA, artifact</td><td><span class="chip pending">Local done</span></td><td>Preview :3000 · deploy chờ domain/legal</td></tr>
         </tbody>
       </table>
     </div>
@@ -428,6 +428,7 @@
     </div>
     <div class="panel">
       <ul class="list">
+        <li><span class="mark done">→</span><span>Preview production local: <a href="http://localhost:3000">http://localhost:3000</a> · Tailscale <code>http://100.124.110.58:3000</code></span></li>
         <li><span class="mark done">→</span><span>Plan: <code>docs/superpowers/plans/2026-11-29-3s-sushi-phase-1-production.md</code></span></li>
         <li><span class="mark done">→</span><span>Spec: <code>docs/superpowers/specs/2026-11-29-vietnam-food-website-design.md</code></span></li>
         <li><span class="mark done">→</span><span>Decisions: <code>docs/decisions.md</code> · Content TODO: <code>docs/content-todo.md</code></span></li>
