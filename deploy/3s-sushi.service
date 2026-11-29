@@ -1,0 +1,29 @@
+[Unit]
+Description=3S Sushi Leipzig – Next.js standalone server
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=3s-sushi
+Group=3s-sushi
+WorkingDirectory=/srv/3s-sushi/current
+EnvironmentFile=/etc/3s-sushi.env
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=127.0.0.1
+ExecStartPre=/bin/sh -c 'test -n "$NEXT_PUBLIC_SITE_URL" && test -n "$RESEND_API_KEY" && test -n "$RESERVATION_TO_EMAIL" && test -n "$RESERVATION_FROM_EMAIL"'
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+TimeoutStopSec=20
+KillSignal=SIGTERM
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/srv/3s-sushi
+
+[Install]
+WantedBy=multi-user.target

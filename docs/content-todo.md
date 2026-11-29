@@ -22,6 +22,7 @@ Cập nhật 2026-11-29. Các mục dưới đây **chưa có dữ liệu chốt
 - [ ] **Cross-contamination** — dùng chung chảo/dầu/dao thớt với hải sản/đậu phộng/gluten.
 
 ## 2. Nội dung website – cần bổ sung sau
+- [ ] **Launch gate:** `pnpm launch:check` phải PASS trước public launch; checklist và access trong `docs/launch-runbook.md`.
 - [ ] Bản dịch **EN/VI**; chủ quán review bản Việt.
 - [ ] **Ảnh thật** 4–8 signature + không gian; thay ảnh stock trước launch.
 - [ ] **Giờ mở cửa** chính xác, ngày nghỉ/lễ.

@@ -43,19 +43,24 @@ endpoint returns a safe fallback and sends nothing.
 ## Verification
 
 ```bash
-pnpm verify       # typecheck + lint + 128 unit tests + production build
-pnpm test:e2e     # builds, serves the standalone artifact, runs 52 E2E/axe tests
+pnpm verify       # typecheck + lint + 129 unit tests + production build
+pnpm test:e2e     # builds, serves the standalone artifact, runs 56 E2E/axe tests
+pnpm launch:check # blocks public launch until legal data/env/domain are real
 ```
 
 The Playwright server forces `RESEND_*` empty, so E2E never sends real mail.
-CI runs both commands and uploads the Playwright report on failure.
+CI runs both verification commands and uploads the Playwright report on failure.
 
 ## Production build
 
 The build is generated in CI; the droplet only serves it (D-028).
+`.github/workflows/deploy.yml` builds, tests and deploys a standalone release on
+manual dispatch. Server setup, secrets and rollback are documented in
+[`docs/launch-runbook.md`](docs/launch-runbook.md).
 
 ```bash
-NEXT_PUBLIC_SITE_URL="https://<domain>" pnpm build
+export NEXT_PUBLIC_SITE_URL="https://<domain>"   # needed at build AND runtime
+pnpm build
 rm -rf .next/standalone/public .next/standalone/.next/static
 cp -r public .next/standalone/
 cp -r .next/static .next/standalone/.next/
@@ -63,12 +68,14 @@ node .next/standalone/server.js
 ```
 
 Set the real `NEXT_PUBLIC_SITE_URL` **at build time**; it is baked into static
-metadata. Do not build on the 512 MB droplet.
+metadata. It must also be present in the service environment: without it the
+standalone server can redirect-loop on `/`. Do not build on the 512 MB droplet.
 
 ## Content and decisions
 
 - Source of truth for menu/allergens: `docs/source/`
 - Open content items and launch blockers: `docs/content-todo.md`
+- Launch runbook and owner inputs: `docs/launch-runbook.md`
 - All team decisions: `docs/decisions.md`
 - Design/plan: `docs/superpowers/`
 - QA report: `docs/qa/phase-1-report.md`

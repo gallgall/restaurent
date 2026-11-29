@@ -1,0 +1,124 @@
+name: Deploy production
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Git ref to deploy
+        required: true
+        default: main
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      sha: ${{ steps.package.outputs.sha }}
+    env:
+      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+      RESEND_API_KEY: ""
+      RESERVATION_TO_EMAIL: ""
+      RESERVATION_FROM_EMAIL: ""
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Validate production URL
+        run: |
+          case "$NEXT_PUBLIC_SITE_URL" in
+            https://*) ;;
+            *) echo "Set repository variable NEXT_PUBLIC_SITE_URL to the https production origin." >&2; exit 1 ;;
+          esac
+          case "$NEXT_PUBLIC_SITE_URL" in
+            *localhost*|*127.0.0.1*|*0.0.0.0*) echo "Refusing to deploy with a local site URL." >&2; exit 1 ;;
+          esac
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify
+        run: pnpm verify
+
+      - name: Package standalone release
+        id: package
+        run: |
+          set -euo pipefail
+          SHA="$(git rev-parse --short=12 HEAD)"
+          rm -rf release
+          mkdir -p release/.next/static
+          cp -a .next/standalone/. release/
+          cp -a .next/static/. release/.next/static/
+          rm -rf release/public
+          cp -a public release/public
+          tar -czf release.tar.gz -C release .
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Upload release archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ github.run_id }}
+          path: release.tar.gz
+          retention-days: 7
+
+  deploy:
+    name: Deploy to droplet
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - name: Download release archive
+        uses: actions/download-artifact@v4
+        with:
+          name: release-${{ github.run_id }}
+
+      - name: Configure SSH
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          install -m 0700 -d "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$HOME/.ssh/deploy_key"
+          chmod 0600 "$HOME/.ssh/deploy_key"
+          PORT="${DEPLOY_PORT:-22}"
+          ssh-keyscan -p "$PORT" -H "$DEPLOY_HOST" >> "$HOME/.ssh/known_hosts"
+
+      - name: Upload and activate release
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          RELEASE_SHA: ${{ needs.build.outputs.sha }}
+        run: |
+          set -euo pipefail
+          PORT="${DEPLOY_PORT:-22}"
+          BASE="${DEPLOY_PATH:-/srv/3s-sushi}"
+          ARCHIVE="/tmp/3s-sushi-${RELEASE_SHA}.tar.gz"
+          scp -P "$PORT" -i "$HOME/.ssh/deploy_key" release.tar.gz \
+            "$DEPLOY_USER@$DEPLOY_HOST:$ARCHIVE"
+          ssh -p "$PORT" -i "$HOME/.ssh/deploy_key" \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            "sudo /usr/local/bin/3s-sushi-deploy '$RELEASE_SHA' '$ARCHIVE' '$BASE'"

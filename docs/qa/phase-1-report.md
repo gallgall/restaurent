@@ -96,7 +96,7 @@ Verification:
 
 ## Wave 5 – preview + QA – local portion complete
 
-- The standalone production artifact is served locally at `http://localhost:3000` (Tailscale `http://100.124.110.58:3000`); home and `/en/menu` return 200 with localized metadata.
+- The standalone production artifact was smoke-tested locally (`http://localhost:3000`); home and `/en/menu` returned 200 with localized metadata. The preview server is not left running.
 - No deploy yet: domain, business email, legal data, exact hours, takeaway/delivery, VI review, real photos, H/I + sulfite confirmation, and Google Business Profile remain launch blockers (`docs/content-todo.md`).
 - Do not push/deploy without the owner’s approval.
 
@@ -147,3 +147,10 @@ German default follow-up (D-042): `/` now always serves German regardless of the
 - Review coverage now pins one status + one h1 + zero heroes on no match, the sushi/kitchen hero swap on “pho”, the restored 21-chip flat rail, the empty query on reopen, input-focused Escape, two visible `Symbolbild` badges, and the absence of the menu ticker.
 - Verification: 129/129 unit, 56/56 E2E including the updated menu test, anchor and 360px hero checks, six axe runs and 390/1440 overflow checks.
 
+## Launch prep – 2026-11-30
+
+- Re-ran the complete gate on `main`: `pnpm verify` passes (129 unit tests) and `pnpm test:e2e` passes 56/56.
+- Added `pnpm launch:check` (`scripts/launch-check.mjs`). It blocks the public launch when the site URL is missing/local/HTTP, Resend env is missing, legal copy still contains placeholders, or opening hours are still provisional.
+- Added manual production deploy workflow (`.github/workflows/deploy.yml`), Caddyfile, systemd unit, environment template and remote release script under `deploy/`.
+- Added `docs/launch-runbook.md` covering owner inputs, DNS/Cloudflare, droplet bootstrap, GitHub secrets, first deploy, smoke checks and rollback.
+- Current launch check: **BLOCKED (6)** — missing site URL, three Resend env values, legal placeholders and provisional hours. This is intentional; no deploy was attempted.
