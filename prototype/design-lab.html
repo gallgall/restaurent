@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="de" data-theme="night" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Lab – Vietnam Food Leipzig</title>
+  <meta name="description" content="Drei Design-Richtungen für Vietnam Food Leipzig – mit Dark Mode und Animationen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a0f0c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/fonts-typo.css">
+  <link rel="stylesheet" href="assets/css/design-lab.css">
+  <script>
+    (function () {
+      try {
+        document.documentElement.classList.add('js');
+        var params = new URLSearchParams(window.location.search);
+        var theme = params.get('theme') || localStorage.getItem('vf-lab-theme');
+        var mode = params.get('mode') || localStorage.getItem('vf-lab-mode');
+        if (['night', 'pop', 'fresh'].indexOf(theme) === -1) theme = 'night';
+        if (mode !== 'light' && mode !== 'dark') {
+          mode = theme === 'night' ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.mode = mode;
+      } catch (error) { /* ignore */ }
+    })();
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<div class="mobile-menu" id="mobile-menu" data-mobile-menu aria-hidden="true">
+  <div class="mobile-menu-head">
+    <span class="mobile-menu-brand">Vietnam Food</span>
+    <button class="mobile-menu-close" type="button" data-menu-close aria-label="Menü schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <nav class="mobile-menu-nav" aria-label="Mobile Navigation"><a href="#dishes">Speisekarte</a><a href="#story">Über uns</a><a href="#visit">Besuch</a><a href="#visit">Kontakt</a></nav>
+  <div class="mobile-menu-foot">
+    <a class="btn btn-primary" href="#reserve">Tisch reservieren <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <a class="mobile-menu-phone" href="tel:+4934124706728"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.35 1.79.68 2.64a2 2 0 0 1-.45 2.11L8 9.77a16 16 0 0 0 6 6l1.3-1.29a2 2 0 0 1 2.11-.45c.85.33 1.74.56 2.64.68A2 2 0 0 1 22 16.92z"/></svg>0341 24706728</a>
+  </div>
+</div>
+
+<header class="lab-header">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="Vietnam Food – Startseite">
+      <span class="brand-mark"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M6 20h28c0 8-6 14-14 14S6 28 6 20Z"/>
+<path d="M15 14c0-3 2-3 2-6M20 14c0-3 2-3 2-6M25 14c0-3 2-3 2-6"/>
+</svg></span>
+      <span class="brand-text">Vietnam Food<span class="brand-sub">Leipzig · Neulindenau</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Hauptnavigation"><a href="#dishes">Speisekarte</a><a href="#story">Über uns</a><a href="#visit">Besuch</a><a href="#visit">Kontakt</a></nav>
+    <div class="head-actions">
+      <a class="head-phone" href="tel:+4934124706728"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.35 1.79.68 2.64a2 2 0 0 1-.45 2.11L8 9.77a16 16 0 0 0 6 6l1.3-1.29a2 2 0 0 1 2.11-.45c.85.33 1.74.56 2.64.68A2 2 0 0 1 22 16.92z"/></svg>0341 24706728</a>
+      <a class="btn btn-primary btn-small" href="#reserve">Reservieren</a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
+    <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="status" data-status><span class="status-dot" aria-hidden="true"></span><span data-status-text>Jetzt geöffnet · bis 22:00</span></span>
+        <p class="hero-kicker">Lützner Straße 133 · Neulindenau</p>
+        <h1>Vietnamesische Küche, <span class="accent">mitten in Leipzig.</span></h1>
+        <p class="hero-sub">Frische Kräuter, hausgemachte Saucen und Gerichte, die satt machen – ob mit Fleisch, Fisch oder vegan.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#dishes">Speisekarte ansehen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a class="btn btn-ghost" href="#reserve">Tisch reservieren</a>
+        </div>
+        <div class="hero-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>Lützner Straße 133, 04179 Leipzig</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.35 1.79.68 2.64a2 2 0 0 1-.45 2.11L8 9.77a16 16 0 0 0 6 6l1.3-1.29a2 2 0 0 1 2.11-.45c.85.33 1.74.56 2.64.68A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+4934124706728">0341 24706728</a></span>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <img src="assets/img/hero.jpg" alt="Vietnamesische Gerichte auf einem gedeckten Tisch mit frischen Kräutern" width="1920" height="1080" fetchpriority="high">
+        <figcaption class="hero-caption">Phở, Sommerrollen & frische Kräuter</figcaption>
+        <span class="hero-sticker">Täglich<br>12–22</span>
+      </figure>
+      <div class="scroll-hint" aria-hidden="true"><span>Scroll</span><span class="scroll-line"></span></div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track"><div class="ticker-group"><span>Phở</span><span class="tick-star" aria-hidden="true">✦</span><span>Bún Bò Nam Bộ</span><span class="tick-star" aria-hidden="true">✦</span><span>Sommerrollen</span><span class="tick-star" aria-hidden="true">✦</span><span>Mango-Curry</span><span class="tick-star" aria-hidden="true">✦</span><span>Poke Bowl</span><span class="tick-star" aria-hidden="true">✦</span><span>Frische Kräuter</span><span class="tick-star" aria-hidden="true">✦</span><span>Lützner Str. 133</span><span class="tick-star" aria-hidden="true">✦</span></div><div class="ticker-group"><span>Phở</span><span class="tick-star" aria-hidden="true">✦</span><span>Bún Bò Nam Bộ</span><span class="tick-star" aria-hidden="true">✦</span><span>Sommerrollen</span><span class="tick-star" aria-hidden="true">✦</span><span>Mango-Curry</span><span class="tick-star" aria-hidden="true">✦</span><span>Poke Bowl</span><span class="tick-star" aria-hidden="true">✦</span><span>Frische Kräuter</span><span class="tick-star" aria-hidden="true">✦</span><span>Lützner Str. 133</span><span class="tick-star" aria-hidden="true">✦</span></div></div></div>
+
+  <section class="lab-section dishes-section" id="dishes" aria-labelledby="dishes-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="kicker">Aus der Küche</p>
+          <h2 class="sec-title" id="dishes-title">Gerichte, für die man wiederkommt.</h2>
+        </div>
+        <span class="sec-note">4 von 49 Gerichten</span>
+      </div>
+      <div class="dish-grid reveal">
+        
+<a class="dish-card" href="#reserve">
+  <div class="dish-media">
+    <img src="assets/img/pho.jpg" alt="Schale Phở mit Kräutern und Limette" width="900" height="1125" loading="lazy">
+    <span class="dish-tag">Suppe</span>
+    <span class="dish-arrow" aria-hidden="true">↗</span>
+  </div>
+  <div class="dish-body">
+    <div class="dish-row"><h3>Phở</h3><span class="dish-price">ab 9,90 €</span></div>
+    <p class="dish-desc">Traditionelle vietnamesische Suppe mit Bandnudeln, frischem Ingwer und Kräutern.</p>
+  </div>
+</a>
+<a class="dish-card" href="#reserve">
+  <div class="dish-media">
+    <img src="assets/img/bun-bo.jpg" alt="Reisnudel-Salat mit Kräutern, Erdnüssen und Limette" width="900" height="1125" loading="lazy">
+    <span class="dish-tag">Nudelsalat</span>
+    <span class="dish-arrow" aria-hidden="true">↗</span>
+  </div>
+  <div class="dish-body">
+    <div class="dish-row"><h3>Bún Bò Nam Bộ</h3><span class="dish-price">ab 9,90 €</span></div>
+    <p class="dish-desc">Dünne Reisbandnudeln, frischer Salat, Röstzwiebeln, Kräuter und Limetten-Dressing.</p>
+  </div>
+</a>
+<a class="dish-card" href="#reserve">
+  <div class="dish-media">
+    <img src="assets/img/curry.jpg" alt="Curry-Nudelsuppe mit frischen Kräutern" width="900" height="1125" loading="lazy">
+    <span class="dish-tag">Curry</span>
+    <span class="dish-arrow" aria-hidden="true">↗</span>
+  </div>
+  <div class="dish-body">
+    <div class="dish-row"><h3>Mango-Curry</h3><span class="dish-price">ab 9,90 €</span></div>
+    <p class="dish-desc">Feinwürzige Mango-Curry-Soße, verschiedenes Gemüse und Reis.</p>
+  </div>
+</a>
+<a class="dish-card" href="#reserve">
+  <div class="dish-media">
+    <img src="assets/img/poke.jpg" alt="Poke Bowl mit Tofu, Gemüse und Kräutern" width="900" height="1125" loading="lazy">
+    <span class="dish-tag">Bowl</span>
+    <span class="dish-arrow" aria-hidden="true">↗</span>
+  </div>
+  <div class="dish-body">
+    <div class="dish-row"><h3>Poke Bowl</h3><span class="dish-price">ab 10,90 €</span></div>
+    <p class="dish-desc">Reis, Avocado, Mango, Gurke, Kimchi und Edamame – mit Tofu, Seitan, Lachs oder Garnelen.</p>
+  </div>
+</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="lab-section story-section" id="story" aria-labelledby="story-title">
+    <div class="wrap story-grid reveal">
+      <figure class="story-media">
+        <img src="assets/img/story.jpg" alt="Hände bereiten frische Kräuter und Gemüse zu" width="1100" height="825" loading="lazy">
+        <figcaption class="story-caption">Symbolbild · Küche und Zutaten</figcaption>
+      </figure>
+      <div class="story-copy">
+        <p class="kicker">Unsere Küche</p>
+        <h2 class="sec-title" id="story-title">Vietnam trifft Japan und Thailand.</h2>
+        <p>Klare Brühen, frische Kräuter, Kokosmilch, Limette und Chili: Bei uns treffen vietnamesische Klassiker auf japanische und thailändische Einflüsse.</p>
+        <p>Vieles entsteht im Haus – von den Saucen bis zum Dressing. Ob Phở, Bún Bò Nam Bộ oder ein Curry mit knusprigem Tofu: Die Gerichte sollen satt machen und trotzdem leicht bleiben.</p>
+        <a class="sec-link" href="#visit">Mehr über uns <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <span class="story-sticker">Frische<br>Kräuter</span>
+    </div>
+  </section>
+
+  <section class="lab-section gallery-section" id="gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="kicker">Ein Vorgeschmack</p>
+          <h2 class="sec-title" id="gallery-title">Aus der Küche &amp; aus dem Restaurant.</h2>
+        </div>
+        <span class="gallery-hint" aria-hidden="true">Wischen →</span>
+      </div>
+      <div class="gallery-grid reveal" tabindex="0" role="region" aria-label="Bildergalerie">
+        
+<figure class="gallery-item">
+  <img src="assets/img/gallery-1.jpg" alt="Gedämpfte Teigtaschen in Bambuskörben" width="900" height="600" loading="lazy">
+</figure>
+<figure class="gallery-item">
+  <img src="assets/img/gallery-2.jpg" alt="Frischer Salat mit Avocado und Gemüse" width="900" height="600" loading="lazy">
+</figure>
+<figure class="gallery-item">
+  <img src="assets/img/gallery-3.jpg" alt="Gewürze und Kräuter auf hellem Holz" width="900" height="600" loading="lazy">
+</figure>
+<figure class="gallery-item">
+  <img src="assets/img/gallery-4.jpg" alt="Gebratene Nudeln mit Garnelen" width="900" height="600" loading="lazy">
+</figure>
+<figure class="gallery-item">
+  <img src="assets/img/gallery-5.jpg" alt="Rote Currysuppe mit frischen Kräutern" width="900" height="600" loading="lazy">
+</figure>
+<figure class="gallery-item">
+  <img src="assets/img/gallery-6.jpg" alt="Koch beim Anrichten eines Gerichts" width="900" height="600" loading="lazy">
+</figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="lab-section visit-section" id="visit" aria-labelledby="visit-title">
+    <div class="wrap visit-grid reveal">
+      <div class="visit-copy">
+        <p class="kicker">Besuch</p>
+        <h2 class="sec-title" id="visit-title">So finden Sie uns.</h2>
+        <p class="visit-address">Lützner Straße 133<br>04179 Leipzig</p>
+        <p class="visit-note">Neulindenau · direkt an der Lützner Straße</p>
+        <div class="visit-phones">
+          <a href="tel:+4934124706728"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.35 1.79.68 2.64a2 2 0 0 1-.45 2.11L8 9.77a16 16 0 0 0 6 6l1.3-1.29a2 2 0 0 1 2.11-.45c.85.33 1.74.56 2.64.68A2 2 0 0 1 22 16.92z"/></svg>0341 24706728</a>
+          <a href="tel:+4934124841334"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.35 1.79.68 2.64a2 2 0 0 1-.45 2.11L8 9.77a16 16 0 0 0 6 6l1.3-1.29a2 2 0 0 1 2.11-.45c.85.33 1.74.56 2.64.68A2 2 0 0 1 22 16.92z"/></svg>0341 24841334</a>
+        </div>
+        <p class="hours-title">Öffnungszeiten</p>
+        <ul class="hours-list"><li><span>Montag</span><span>12:00 – 22:00</span></li><li><span>Dienstag</span><span>12:00 – 22:00</span></li><li><span>Mittwoch</span><span>12:00 – 22:00</span></li><li><span>Donnerstag</span><span>12:00 – 22:00</span></li><li><span>Freitag</span><span>12:00 – 22:00</span></li><li><span>Samstag</span><span>12:00 – 22:00</span></li><li><span>Sonntag</span><span>12:00 – 22:00</span></li></ul>
+        <p class="hours-note">Vorläufige Zeiten. Feiertage können abweichen.</p>
+        <div class="visit-actions">
+          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=L%C3%BCtzner+Stra%C3%9Fe+133%2C+04179+Leipzig" target="_blank" rel="noopener">Route planen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a class="btn btn-ghost" href="#reserve">Tisch reservieren</a>
+        </div>
+      </div>
+      <div class="map-card">
+        <div class="map-grid" aria-hidden="true"></div>
+        <div class="map-content">
+          <span class="map-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <h3>Lützner Straße 133</h3>
+          <p>Direkt in Neulindenau. Die Karte öffnet sich in OpenStreetMap.</p>
+          <a class="map-link" href="https://www.openstreetmap.org/?mlat=51.331022&amp;mlon=12.3177445#map=17/51.33102/12.31774" target="_blank" rel="noopener">Karte öffnen ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lab-cta" id="reserve" aria-labelledby="reserve-title">
+    <div class="wrap">
+      <div class="cta-card reveal">
+        <div class="cta-copy">
+          <p class="kicker">Reservierung</p>
+          <h2 id="reserve-title">Reservieren Sie Ihren Tisch.</h2>
+          <p>Für Gruppen bis 12 Personen. Wir bestätigen Ihre Anfrage telefonisch oder per E-Mail.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="besuch.html#reservieren">Reservierung anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a class="btn btn-ghost" href="tel:+4934124706728"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.35 1.79.68 2.64a2 2 0 0 1-.45 2.11L8 9.77a16 16 0 0 0 6 6l1.3-1.29a2 2 0 0 1 2.11-.45c.85.33 1.74.56 2.64.68A2 2 0 0 1 22 16.92z"/></svg>0341 24706728</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="lab-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">Vietnam Food</p>
+      <p class="footer-address">Lützner Straße 133<br>04179 Leipzig<br><a href="tel:+4934124706728">0341 24706728</a></p>
+    </div>
+    <div>
+      <h3>Öffnungszeiten</h3>
+      <p>Montag – Sonntag<br>12:00 – 22:00 Uhr</p>
+    </div>
+    <div>
+      <h3>Navigation</h3>
+      <ul><li><a href="#dishes">Speisekarte</a></li><li><a href="#story">Über uns</a></li><li><a href="#visit">Besuch</a></li><li><a href="#visit">Kontakt</a></li></ul>
+    </div>
+    <div>
+      <h3>Rechtliches</h3>
+      <ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="allergene.html">Allergene</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>Design-Exploration · Inhalte, Preise, Bilder und Rechtstexte sind vorläufig.</p>
+    <a href="#top">Nach oben ↑</a>
+  </div>
+</footer>
+
+<div class="lab-dock" role="group" aria-label="Design-Varianten">
+  <span class="lab-dock-label">Design Lab</span>
+  <div class="lab-dock-themes">
+    <button type="button" class="lab-theme is-active" data-theme-btn="night" aria-pressed="true" aria-label="Design-Richtung A: Night Market">
+      <span class="theme-dot dot-a" aria-hidden="true"></span><span class="theme-letter" aria-hidden="true">A</span><span class="theme-name">Night Market</span>
+    </button>
+    <button type="button" class="lab-theme" data-theme-btn="pop" aria-pressed="false" aria-label="Design-Richtung B: Saigon Pop">
+      <span class="theme-dot dot-b" aria-hidden="true"></span><span class="theme-letter" aria-hidden="true">B</span><span class="theme-name">Saigon Pop</span>
+    </button>
+    <button type="button" class="lab-theme" data-theme-btn="fresh" aria-pressed="false" aria-label="Design-Richtung C: Fresh Bowl">
+      <span class="theme-dot dot-c" aria-hidden="true"></span><span class="theme-letter" aria-hidden="true">C</span><span class="theme-name">Fresh Bowl</span>
+    </button>
+  </div>
+  <span class="lab-dock-divider" aria-hidden="true"></span>
+  <button type="button" class="lab-mode" data-mode-toggle aria-label="Dark Mode aktivieren" aria-pressed="true">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8Z"/></svg><span class="lab-mode-text" data-mode-label>Dark</span>
+  </button>
+  <a class="lab-prototype-link" href="index.html">Prototyp ↗</a>
+</div>
+
+<script src="assets/js/design-lab.js"></script>
+</body>
+</html>
