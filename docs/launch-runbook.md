@@ -179,3 +179,14 @@ Nếu lỗi do env/Resend, sửa `/etc/3s-sushi.env` rồi restart; không cần
 - Thay ảnh stock/“Symbolbild” bằng ảnh thật khi có.
 - Rà allergen H/I + sulfite và các món “auf Anfrage” trước khi mở online ordering.
 - Không thêm Google Analytics/cookie tracking nếu chưa có consent.
+
+## 9. Preview cho owner review (ngoại lệ có kiểm soát)
+
+Khi chủ quán muốn xem bản hiện tại trước khi có đủ mục 2:
+
+- Dùng `deploy/Caddyfile.preview` thay Caddyfile production: basic auth + `X-Robots-Tag: noindex`.
+- Domain preview có thể dùng `https://<droplet-ip>.sslip.io` để có HTTPS mà chưa cần domain thật; Caddy vẫn cấp certificate bình thường.
+- Build với `NEXT_PUBLIC_SITE_URL=https://<droplet-ip>.sslip.io`; **không** dùng URL này cho launch thật, sau này phải rebuild với domain thật.
+- Legal/giờ/allergen vẫn là placeholder và chỉ owner xem; không gửi link preview ra ngoài.
+- Resend dùng key test và hộp thư test; kiểm tra form gửi thật một lần.
+- Preview này không phải public launch và không được ghi vào Search Console/GBP.
