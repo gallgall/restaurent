@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "title": "3S Sushi Leipzig",
+    "description": "Sushi & Vietnamese kitchen in Leipzig-Neulindenau."
+  },
+  "nav": {
+    "menu": "Menu",
+    "about": "About",
+    "visit": "Visit",
+    "contact": "Contact",
+    "reserve": "Reserve"
+  },
+  "common": {
+    "call": "Call",
+    "directions": "Get directions",
+    "open": "Open now",
+    "closed": "Closed",
+    "language": "Language",
+    "theme": "Theme",
+    "loading": "Loading…"
+  },
+  "home": {
+    "eyebrow": "Sushi · Vietnamese · Leipzig",
+    "title": "Sushi & Vietnamese kitchen in the heart of Leipzig.",
+    "lede": "Freshly rolled: maki, nigiri, special rolls – plus Vietnamese classics.",
+    "ctaMenu": "View sushi menu",
+    "ctaReserve": "Reserve a table",
+    "signature": "Signature Sushi"
+  },
+  "menu": {
+    "title": "Sushi & Food Menu",
+    "intro": "Sushi first, Vietnamese kitchen right beside it.",
+    "tabSushi": "Sushi",
+    "tabKitchen": "Vietnamese kitchen",
+    "search": "Search dishes",
+    "noResults": "No dishes found.",
+    "allergens": "Allergens & additives",
+    "onRequest": "Allergens on request",
+    "from": "from"
+  },
+  "visit": {
+    "title": "Visit & Reservations",
+    "address": "Address",
+    "hours": "Opening hours",
+    "phone": "Phone",
+    "mapLoad": "Load map",
+    "mapNote": "The map loads only after you click.",
+    "route": "Get directions",
+    "reserveTitle": "Reserve a table",
+    "reserveNote": "Request – we confirm by phone or email."
+  },
+  "legal": {
+    "imprint": "Imprint",
+    "privacy": "Privacy",
+    "allergens": "Allergens"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "placeholder": "Prototype – content provisional."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page does not exist."
+  }
+}

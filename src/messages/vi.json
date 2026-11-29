@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "title": "3S Sushi Leipzig",
+    "description": "Sushi & ẩm thực Việt tại Leipzig-Neulindenau."
+  },
+  "nav": {
+    "menu": "Thực đơn",
+    "about": "Về chúng tôi",
+    "visit": "Ghé thăm",
+    "contact": "Liên hệ",
+    "reserve": "Đặt bàn"
+  },
+  "common": {
+    "call": "Gọi điện",
+    "directions": "Chỉ đường",
+    "open": "Đang mở",
+    "closed": "Đã đóng",
+    "language": "Ngôn ngữ",
+    "theme": "Giao diện",
+    "loading": "Đang tải…"
+  },
+  "home": {
+    "eyebrow": "Sushi · Việt · Leipzig",
+    "title": "Sushi & ẩm thực Việt, ngay giữa Leipzig.",
+    "lede": "Cuộn tươi mỗi ngày: maki, nigiri, special rolls – cùng các món Việt quen thuộc.",
+    "ctaMenu": "Xem thực đơn sushi",
+    "ctaReserve": "Đặt bàn",
+    "signature": "Sushi đặc trưng"
+  },
+  "menu": {
+    "title": "Thực đơn sushi & món ăn",
+    "intro": "Sushi là chính, món Việt ngay bên cạnh.",
+    "tabSushi": "Sushi",
+    "tabKitchen": "Món Việt",
+    "search": "Tìm món",
+    "noResults": "Không tìm thấy món.",
+    "allergens": "Allergen & phụ gia",
+    "onRequest": "Allergen hỏi nhân viên",
+    "from": "từ"
+  },
+  "visit": {
+    "title": "Ghé thăm & đặt bàn",
+    "address": "Địa chỉ",
+    "hours": "Giờ mở cửa",
+    "phone": "Điện thoại",
+    "mapLoad": "Tải bản đồ",
+    "mapNote": "Bản đồ chỉ tải sau khi bấm.",
+    "route": "Chỉ đường",
+    "reserveTitle": "Đặt bàn",
+    "reserveNote": "Yêu cầu – chúng tôi xác nhận qua điện thoại hoặc email."
+  },
+  "legal": {
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "allergens": "Allergen"
+  },
+  "footer": {
+    "rights": "Bảo lưu mọi quyền.",
+    "placeholder": "Prototype – nội dung tạm thời."
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "body": "Trang này không tồn tại."
+  }
+}

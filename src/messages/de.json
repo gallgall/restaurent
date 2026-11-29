@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "title": "3S Sushi Leipzig",
+    "description": "Sushi & vietnamesische Küche in Leipzig-Neulindenau."
+  },
+  "nav": {
+    "menu": "Speisekarte",
+    "about": "Über uns",
+    "visit": "Besuch",
+    "contact": "Kontakt",
+    "reserve": "Reservieren"
+  },
+  "common": {
+    "call": "Anrufen",
+    "directions": "Route planen",
+    "open": "Jetzt geöffnet",
+    "closed": "Geschlossen",
+    "language": "Sprache",
+    "theme": "Design",
+    "loading": "Lädt…"
+  },
+  "home": {
+    "eyebrow": "Sushi · Vietnamesisch · Leipzig",
+    "title": "Sushi & vietnamesische Küche, mitten in Leipzig.",
+    "lede": "Frisch gerollt: Maki, Nigiri, Special Rolls – und vietnamesische Klassiker.",
+    "ctaMenu": "Sushi-Karte ansehen",
+    "ctaReserve": "Tisch reservieren",
+    "signature": "Signature Sushi"
+  },
+  "menu": {
+    "title": "Sushi-Karte & Speisekarte",
+    "intro": "Sushi zuerst, vietnamesische Küche direkt daneben.",
+    "tabSushi": "Sushi",
+    "tabKitchen": "Vietnamesische Küche",
+    "search": "Gericht suchen",
+    "noResults": "Keine Gerichte gefunden.",
+    "allergens": "Allergene & Zusatzstoffe",
+    "onRequest": "Allergene auf Anfrage",
+    "from": "ab"
+  },
+  "visit": {
+    "title": "Besuch & Reservierung",
+    "address": "Adresse",
+    "hours": "Öffnungszeiten",
+    "phone": "Telefon",
+    "mapLoad": "Karte laden",
+    "mapNote": "Die Karte wird erst nach Klick geladen.",
+    "route": "Route planen",
+    "reserveTitle": "Tisch reservieren",
+    "reserveNote": "Anfrage – wir bestätigen telefonisch oder per E-Mail."
+  },
+  "legal": {
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "allergens": "Allergene"
+  },
+  "footer": {
+    "rights": "Alle Rechte vorbehalten.",
+    "placeholder": "Prototyp – Inhalte vorläufig."
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "body": "Diese Seite existiert nicht."
+  }
+}
