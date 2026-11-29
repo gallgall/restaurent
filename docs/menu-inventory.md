@@ -6,9 +6,9 @@ Cập nhật 2026-11-29. Nguồn: `docs/source/menu-source.pdf` (menu Việt/Á)
 
 | | Menu chính (Việt/Á) | Menu sushi | Tổng |
 |---|---:|---:|---:|
-| Số nhóm | 10 | 10 | 20 |
-| Món gốc | 49 | ~108 | ~157 |
-| Biến thể | 146 (đạm/giá) | ~108 + 16 món Special Rolls có 2 cỡ 4/8 pcs | ~270 lựa chọn |
+| Số nhóm | 10 | 11 | 21 |
+| Món gốc | 49 | 115 | 164 |
+| Biến thể | 175 variant objects = 146 selectable + 29 Standard | 131 (16 Special Rolls × 2 cỡ) | ~306 variant objects |
 | Khoảng giá | €3,50–16,90 | €3,20–45,00 | €3,20–45,00 |
 | Ngôn ngữ | Đức | Đức | Cần EN/VI |
 | Allergen | Có mã A/B/C… | Có mã A/B/C… + số | **Legend đã có** (`docs/source/allergen-legend.pdf`); cần rà H/I, sulfite, món thiếu mã |
@@ -27,7 +27,7 @@ Cập nhật 2026-11-29. Nguồn: `docs/source/menu-source.pdf` (menu Việt/Á)
 | Nudelsalate | 3 | 79–81; pho trộn, udon coco, bún bò Nam Bộ |
 | Gebratene Nudeln | 3 | 82–84 |
 | Gebratener Reis | 1 | 86 Com Rang |
-| **Tổng** | **49 món gốc** | 146 biến thể đạm/giá |
+| **Tổng** | **49 món gốc** | **175 variant objects** = 146 selectable + 29 synthetic Standard |
 
 Điểm mạnh: phủ đủ nhóm món Việt/Á, có nhiều biến thể chay (tofu/seitan), mô tả thành phần, giá rõ. Điểm cần xử lý: chính tả/đánh số, legend allergen (đã có, cần rà), một số mô tả ngắn/thiếu.
 
@@ -44,8 +44,9 @@ Cập nhật 2026-11-29. Nguồn: `docs/source/menu-source.pdf` (menu Việt/Á)
 | Panierte Big Rolls (8 Stk.) — P | 7 | P1–P7 |
 | Panierte Mini Rolls (8 Stk.) — Pa | 7 | Pa1–Pa7; Pa5/Pa7 = 6,50 € |
 | Special Rolls (4/8 Stk.) | 16 | Sp1–Sp16; mỗi món 2 cỡ, giá 2 cột |
-| Fire Special Nigiri | 4 | F1–F4 |
-| **Tổng** | **~108 món** | Nhiều mã allergen; legend đã có, cần rà món thiếu mã |
+| Fire Special Nigiri | 5 | F1–F5 |
+| Temaki | 6 | Te1–Te6 |
+| **Tổng** | **115 món** | Nhiều mã allergen; legend đã có, cần rà món thiếu mã |
 
 Điểm mạnh: menu sushi rất đầy đủ, nhiều set và roll đặc trưng; đủ để định vị sushi-first. Điểm cần xử lý: chính tả, legend allergen (đã có, cần rà).
 

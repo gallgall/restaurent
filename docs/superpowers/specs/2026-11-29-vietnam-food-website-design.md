@@ -8,8 +8,8 @@
 - **Mô hình:** Nhà hàng có chỗ ngồi (dine-in); tạm giả định có thêm takeaway/delivery
 - **Menu hiện tại:** 2 nguồn:
   - `docs/source/menu-source.pdf`: 11 trang, 10 nhóm, ~49 món gốc/146 biến thể (Việt/Á).
-  - `docs/source/sushi-menu-source.pdf`: 6 trang, 10 nhóm sushi, ~108 món (Sushi Menüs, Maki, Inside Out, Crunchy, Sashimi, Nigiri, Panierte Mini Rolls, Special Rolls, Fire Special Nigiri).
-  - Tổng ~157 món gốc; chưa có đồ uống/tráng miệng/lunch. Có mã allergen; legend đã có tại `docs/source/allergen-legend.pdf` / `.md`.
+  - `docs/source/sushi-menu-source.pdf`: 6 trang, **11 nhóm sushi, 115 món** (Sushi Menüs, Maki, Inside Out, Crunchy, Sashimi, Nigiri, Panierte Big Rolls, Panierte Mini Rolls, Special Rolls, Fire Special Nigiri F1–F5, Temaki Te1–Te6).
+  - Tổng **164 món gốc** (49 + 115); chưa có đồ uống/tráng miệng/lunch. Có mã allergen; legend đã có tại `docs/source/allergen-legend.pdf` / `.md`.
 - **Ưu tiên:** sushi-first. Home, menu và SEO dẫn bằng sushi; món Việt/Á là bổ trợ.
 - **Lưu ý dữ liệu:** giá Pa5/Pa7 = 6,50 €; P1–P7 = Panierte Big Rolls, Pa1–Pa7 = Panierte Mini Rolls; Special Rolls 4 pcs = 6,50 €, 8 pcs = 7,50 € (PDF in ngược cột). Còn lỗi chính tả cần QA.
 
@@ -143,7 +143,7 @@ Không có section testimonial/review trong giai đoạn 1 vì chưa có Google 
 
 - Tiêu đề + intro ngắn.
 - **Hai tab menu:** “Sushi” (mặc định) và “Vietnamesische Küche”.
-  - Sushi: Sushi Menüs, Maki (8 Stk.), Inside Out (8 Stk.), Crunchy Inside Out (8 Stk.), Sashimi (6 Stk.), Nigiri (2 Stk.), Panierte Big Rolls (8 Stk.), Panierte Mini Rolls (8 Stk.), Special Rolls (4/8 Stk.), Fire Special Nigiri.
+  - Sushi: Sushi Menüs, Maki (8 Stk.), Inside Out (8 Stk.), Crunchy Inside Out (8 Stk.), Sashimi (6 Stk.), Nigiri (2 Stk.), Panierte Big Rolls (8 Stk.), Panierte Mini Rolls (8 Stk.), Special Rolls (4/8 Stk.), Fire Special Nigiri (F1–F5), Temaki (Te1–Te6).
   - Vietnamesische Küche: Vorspeisen, Salate, Suppen, Teriyaki, Poke Bowl, Wok-Gerichte, Nudelsuppen, Nudelsalate, Gebratene Nudeln, Gebratener Reis.
 - Sticky category nav theo tab đang chọn; tab Sushi mặc định.
 - Ô tìm kiếm theo tên món (cả 2 tab).
@@ -161,7 +161,7 @@ Không có section testimonial/review trong giai đoạn 1 vì chưa có Google 
 
 - Nguồn chính:
   - `docs/source/menu-source.pdf` — 10 nhóm Việt/Á, ~49 món gốc/146 biến thể.
-  - `docs/source/sushi-menu-source.pdf` — 10 nhóm sushi, ~108 món; Sushi Menüs, Maki, Inside Out, Crunchy, Sashimi, Nigiri, Mini/Special Rolls, Fire Nigiri.
+  - `docs/source/sushi-menu-source.pdf` — 11 nhóm sushi, 115 món; Sushi Menüs, Maki, Inside Out, Crunchy, Sashimi, Nigiri, Big/Mini Rolls, Special Rolls, Fire Nigiri F1–F5, Temaki Te1–Te6.
 - Sushi PDF: giá/tên nhóm đã chốt (Pa5/Pa7 = 6,50 €; P = Panierte Big Rolls; Pa = Panierte Mini Rolls; Special Rolls 4 pcs = 6,50 €, 8 pcs = 7,50 €). Còn lỗi chính tả (“Piltze”, “Titanic”, “Gürke”, “Flugfisch-Kaviar”…). Chuẩn hóa trước khi nhập.
 - Giữ nguyên tên món tiếng Đức; thêm bản dịch tiếng Anh và tiếng Việt; chủ quán review bản Việt.
 - Đổi tên:
@@ -169,7 +169,7 @@ Không có section testimonial/review trong giai đoạn 1 vì chưa có Google 
   - “3S Spezial-Soße” giữ nguyên.
 - Chuẩn hóa lỗi chính tả/đánh số (“Tufu”, “9.Japan Gyoza”, số thứ tự trùng).
 - Tách món gốc và biến thể đạm/giá.
-- Giữ mã allergen gốc; legend đã có (`docs/source/allergen-legend.pdf` / `.md`). Hiển thị mã + legend cho món có mã; món không có mã ghi “Allergene auf Anfrage”, không mặc định là không allergen. Cần xác nhận H/I (trùng “Schalenfrüchte”) và sulfite (12) trước launch.
+- Giữ mã allergen gốc; legend đã có (`docs/source/allergen-legend.pdf` / `.md`). Hiển thị item-level codes; nếu item rỗng, hiển thị mã của variant đang chọn; chỉ ghi “Allergene auf Anfrage” khi cả hai rỗng (ví dụ item 3/9 dùng variant codes; item 6/47/86 dùng fallback). Không mặc định là không allergen. Cần xác nhận H/I (trùng “Schalenfrüchte”) và sulfite (12) trước launch.
 
 ### 6.4 Trang Besuch
 
@@ -399,7 +399,7 @@ Thời gian là ước lượng khi nội dung/ảnh sẵn sàng. Giai đoạn 1
 
 - Trang chủ, menu, visit, about, contact, legal load được ở **DE/EN/VI**, mobile/desktop; dark/light toggle hoạt động và lưu lựa chọn.
 - Địa chỉ, hai số điện thoại, giờ mở cửa hiển thị đúng; trạng thái mở/đóng đúng Europe/Berlin; giờ placeholder phải được thay trước launch.
-- Menu lấy đúng từ 2 PDF (sushi + Việt/Á); tab Sushi mặc định; biến thể/giá đúng; không còn “Leo Salat”; menu dùng “3S Salat” và “3S Spezial-Soße”. Phase 1 **không hiển thị filter vegan/vegetarian**; giữ data model cho phase sau.
+- Menu lấy đúng từ 2 PDF (sushi + Việt/Á): **49 món Việt/Á + 175 variant objects (146 selectable + 29 Standard)** và **115 món sushi / 11 nhóm / 131 variants**; tab Sushi mặc định; biến thể/giá đúng; không còn “Leo Salat”; menu dùng “3S Salat” và “3S Spezial-Soße”. Allergen: item-level → selected variant → “auf Anfrage”; items 3/9 variant-only; 6/47/86 fallback. Phase 1 **không hiển thị filter vegan/vegetarian**; giữ data model cho phase sau.
 - P/Pa đúng tên: P = Panierte Big Rolls, Pa = Panierte Mini Rolls; Pa5/Pa7 = 6,50 €. Allergen: legend + mã cho món có mã; món thiếu mã “auf Anfrage”; xem `docs/content-todo.md`.
 - Ảnh món: 4–8 signature có ảnh thật/được duyệt; không gán ảnh stock cho món cụ thể; món còn lại list text.
 - Bản đồ static/OSM click-to-load hoạt động; “Route planen” mở đúng địa chỉ trên Google Maps; phase 1 không nhúng Google Maps.
@@ -457,7 +457,7 @@ Thời gian là ước lượng khi nội dung/ảnh sẵn sàng. Giai đoạn 1
 - Tên quán: **3S Sushi**. Đổi “Leo Salat” → “3S Salat”; giữ “3S Spezial-Soße”.
 - Chọn hướng **A: custom Next.js + content nhẹ**.
 - **Ưu tiên sushi-first:** sushi là trục chính của home/menu/SEO; món Việt/Á là bổ trợ.
-- **Menu hiện tại 2 nguồn:** `sushi-menu-source.pdf` (~108 món/10 nhóm) + `menu-source.pdf` (~49 món gốc/10 nhóm); sushi tab mặc định. Cần QA các giá thiếu/không rõ trong sushi PDF.
+- **Menu hiện tại 2 nguồn:** `sushi-menu-source.pdf` (115 món/11 nhóm) + `menu-source.pdf` (~49 món gốc/10 nhóm); sushi tab mặc định. Cần QA các giá thiếu/không rõ trong sushi PDF.
 - **Filter vegan/vegetarian:** để sau (phase 2+); phase 1 không hiển thị filter/tag chưa xác nhận.
 - **Dark mode + light toggle** nằm trong giai đoạn 1 (Night Market, dark mặc định); không còn ngoài phạm vi.
 - **Ba ngôn ngữ Đức/Anh/Việt** trong giai đoạn 1; DE mặc định, bản Việt do chủ quán review.
@@ -469,7 +469,7 @@ Thời gian là ước lượng khi nội dung/ảnh sẵn sàng. Giai đoạn 1
 - Giai đoạn 1 chưa có ordering/account/loyalty; ưu tiên giới thiệu, menu, đặt bàn, chỉ đường.
 - Không dùng review/testimonial giả; không dùng Google Fonts/Google Maps mặc định.
 - Dùng placeholder wordmark/ảnh stock có license cho bản dựng; public launch cần ảnh thật hoặc ảnh stock được chủ quán duyệt, không dùng ảnh món không có thật.
-- Menu PDF hiện tại chỉ có 10 nhóm (chưa sushi/đồ uống/tráng miệng/lunch); phase 1 bám đúng PDF và chưa claim sushi. Chủ quán xác nhận có menu sushi sẽ bổ sung sau.
+- Menu hiện tại: 10 nhóm Việt/Á + 11 nhóm sushi (gồm Temaki Te1–Te6, Fire Nigiri F1–F5); chưa có đồ uống/tráng miệng/lunch. Phase 1 sushi-first, bám đúng 2 PDF.
 - Rate limit form đặt bàn: best-effort in-memory + honeypot; chưa thêm shared store/vendor giai đoạn 1.
 - Public launch phải có đủ dữ liệu Impressum/Datenschutz và giờ mở cửa chính xác; có thể build/preview với placeholder.
 - Quan hệ thương hiệu (mới/rebrand), quyền dùng menu text, ngày launch và account ownership: chờ chủ quán xác nhận ở phase 0.

@@ -33,16 +33,18 @@
 
 1. **Verantwortlicher** — tên/địa chỉ/email/điện thoại; `[FEHLT: pháp nhân + email]`.
 2. **Hosting & Server-Logfiles (DigitalOcean)** — DigitalOcean, LLC (Mỹ): IP, thời gian, URL, user agent, referrer; an ninh/ổn định; Art. 6(1)(f); AVV/DPA + SCC/DPF `[PRÜFEN]`; retention log `[PRÜFEN: theo plan]`.
-3. **Reservierungsanfrage** — Name, Telefon, E-Mail, Datum, Uhrzeit, Personen, Anmerkung; xử lý/xác nhận; Art. 6(1)(b)+(f); không database, chỉ email; honeypot/timing/rate-limit in-memory; retention inbox `[PRÜFEN]`, ai xóa.
-4. **Resend** — processor gửi email, Resend Inc. (Mỹ); AVV/DPA + transfer basis; nêu dữ liệu form được gửi.
-5. **Webanalyse** — Cloudflare Web Analytics (cookiefrei) hoặc Plausible; aggregate, không cookie/quảng cáo; Art. 6(1)(f); không banner nếu không cookie; `[PRÜFEN: công cụ + hợp đồng]`.
-6. **OpenStreetMap click-to-load** — trước click không gửi dữ liệu; sau click IP → OSM Foundation (UK); link privacy; khớp implementation (static tự host vs OSM tiles). Nếu thêm Google Maps: mục Google + consent trước tải.
-7. **Cookies/localStorage** — chỉ theme/ngôn ngữ; không tracking; § 25(2) TDDDG `[PRÜFEN]`; không banner phase 1.
-8. **Ihre Rechte** — Art. 15–21; khiếu nại Sächsische Datenschutzbeauftragte; email liên hệ.
-9. **Speicherdauer** — bảng logs/emails/analytics/map.
-10. **Stand** — ngày cập nhật.
+3. **Cloudflare CDN/DNS/Proxy** — Cloudflare, Inc. (Mỹ): IP, request metadata, security logs; CDN/DNS/proxy; Art. 6(1)(f); AVV/DPA + SCC/DPF `[PRÜFEN]`.
+4. **Reservierungsanfrage** — Name, Telefon, E-Mail, Datum, Uhrzeit, Personen, Anmerkung; xử lý/xác nhận; Art. 6(1)(b)+(f); không database, chỉ email; honeypot/timing/rate-limit in-memory; retention inbox `[PRÜFEN]`, ai xóa.
+5. **Resend** — processor gửi email, Resend Inc. (Mỹ); AVV/DPA + transfer basis; nêu dữ liệu form được gửi.
+6. **Webanalyse** — chốt **Cloudflare Web Analytics** (cookiefrei, aggregate, không cookie/quảng cáo); Art. 6(1)(f); không banner nếu không cookie; `[PRÜFEN: AVV/DPA]`.
+7. **Sentry / UptimeRobot / R2 / GitHub Actions** — rà từng dịch vụ: Sentry (error context, IP), UptimeRobot (monitoring request/IP), Cloudflare R2 + restic (backup mã hóa, retention), GitHub Actions (CI; không xử lý dữ liệu khách production). Ghi rõ bật/tắt, mục đích, AVV/DPA hoặc lý do “không có dữ liệu cá nhân” `[PRÜFEN]`.
+8. **OpenStreetMap click-to-load** — trước click không gửi dữ liệu; sau click IP → OSM Foundation (UK); link privacy; khớp implementation (static tự host vs OSM tiles). Nếu thêm Google Maps: mục Google + consent trước tải.
+9. **Cookies/localStorage** — chỉ theme/ngôn ngữ; không tracking; § 25(2) TDDDG `[PRÜFEN]`; không banner phase 1.
+10. **Ihre Rechte** — Art. 15–21; khiếu nại Sächsische Datenschutzbeauftragte; email liên hệ.
+11. **Speicherdauer** — bảng logs/emails/analytics/map/backup.
+12. **Stand** — ngày cập nhật.
 
-**Owner/legal review:** controller + email; retention; AVV DigitalOcean/Resend + transfer; analytics; OSM consent; § 25 TDDDG; cập nhật nếu thêm Google Maps/newsletter/ordering.
+**Owner/legal review:** controller + email; retention; AVV DigitalOcean/Cloudflare/Resend + transfer; Sentry/UptimeRobot/R2/GitHub Actions; analytics; OSM consent; § 25 TDDDG; cập nhật nếu thêm Google Maps/newsletter/ordering.
 
 ## 3. Allergene (`/allergene`)
 
@@ -67,7 +69,7 @@
 
 - [ ] Chốt pháp nhân, người đại diện, email, USt-IdNr./Handelsregister.
 - [ ] Impressum DE đủ trường, không dữ liệu nhạy cảm; EN/VI đúng.
-- [ ] Datenschutz khớp thực tế (DigitalOcean, Cloudflare, Resend, analytics, OSM); AVV/DPA + retention.
+- [ ] Datenschutz khớp thực tế (DigitalOcean, Cloudflare CDN/DNS + Web Analytics, Resend, Sentry/UptimeRobot/R2/GitHub Actions, OSM); AVV/DPA + retention.
 - [ ] Không còn `[FEHLT]`/`[PRÜFEN]` trên trang public.
 - [ ] Legend A–N + 1–13 đúng; H/I + sulfite (12) xác nhận.
 - [ ] Rà 100% món không mã → mã hoặc “auf Anfrage”.
@@ -82,7 +84,7 @@
 4. Lützner Str. 133 có phải địa chỉ ladungsfähig? Có địa chỉ nhận thư khác?
 5. Công bố một hay hai số điện thoại? Số chính?
 6. Reservation email lưu bao lâu, ai xóa?
-7. Cloudflare Web Analytics hay Plausible? Tài khoản DigitalOcean/Cloudflare có AVV/DPA?
+7. Cloudflare Web Analytics hay Plausible? Tài khoản DigitalOcean/Cloudflare có AVV/DPA? Sentry/UptimeRobot/R2/GitHub Actions có bật không?
 8. Resend: xác nhận dùng, domain gửi, email nhận?
 9. H và I thực sự là allergen nào? Nhà in/bếp xác nhận?
 10. Sulfite (12) trong món nào, có >10 mg/kg? Hiển thị allergen hay Zusatzstoff?

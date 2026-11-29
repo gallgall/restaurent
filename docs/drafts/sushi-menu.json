@@ -79,6 +79,14 @@
       "nameVi": "Nigiri đặc biệt nướng lửa",
       "order": 10,
       "group": "sushi"
+    },
+    {
+      "id": "temaki",
+      "nameDe": "Temaki",
+      "nameEn": "Temaki",
+      "nameVi": "Temaki",
+      "order": 11,
+      "group": "sushi"
     }
   ],
   "items": [
@@ -313,7 +321,7 @@
       "nameVi": "Set Tori",
       "descriptionDe": "6 Yakitori Big Rolls, 2 Tori Maki, 8 Tori I-O",
       "descriptionEn": "6 Yakitori Big Rolls, 2 Tori Maki, 8 Tori Inside Out",
-      "descriptionVi": "6 Yakitori Big Rolls, 2 Tori Maki, 8 Tori Inside Out",
+      "descriptionVi": "6 cuộn lớn Yakitori, 2 Tori Maki, 8 Tori cuộn ngược",
       "allergens": [],
       "variants": [
         {
@@ -2696,6 +2704,132 @@
           "labelEn": "Standard",
           "labelVi": "Tiêu chuẩn",
           "priceCents": 550,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Te1",
+      "categoryId": "temaki",
+      "nameDe": "Maguro Temaki",
+      "nameEn": "Tuna Temaki",
+      "nameVi": "Maguro Temaki",
+      "descriptionDe": "Thunfisch, Gurken, Avocado",
+      "descriptionEn": "Tuna, cucumber, avocado",
+      "descriptionVi": "Cá ngừ, dưa chuột, bơ",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 590,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Te2",
+      "categoryId": "temaki",
+      "nameDe": "Sake Temaki",
+      "nameEn": "Salmon Temaki",
+      "nameVi": "Sake Temaki",
+      "descriptionDe": "Lachs, Avocado, Gurken",
+      "descriptionEn": "Salmon, avocado, cucumber",
+      "descriptionVi": "Cá hồi, bơ, dưa chuột",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 490,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Te3",
+      "categoryId": "temaki",
+      "nameDe": "California Temaki",
+      "nameEn": "California Temaki",
+      "nameVi": "California Temaki",
+      "descriptionDe": "Surimi, Avocado, Gurken",
+      "descriptionEn": "Surimi, avocado, cucumber",
+      "descriptionVi": "Surimi, bơ, dưa chuột",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 460,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Te4",
+      "categoryId": "temaki",
+      "nameDe": "Salmon Skin Temaki",
+      "nameEn": "Salmon Skin Temaki",
+      "nameVi": "Salmon Skin Temaki",
+      "descriptionDe": "Lachshaut, Gurke, Aal",
+      "descriptionEn": "Salmon skin, cucumber, eel",
+      "descriptionVi": "Da cá hồi, dưa chuột, lươn",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 490,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Te5",
+      "categoryId": "temaki",
+      "nameDe": "Tamago Temaki",
+      "nameEn": "Tamago Temaki",
+      "nameVi": "Tamago Temaki",
+      "descriptionDe": "Omelett, Avocado, Gurken",
+      "descriptionEn": "Omelette, avocado, cucumber",
+      "descriptionVi": "Trứng cuộn, bơ, dưa chuột",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 460,
+          "allergens": []
+        }
+      ]
+    },
+    {
+      "id": "Te6",
+      "categoryId": "temaki",
+      "nameDe": "Inari Avocado Temaki",
+      "nameEn": "Inari Avocado Temaki",
+      "nameVi": "Inari Avocado Temaki",
+      "descriptionDe": "Tofu, Gurken, Avocado",
+      "descriptionEn": "Tofu, cucumber, avocado",
+      "descriptionVi": "Đậu hũ, dưa chuột, bơ",
+      "allergens": [],
+      "variants": [
+        {
+          "id": "standard",
+          "labelDe": "Standard",
+          "labelEn": "Standard",
+          "labelVi": "Tiêu chuẩn",
+          "priceCents": 460,
           "allergens": []
         }
       ]

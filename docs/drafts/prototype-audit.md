@@ -12,7 +12,7 @@
 
 ## 2. Assets and fonts
 
-**Fonts.** Reuse `typo-bricolage-grotesque-{latin,latin-ext,vietnamese}.woff2` (display) and `be-vietnam-pro-{400,500,600,700}-{latin,latin-ext,vietnamese}.woff2` (body), both SIL OFL 1.1. Drop 800/900; use 700. Preload Latin display + body 400; `font-display: swap`. Copy to `public/fonts/` via `next/font/local` (plan Task 2). Current `src/lib/fonts.ts` uses `next/font/google` (build-time fetch, ignores these files); prefer local. Verify Bricolage is variable before relying on 600/700.
+**Fonts.** D-025 chose `next/font/google` for **Bricolage Grotesque** (display) + **Be Vietnam Pro** (body) with `latin`, `latin-ext`, and `vietnamese` subsets; Next self-hosts the files at build time, so there is no runtime Google Fonts request. `public/fonts/` is intentionally empty; do **not** copy the prototype WOFF2 files or switch to `next/font/local`. Use weight 700 max (Bricolage), 400–700 (Be Vietnam Pro), and keep the OFL attribution in the credits.
 
 **Images.** 13 JPGs in `prototype/assets/img/` (already in `public/images/`): hero 1920×1080, story 1100×825, interior 1400×933, dishes 900×1125 (4:5), gallery 900×600. Use `next/image` with dimensions or `fill`+`sizes`; hero priority, rest lazy. The wordmark is inline SVG, not a file. Reuse `prototype/favicon.svg`.
 

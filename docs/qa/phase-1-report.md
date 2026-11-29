@@ -50,20 +50,21 @@ Completed tasks:
 - Task 3: Zod content schemas, site config, provisional hours, A–N / 1–13 allergen legend, Europe/Berlin open-status logic.
 - Task 6: next-intl de/en/vi routing, localized pathnames, message dictionaries, Next 16 `proxy.ts` locale routing.
 - Task 7: localized layout, header/footer, mobile nav, locale switcher, theme toggle, skip link.
+- Task 4/5: integrated the reviewed menu drafts into `src/content/menu/main.ts` and `sushi.ts`: 49 main items/175 variant objects, 115 sushi items/131 variants, including Temaki Te1–Te6 and F5.
 
 Verification:
 - `pnpm typecheck` — pass
 - `pnpm lint` — pass
-- `pnpm test` — 6 files, 17 tests pass
+- `pnpm test` — 8 files, 23 tests pass
 - `pnpm build` — pass; `/`, `/en`, `/vi` return 200 in dev
-- `pnpm verify` — not rerun after Wave 2 yet; build/test individually pass
+- `pnpm verify` — pass (typecheck + lint + test + build)
 
 Workflow Wave 1:
 - `phase1-wave1-content` launched; drafts produced:
-  - `docs/drafts/main-menu.json` — 10 categories, 49 items, 175 variants (needs critic/QA; prototype said 146).
-  - `docs/drafts/sushi-menu.json` — 10 categories, 109 items, 125 variants.
+  - `docs/drafts/main-menu.json` — 10 categories, 49 items, 175 variant objects (146 selectable + 29 Standard).
+  - `docs/drafts/sushi-menu.json` — **11 categories, 115 items, 131 variants** after adding Temaki Te1–Te6 and F5.
   - `docs/drafts/prototype-audit.md`, `docs/drafts/legal-outline.md`.
-- Critic pending; do not integrate drafts until its report is reviewed.
+- Critic completed; C-01..C-09 resolved/queued in `docs/drafts/wave-1-resolution.md`; drafts integrated into `src/content/menu/` with 23 tests passing.
 
 Artifact:
 - Local dashboard updated to reflect Wave 2; publish still blocked by auth (see above).

@@ -19,7 +19,7 @@
 - Default locale **de** at `/`; **en** at `/en`; **vi** at `/vi`. German legal pages are authoritative; EN/VI are translations.
 - Visual direction: **Night Market**; dark default, light toggle persisted in `localStorage`; no flash of wrong theme.
 - **Sushi-first**: home hero/signature and menu tab order; menu has tabs “Sushi” (default) and “Vietnamesische Küche”.
-- Menu sources: main `docs/source/menu-source.pdf` (49 base items/146 variants), sushi `docs/source/sushi-menu-source.pdf` (~108 items). P1–P7 = **Panierte Big Rolls**; Pa1–Pa7 = **Panierte Mini Rolls**; Pa5/Pa7 = **6,50 €**; Special Rolls 4 pcs = **6,50 €**, 8 pcs = **7,50 €**.
+- Menu sources: main `docs/source/menu-source.pdf` (49 base items / 175 variant objects = 146 selectable + 29 synthetic Standard), sushi `docs/source/sushi-menu-source.pdf` (11 categories / 115 items / 131 variants, including Temaki Te1–Te6 and F5). P1–P7 = **Panierte Big Rolls**; Pa1–Pa7 = **Panierte Mini Rolls**; Pa5/Pa7 = **6,50 €**; Special Rolls 4 pcs = **6,50 €**, 8 pcs = **7,50 €**.
 - Phase 1 does **not** include vegan/vegetarian filter, ordering, checkout, payments, accounts, loyalty, live availability, app, multi-location.
 - Allergens: legend A–N + additives 1–13 from `docs/source/allergen-legend.pdf`; show codes + legend for items with codes; items without codes show “Allergene auf Anfrage”, never blank/allergen-free. H/I duplicate and sulfite (12) remain pending confirmation.
 - Map: static map/OSM **click-to-load** only; “Route planen” opens Google Maps. No Google Maps embed in phase 1.
@@ -32,7 +32,7 @@
 
 ## Review Focus
 
-1. **Missing allergen codes:** an item with no codes must render “Allergene auf Anfrage” (not blank and not an implied “free of allergens”); test in Task 9.
+1. **Allergen display:** item-level codes first; if the item has none, show the selected variant’s codes; only show “Allergene auf Anfrage” when both are empty. Cover items 3 and 9 (variant-only) and 6/47/86 (no codes); test in Task 9.
 2. **Menu data oddities:** Pa5/Pa7 = 6,50 €, P = Panierte Big Rolls, Pa = Panierte Mini Rolls, Special Rolls 4/8 pricing; test in Task 5.
 3. **Locale deep links:** switching locale on `/en/menu`, `/vi/thuc-don`, and nested legal pages preserves the page; unknown locale returns 404; test in Task 6.
 4. **Reservation edge cases:** past date, outside opening hours, party >12, missing privacy consent, honeypot; API key never appears in client bundle; test in Task 10.
@@ -83,7 +83,7 @@ src/
     cn.ts
   messages/de.json, en.json, vi.json
   test/setup.ts
-  middleware.ts
+  proxy.ts
 e2e/phase1.spec.ts
 public/
   fonts/
@@ -182,7 +182,7 @@ git commit -m "chore: scaffold Next.js phase 1 and quality gates"
 ### Task 2: Design tokens, fonts, and theme
 
 **Files:**
-- Create: `src/app/globals.css`, `src/lib/fonts.ts`, `src/components/layout/ThemeToggle.tsx`, `src/components/layout/ThemeScript.tsx`, `src/lib/theme.ts`, `src/lib/theme.test.ts`, `public/fonts/*`
+- Create: `src/app/globals.css`, `src/lib/fonts.ts`, `src/components/layout/ThemeToggle.tsx`, `src/components/layout/ThemeScript.tsx`, `src/lib/theme.ts`, `src/lib/theme.test.ts`
 - Reference only: `prototype/assets/css/night.css`, `prototype/assets/fonts/`
 
 **Interfaces:**
@@ -190,7 +190,7 @@ git commit -m "chore: scaffold Next.js phase 1 and quality gates"
 
 - [ ] **Step 1: Copy fonts and images**
 
-Copy Bricolage Grotesque + Be Vietnam Pro WOFF2 files from `prototype/assets/fonts/` to `public/fonts/`. Copy licensed prototype images to `public/images/` and retain `prototype/CREDITS.md` reference.
+Use `next/font/google` for Bricolage Grotesque + Be Vietnam Pro with latin/latin-ext/vietnamese subsets (D-025); do not copy WOFF2 files or use `public/fonts`. Copy licensed prototype images to `public/images/` and retain `prototype/CREDITS.md` reference.
 
 - [ ] **Step 2: Write failing theme tests**
 
@@ -237,7 +237,7 @@ Expected: PASS.
 - [ ] **Step 8: Commit**
 
 ```bash
-git add src/app/globals.css src/lib/fonts.ts src/lib/theme.ts src/lib/theme.test.ts src/components/layout/ThemeToggle.tsx src/components/layout/ThemeScript.tsx public/fonts public/images
+git add src/app/globals.css src/lib/fonts.ts src/lib/theme.ts src/lib/theme.test.ts src/components/layout/ThemeToggle.tsx src/components/layout/ThemeScript.tsx public/images
 git commit -m "feat: add Night Market tokens, fonts, and theme system"
 ```
 
@@ -305,7 +305,7 @@ git commit -m "feat: add typed site, hours, and allergen content"
 - Create: `src/content/menu/types.ts`, `src/content/menu/categories.ts`, `src/content/menu/main.ts`, `src/content/menu/main.test.ts`
 
 **Interfaces:**
-- Produces: `mainCategories`, `mainMenu` typed with `MenuItem[]`; all 49 base items, 146 variants; localized names/descriptions for de/en/vi.
+- Produces: `mainCategories`, `mainMenu` typed with `MenuItem[]`; all 49 base items, 175 variant objects (146 selectable + 29 synthetic Standard); localized names/descriptions for de/en/vi.
 
 - [ ] **Step 1: Write failing data tests**
 
@@ -314,9 +314,11 @@ import { describe, expect, it } from "vitest";
 import { mainMenu, mainCategories } from "./main";
 
 describe("main menu", () => {
-  it("has 10 categories and 49 base items", () => {
+  it("has 10 categories, 49 base items, and 175 variant objects", () => {
     expect(mainCategories).toHaveLength(10);
     expect(mainMenu).toHaveLength(49);
+    expect(mainMenu.flatMap((i) => i.variants)).toHaveLength(175);
+    expect(mainMenu.flatMap((i) => i.variants).filter((v) => v.id !== "standard")).toHaveLength(146);
   });
   it("keeps 3S names and one-price/variant shapes valid", () => {
     expect(mainMenu.find((i) => i.id === "32")?.name.de).toBe("3S Salat");
@@ -365,7 +367,7 @@ git commit -m "feat: add typed main menu content"
 - Create: `src/content/menu/sushi.ts`, `src/content/menu/sushi.test.ts`
 
 **Interfaces:**
-- Produces: `sushiCategories`, `sushiMenu` with ~108 items, 10 categories, localized copy, allergen codes, size variants for Special Rolls.
+- Produces: `sushiCategories`, `sushiMenu` with 11 categories / 115 items / 131 variants, localized copy, allergen codes, size variants for Special Rolls; includes Temaki and F5.
 
 - [ ] **Step 1: Write failing data tests**
 
@@ -374,12 +376,15 @@ import { describe, expect, it } from "vitest";
 import { sushiMenu, sushiCategories } from "./sushi";
 
 describe("sushi menu", () => {
-  it("has 10 categories and the confirmed item names/prices", () => {
-    expect(sushiCategories.filter((c) => c.group === "sushi")).toHaveLength(10);
+  it("has 11 categories and the confirmed item names/prices", () => {
+    expect(sushiCategories.filter((c) => c.group === "sushi")).toHaveLength(11);
+    expect(sushiMenu).toHaveLength(115);
     expect(sushiMenu.find((i) => i.id === "Pa5")?.variants[0].priceCents).toBe(650);
     expect(sushiMenu.find((i) => i.id === "Pa7")?.variants[0].priceCents).toBe(650);
     expect(sushiCategories.find((c) => c.id === "panierte-big")?.name.de).toBe("Panierte Big Rolls");
     expect(sushiCategories.find((c) => c.id === "panierte-mini")?.name.de).toBe("Panierte Mini Rolls");
+    expect(sushiMenu.filter((i) => i.categoryId === "temaki")).toHaveLength(6);
+    expect(sushiMenu.filter((i) => i.categoryId === "fire-special-nigiri")).toHaveLength(5);
   });
   it("has Special Rolls 4/8 prices", () => {
     const sp1 = sushiMenu.find((i) => i.id === "Sp1");
@@ -422,7 +427,7 @@ git commit -m "feat: add typed sushi menu content"
 ### Task 6: i18n routing, pathnames, and message dictionaries
 
 **Files:**
-- Create: `src/i18n/routing.ts`, `src/i18n/request.ts`, `src/i18n/navigation.ts`, `src/middleware.ts`, `src/messages/de.json`, `src/messages/en.json`, `src/messages/vi.json`, `src/i18n/routing.test.ts`
+- Create: `src/i18n/routing.ts`, `src/i18n/request.ts`, `src/i18n/navigation.ts`, `src/proxy.ts`, `src/messages/de.json`, `src/messages/en.json`, `src/messages/vi.json`, `src/i18n/routing.test.ts`
 - Modify: `next.config.ts`
 
 **Interfaces:**
@@ -466,7 +471,7 @@ Expected: PASS.
 - [ ] **Step 6: Commit**
 
 ```bash
-git add src/i18n src/messages next.config.ts src/middleware.ts
+git add src/i18n src/messages next.config.ts src/proxy.ts
 git commit -m "feat: add three-locale routing and messages"
 ```
 
@@ -539,7 +544,7 @@ git commit -m "feat: add sushi-first home page"
 
 - [ ] **Step 1: Write failing menu tests**
 
-Test: default tab is Sushi; switching to Vietnamesische Küche shows main categories; search finds “pho” and “3S”; selecting a variant updates price; Pa5/Pa7 show 6,50 €; item with `allergens: []` shows “Allergene auf Anfrage”; item with codes shows decoded legend link; no vegan filter exists.
+Test: default tab is Sushi; switching to Vietnamesische Küche shows main categories; search finds “pho” and “3S”; selecting a variant updates price; Pa5/Pa7 show 6,50 €; items 3 and 9 show their selected variant’s allergen codes; items 6/47/86 show “Allergene auf Anfrage”; items with item-level codes show decoded legend link; a one-option item does not render a selector; no vegan filter exists.
 
 - [ ] **Step 2: Implement menu UI**
 
