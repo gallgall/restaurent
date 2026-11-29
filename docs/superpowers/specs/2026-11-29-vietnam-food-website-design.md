@@ -1,12 +1,17 @@
-# Vietnam Food Leipzig — Thiết kế website giai đoạn 1
+# 3S Sushi Leipzig — Thiết kế website giai đoạn 1
 
 - **Ngày:** 2026-11-29
-- **Trạng thái:** Draft chờ duyệt
-- **Tên tạm:** Vietnam Food (chưa chốt tên chính thức)
+- **Trạng thái:** Approved for build – phase 1 (Night Market; content/legal TODOs tracked in `docs/content-todo.md`). Implementation plan: `docs/superpowers/plans/2026-11-29-3s-sushi-phase-1-production.md`.
+- **Tên quán:** 3S Sushi
 - **Địa chỉ:** Lützner Str. 133, 04179 Leipzig
 - **Điện thoại:** 0341 24706728 (chính), 0341 24841334 (phụ)
 - **Mô hình:** Nhà hàng có chỗ ngồi (dine-in); tạm giả định có thêm takeaway/delivery
-- **Menu hiện tại:** `menu-quán.pdf` (11 trang, PDF có text layer; bản sao tại `docs/source/menu-source.pdf`); ~90 món, 10 nhóm, có mô tả/giá/mã allergen và biến thể đạm. Không có nhóm sushi, đồ uống, tráng miệng.
+- **Menu hiện tại:** 2 nguồn:
+  - `docs/source/menu-source.pdf`: 11 trang, 10 nhóm, ~49 món gốc/146 biến thể (Việt/Á).
+  - `docs/source/sushi-menu-source.pdf`: 6 trang, 10 nhóm sushi, ~108 món (Sushi Menüs, Maki, Inside Out, Crunchy, Sashimi, Nigiri, Panierte Mini Rolls, Special Rolls, Fire Special Nigiri).
+  - Tổng ~157 món gốc; chưa có đồ uống/tráng miệng/lunch. Có mã allergen; legend đã có tại `docs/source/allergen-legend.pdf` / `.md`.
+- **Ưu tiên:** sushi-first. Home, menu và SEO dẫn bằng sushi; món Việt/Á là bổ trợ.
+- **Lưu ý dữ liệu:** giá Pa5/Pa7 = 6,50 €; P1–P7 = Panierte Big Rolls, Pa1–Pa7 = Panierte Mini Rolls; Special Rolls 4 pcs = 6,50 €, 8 pcs = 7,50 € (PDF in ngược cột). Còn lỗi chính tả cần QA.
 
 ---
 
@@ -25,13 +30,14 @@ Thành công của giai đoạn 1: website được index trên Google, khách t
 
 ## 2. Định vị và khách hàng
 
-**Định vị:** “Vietnamese kitchen with Japanese/Thai influences, mitten in Leipzig.” Không định vị là “nhà hàng châu Á” chung chung. Menu PDF có lợi thế rõ: pho, bún bò Nam Bộ, cà ri, rau thơm, đồ chay/pho chay, poke bowl, teriyaki/udon/miso. Đây là chất riêng để kể chuyện. PDF hiện **không có nhóm sushi**; nếu quán có sushi ngoài PDF, bổ sung sau khi xác nhận.
+**Định vị:** “Sushi & vietnamesische Küche, mitten in Leipzig.” Ưu tiên **sushi-first**: sushi menus, maki, inside-out, crunchy, sashimi, nigiri, special rolls; món Việt/Á (pho, bún bò Nam Bộ, cà ri, wok, poke) là bổ trợ. Đây là chất riêng để kể chuyện và cũng khớp tên quán 3S Sushi. Không định vị là “nhà hàng châu Á” chung chung.
 
 **Khách hàng chính:**
 
+- Khách tìm sushi/maki/nigiri ở tây Leipzig, cần menu sushi rõ, giá và set menü.
 - Người đi ăn trưa gần nhà/cơ quan, cần menu rõ, giá tầm trung, phục vụ nhanh.
-- Sinh viên và người trẻ ở Lindenau/Plagwitz, quan tâm món chay, giá hợp lý, không khí thân mật.
-- Gia đình trẻ và khách quốc tế, cần bản tiếng Anh.
+- Sinh viên và người trẻ ở Lindenau/Plagwitz, quan tâm món chay (filter để sau), giá hợp lý, không khí thân mật.
+- Gia đình trẻ và khách quốc tế, cần bản tiếng Anh/Việt.
 - Khách đặt bàn cho tối/nhóm bạn, cần số điện thoại và form đặt bàn đơn giản.
 - Giai đoạn sau: khách đặt giao hàng qua Lieferando/Wolt và khách quay lại dùng tích điểm.
 
@@ -48,14 +54,16 @@ Thành công của giai đoạn 1: website được index trên Google, khách t
 ### Trong phạm vi
 
 - Trang chủ giới thiệu quán, món signature, câu chuyện, vị trí, giờ mở cửa.
-- Trang menu HTML đầy đủ từ PDF, có biến thể món/giá, lọc vegan/vegetarian (với dữ liệu xác nhận), link allergen.
+- Trang menu HTML đầy đủ 2 nguồn (sushi + Việt/Á), **sushi-first**, có biến thể món/giá, link allergen.
 - Trang “Besuch”: địa chỉ, giờ, bản đồ, chỉ đường, form yêu cầu đặt bàn.
 - Trang “Über uns”: câu chuyện, nguyên liệu, giá trị; nội dung do chủ quán cung cấp.
 - Trang “Kontakt”: điện thoại, email (khi có), địa chỉ, giờ.
 - Trang pháp lý: Impressum, Datenschutz, Allergene.
-- Song ngữ Đức/Anh; tiếng Đức mặc định.
+- Ba ngôn ngữ **Đức / Anh / Việt**; tiếng Đức mặc định, tiếng Việt cho chủ quán và cộng đồng người Việt.
+- **Dark mode + light toggle** (Night Market): dark mặc định, lưu lựa chọn; cả hai mode phải đạt contrast/QA.
 - SEO local, schema Restaurant, sitemap, Open Graph, analytics không cookie.
 - Placeholder wordmark, ảnh stock có license cho bản dựng; public launch cần ảnh thật hoặc ảnh stock được chủ quán duyệt, không dùng ảnh món không có thật.
+- Ảnh món: ưu tiên ảnh thật cho 4–8 món signature; không gán ảnh stock cho từng món cụ thể.
 
 ### Ngoài phạm vi giai đoạn 1
 
@@ -64,9 +72,9 @@ Thành công của giai đoạn 1: website được index trên Google, khách t
 - Đặt bàn có kiểm tra chỗ trống theo thời gian thực.
 - Đặt món online trên website; giai đoạn 1 chỉ đặt qua điện thoại và link đối tác ở giai đoạn 2.
 - CMS admin cho chủ quán tự sửa; giai đoạn 1 sửa qua dev/Claude.
-- App native/PWA, đa chi nhánh, tiếng Việt trên website.
+- App native/PWA, đa chi nhánh.
+- Filter vegan/vegetarian (để sau; phase 1 không hiển thị filter).
 - Review tự động từ Google; chỉ thêm khi có profile thật.
-- Dark mode.
 
 ## 4. Các hướng đã cân nhắc và quyết định
 
@@ -80,20 +88,20 @@ Thành công của giai đoạn 1: website được index trên Google, khách t
 
 ## 5. Kiến trúc thông tin
 
-Tiếng Đức mặc định tại `/`; tiếng Anh tại `/en`.
+Tiếng Đức mặc định tại `/`; tiếng Anh tại `/en`; tiếng Việt tại `/vi`.
 
-| Trang | Đường dẫn DE | Đường dẫn EN | Mục đích |
-|---|---|---|---|
-| Home | `/` | `/en` | Giới thiệu, món signature, giờ, vị trí, CTA |
-| Speisekarte | `/speisekarte` | `/en/menu` | Menu HTML đầy đủ, lọc món, giá |
-| Besuch | `/besuch` | `/en/visit` | Địa chỉ, giờ, bản đồ, form đặt bàn |
-| Über uns | `/ueber-uns` | `/en/about` | Câu chuyện, nguyên liệu, giá trị |
-| Kontakt | `/kontakt` | `/en/contact` | Điện thoại, email, địa chỉ |
-| Impressum | `/impressum` | `/en/imprint` | Pháp lý bắt buộc |
-| Datenschutz | `/datenschutz` | `/en/privacy` | Chính sách dữ liệu |
-| Allergene | `/allergene` | `/en/allergens` | 14 allergen, thông tin món |
+| Trang | Đường dẫn DE | Đường dẫn EN | Đường dẫn VI | Mục đích |
+|---|---|---|---|---|
+| Home | `/` | `/en` | `/vi` | Giới thiệu, món signature, giờ, vị trí, CTA |
+| Speisekarte | `/speisekarte` | `/en/menu` | `/vi/thuc-don` | Menu sushi-first + món Việt/Á; tab Sushi mặc định |
+| Besuch | `/besuch` | `/en/visit` | `/vi/ghe-tham` | Địa chỉ, giờ, bản đồ, form đặt bàn |
+| Über uns | `/ueber-uns` | `/en/about` | `/vi/ve-chung-toi` | Câu chuyện, nguyên liệu, giá trị |
+| Kontakt | `/kontakt` | `/en/contact` | `/vi/lien-he` | Điện thoại, email, địa chỉ |
+| Impressum | `/impressum` | `/en/imprint` | `/vi/impressum` | Pháp lý bắt buộc |
+| Datenschutz | `/datenschutz` | `/en/privacy` | `/vi/datenschutz` | Chính sách dữ liệu |
+| Allergene | `/allergene` | `/en/allergens` | `/vi/allergene` | 14 allergen, thông tin món |
 
-Form đặt bàn nằm ở `/besuch#reservieren`; CTA “Reservieren” trên header trỏ tới đây. Giai đoạn 2 có thể tách `/reservieren`.
+Bản tiếng Đức của Impressum/Datenschutz là bản pháp lý chính; EN/VI là bản dịch tham khảo. Form đặt bàn nằm ở `/besuch#reservieren`; CTA “Reservieren” trên header trỏ tới đây. Giai đoạn 2 có thể tách `/reservieren`.
 
 ## 6. Đặc tả từng trang
 
@@ -101,9 +109,9 @@ Form đặt bàn nằm ở `/besuch#reservieren`; CTA “Reservieren” trên he
 
 **Header:**
 
-- Wordmark tạm “Vietnam Food” (text logo, dễ thay).
+- Wordmark “3S Sushi” (text logo tạm; thay bằng logo thật khi có).
 - Nav: Speisekarte, Über uns, Besuch, Kontakt.
-- Chuyển ngôn ngữ DE/EN.
+- Chuyển ngôn ngữ DE/EN/VI.
 - Số điện thoại click-to-call trên desktop.
 - Nút chính “Reservieren” trỏ `/besuch#reservieren`.
 - Mobile: hamburger menu, nút gọi và đặt bàn cố định ở bottom bar (không che nội dung).
@@ -120,9 +128,9 @@ Form đặt bàn nằm ở `/besuch#reservieren`; CTA “Reservieren” trên he
 
 Thứ tự section:
 
-1. **Hero:** ảnh món hoặc không gian quán (16:9), headline “Vietnamesische Küche, mitten in Leipzig.”, subcopy ngắn, CTA “Speisekarte ansehen” + “Tisch reservieren”, badge trạng thái “Jetzt geöffnet · bis 22:00” (tính theo giờ), địa chỉ nhỏ.
-2. **USP strip:** 3–4 điểm: frische Kräuter, vegan & vegetarisch, dine-in & Abholung (nếu xác nhận), Lützner Straße 133.
-3. **Signature dishes:** 4 món từ menu (ví dụ Pho, Bún Bò Nam Bộ, Mango-Curry, Poke Bowl), ảnh + tên + giá + link menu. Chỉ dùng món/giá có trong PDF.
+1. **Hero:** ảnh sushi hoặc không gian quán (16:9), headline “Sushi & vietnamesische Küche, mitten in Leipzig.”, subcopy ngắn, CTA “Sushi-Karte ansehen” + “Tisch reservieren”, badge trạng thái “Jetzt geöffnet · bis 22:00” (tính theo giờ), địa chỉ nhỏ.
+2. **USP strip:** 3–4 điểm: frisch gerollt, sushi & vietnamesische Küche, dine-in & Abholung (nếu xác nhận), Lützner Straße 133.
+3. **Signature dishes:** 4 món sushi từ sushi PDF (ví dụ S13 Deluxe 3S, S8 Philadelphia Menü, Sp1 3S Rolls, U4 Ebi Tempura I-O) + có thể 1 món Việt; ảnh + tên + giá + link menu. Chỉ dùng món/giá có trong PDF.
 4. **Story:** 2 đoạn ngắn về bếp Việt, rau thơm, nước dùng, gia đình; ảnh. Nội dung do chủ quán cung cấp, không tự bịa.
 5. **Gallery:** 4–6 ảnh (placeholder giai đoạn 1; ảnh thật trước launch).
 6. **Besuch:** địa chỉ, giờ mở cửa, bản đồ click-to-load, nút chỉ đường, số điện thoại.
@@ -134,12 +142,16 @@ Không có section testimonial/review trong giai đoạn 1 vì chưa có Google 
 ### 6.3 Trang Speisekarte
 
 - Tiêu đề + intro ngắn.
-- Sticky category nav: Vorspeisen, Salate, Suppen, Teriyaki, Poke Bowl, Wok-Gerichte, Nudelsuppen, Nudelsalate, Gebratene Nudeln, Gebratener Reis. Đây là toàn bộ nhóm có trong PDF hiện tại; không có sushi, đồ uống, tráng miệng hay lunch menu. Nếu chủ quán có thêm, cần bổ sung dữ liệu và cập nhật IA.
-- Ô tìm kiếm theo tên món.
-- Filter “Vegetarisch” và “Vegan” chỉ hiện khi dữ liệu món xác nhận; không đoán.
-- Danh sách món dạng list (không phải card lớn) để 90 món vẫn dễ quét:
-  - Tên món, mô tả ngắn, mã allergen (khi có dữ liệu), tag chay/vegan/cay.
-  - Nếu món có biến thể đạm: hiển thị selector (Tofu, Hähnchen, Rind, Garnelen, Lachs…) và giá cập nhật theo biến thể.
+- **Hai tab menu:** “Sushi” (mặc định) và “Vietnamesische Küche”.
+  - Sushi: Sushi Menüs, Maki (8 Stk.), Inside Out (8 Stk.), Crunchy Inside Out (8 Stk.), Sashimi (6 Stk.), Nigiri (2 Stk.), Panierte Big Rolls (8 Stk.), Panierte Mini Rolls (8 Stk.), Special Rolls (4/8 Stk.), Fire Special Nigiri.
+  - Vietnamesische Küche: Vorspeisen, Salate, Suppen, Teriyaki, Poke Bowl, Wok-Gerichte, Nudelsuppen, Nudelsalate, Gebratene Nudeln, Gebratener Reis.
+- Sticky category nav theo tab đang chọn; tab Sushi mặc định.
+- Ô tìm kiếm theo tên món (cả 2 tab).
+- Filter “Vegetarisch”/“Vegan”: **để sau (phase 2+)**; phase 1 không hiển thị filter và không gắn tag chưa xác nhận. Giữ `DietTag` trong data model để dùng sau.
+- Danh sách món dạng list (không phải card lớn) để menu lớn vẫn dễ quét:
+  - Tên món, mô tả ngắn, mã allergen (khi có dữ liệu), tag chay/vegan/cay (chỉ khi xác nhận; phase 1 có thể không có).
+  - Món có biến thể: selector (protein hoặc 4/8 pcs) và giá cập nhật theo biến thể.
+  - Ảnh món: không bắt buộc cho mọi món. Dùng ảnh thật cho 4–8 signature; có thể thumbnail cho món có ảnh thật; còn lại list text. Không dùng ảnh stock gán cho món cụ thể. Data model có `image?` để bổ sung sau.
   - Giá format `de-DE` EUR; lưu dạng cent.
 - Link “Allergene & Zusatzstoffe” tới `/allergene`.
 - CTA cuối trang: “Tisch reservieren”, “Telefonisch bestellen” (nếu takeaway xác nhận).
@@ -147,19 +159,22 @@ Không có section testimonial/review trong giai đoạn 1 vì chưa có Google 
 
 **Chuyển đổi dữ liệu từ PDF:**
 
-- Nguồn: `docs/source/menu-source.pdf` (bản sao từ `~/Downloads/menu-quán.pdf`); PDF có text layer nên trích xuất được, không phải scan.
-- Giữ nguyên tên món tiếng Đức; thêm bản dịch tiếng Anh.
-- Đổi tạm:
-  - “Leo Salat” → “Salat Vietnam”.
-  - “3S Spezial-Soße” → “Haus-Spezial-Soße”.
+- Nguồn chính:
+  - `docs/source/menu-source.pdf` — 10 nhóm Việt/Á, ~49 món gốc/146 biến thể.
+  - `docs/source/sushi-menu-source.pdf` — 10 nhóm sushi, ~108 món; Sushi Menüs, Maki, Inside Out, Crunchy, Sashimi, Nigiri, Mini/Special Rolls, Fire Nigiri.
+- Sushi PDF: giá/tên nhóm đã chốt (Pa5/Pa7 = 6,50 €; P = Panierte Big Rolls; Pa = Panierte Mini Rolls; Special Rolls 4 pcs = 6,50 €, 8 pcs = 7,50 €). Còn lỗi chính tả (“Piltze”, “Titanic”, “Gürke”, “Flugfisch-Kaviar”…). Chuẩn hóa trước khi nhập.
+- Giữ nguyên tên món tiếng Đức; thêm bản dịch tiếng Anh và tiếng Việt; chủ quán review bản Việt.
+- Đổi tên:
+  - “Leo Salat” → “3S Salat”.
+  - “3S Spezial-Soße” giữ nguyên.
 - Chuẩn hóa lỗi chính tả/đánh số (“Tufu”, “9.Japan Gyoza”, số thứ tự trùng).
 - Tách món gốc và biến thể đạm/giá.
-- Giữ mã allergen gốc; cần bảng legend từ chủ quán. Nếu chưa có, trang Allergene ghi “Allergeninformationen erhalten Sie bei unserem Personal” và không hiển thị mã chưa xác nhận.
+- Giữ mã allergen gốc; legend đã có (`docs/source/allergen-legend.pdf` / `.md`). Hiển thị mã + legend cho món có mã; món không có mã ghi “Allergene auf Anfrage”, không mặc định là không allergen. Cần xác nhận H/I (trùng “Schalenfrüchte”) và sulfite (12) trước launch.
 
 ### 6.4 Trang Besuch
 
 - Địa chỉ lớn, hai số điện thoại click-to-call.
-- Bản đồ: click-to-load OpenStreetMap (không tải iframe/Google Maps mặc định để tránh consent), link “Route planen” mở Google Maps.
+- Bản đồ: mặc định **static map/OSM click-to-load** + nút “Route planen” mở Google Maps. Nếu muốn nhúng Google Maps: dùng click-to-load + consent (không tải trước khi khách đồng ý), thêm Google vào Datenschutz; dùng Google Maps Embed API chính thức có thể cần API key/billing. Google Maps phổ biến với khách Đức hơn OSM, nhưng link chỉ đường vẫn mở Google Maps nên trải nghiệm không bị mất.
 - Bảng giờ mở cửa theo ngày; badge “Jetzt geöffnet/geschlossen”; ghi chú giờ lễ nếu có.
 - Thông tin dine-in; takeaway/delivery nếu xác nhận.
 - Form đặt bàn:
@@ -167,7 +182,7 @@ Không có section testimonial/review trong giai đoạn 1 vì chưa có Google 
   - Không kiểm tra chỗ trống thời gian thực; ghi rõ “Anfrage – wir bestätigen telefonisch oder per E-Mail”.
   - Giới hạn: trong vòng 30 ngày, giờ mở cửa, đặt trước tối thiểu 2 giờ; nhóm >12 gọi điện.
   - Validate client + server bằng Zod; honeypot + kiểm tra thời gian submit; rate limit best-effort in-memory (không thêm shared store giai đoạn 1).
-  - Gửi email đến quán qua Resend; env `RESEND_API_KEY`, `RESERVATION_TO_EMAIL`, `RESERVATION_FROM_EMAIL`.
+  - Gửi email đến quán qua Resend; env `RESEND_API_KEY`, `RESERVATION_TO_EMAIL`, `RESERVATION_FROM_EMAIL`. Đây là Route Handler chạy server-side trên Vercel; key chỉ nằm ở server/env, không bao giờ gửi xuống browser.
   - Success/error state rõ ràng; fallback hiển thị số điện thoại nếu gửi lỗi.
 - Không có form liên hệ chung ở giai đoạn 1; trang Kontakt dùng điện thoại/email.
 
@@ -181,15 +196,15 @@ Không có section testimonial/review trong giai đoạn 1 vì chưa có Google 
 
 - Địa chỉ, điện thoại, email (khi có), giờ mở cửa.
 - Link chỉ đường, link đặt bàn.
-- Không có form liên hệ riêng.
+- Giai đoạn 1 **không có form liên hệ chung**. Form hiện tại là form đặt bàn (ngày/giờ/số khách). Khách hỏi chung dùng điện thoại/email. Nếu muốn, giai đoạn 2 thêm form liên hệ đơn giản (tên/email/nội dung) dùng cùng backend.
 
 ### 6.7 Trang pháp lý
 
-**Impressum:** tên pháp lý, địa chỉ, điện thoại, email, người đại diện, mã số thuế/USt-IdNr nếu có. Cần chủ quán cung cấp; không launch nếu thiếu.
+**Impressum:** tên pháp lý, địa chỉ, điện thoại, email, người đại diện, mã số thuế/USt-IdNr nếu có. Cần chủ quán cung cấp; không launch nếu thiếu. Chỉ dùng địa chỉ/điện thoại/email doanh nghiệp; **không đăng** số CMND/CCCD/hộ chiếu, ngày sinh, số tài khoản ngân hàng, Steuernummer, chữ ký. USt-IdNr và số đăng ký kinh doanh (nếu có) là thông tin công khai theo luật. Nếu là hộ kinh doanh cá nhân, tên pháp lý có thể là tên chủ; không thể ẩn hoàn toàn sau brand — nên để luật sư/Steuerberater kiểm tra.
 
-**Datenschutz:** Vercel hosting/log, form đặt bàn (dữ liệu nào, mục đích, thời gian lưu), Resend là processor, Vercel Analytics không cookie, OpenStreetMap click-to-load, quyền của khách, liên hệ. Không dùng Google Fonts/Google Maps mặc định.
+**Datenschutz:** Vercel hosting/log, form đặt bàn (dữ liệu nào, mục đích, thời gian lưu), Resend là processor, Vercel Analytics không cookie, OpenStreetMap click-to-load, quyền của khách, liên hệ. Nếu nhúng Google Maps, phải có consent trước khi tải và khai báo Google trong Datenschutz. Không dùng Google Fonts/Google Maps mặc định.
 
-**Allergene:** danh sách 14 allergen theo LMIV; bảng mã A/B/C… khi có legend; ghi chú “Allergene auf Anfrage” nếu chưa đủ dữ liệu. Khi chuyển sang đặt món online giai đoạn 3, phải có mapping đầy đủ trước khi bán.
+**Allergene:** trang này cần vì LMIV (EU) 1169/2011 yêu cầu 14 allergen phải có sẵn trước khi khách quyết định gọi món; khi bán online, phải hiển thị trước khi chốt đơn. “Zusatzstoffe” là phụ gia (chất màu, chất bảo quản, chất điều vị, sulfite, caffeine…), tách khỏi allergen. Trang giúp khách tự tra, giảm câu hỏi cho nhân viên và chuẩn bị cho ordering giai đoạn 3. Legend đã có (A–N, 1–13); hiển thị mã + legend cho món có mã, món thiếu mã ghi “Allergene auf Anfrage”. Cần xác nhận H/I (trùng “Schalenfrüchte”), sulfite (12), và cross-contamination trước launch.
 
 ## 7. Mô hình dữ liệu menu
 
@@ -269,30 +284,31 @@ Nếu menu giấy đen/vàng đã là nhận diện, giữ đen + vàng làm acc
 
 ## 9. Nội dung và ngôn ngữ
 
-- Tiếng Đức mặc định; tiếng Anh đầy đủ cho các trang chính. Giai đoạn 1 chưa có tiếng Việt.
-- Giọng điệu: ấm, trực tiếp, không sáo; dùng “Sie” để phù hợp nhiều lứa tuổi, tránh câu quá dài.
+- Ba ngôn ngữ: **Đức mặc định, Anh, Việt**. Bản tiếng Việt do chủ quán review kỹ (chủ quán là người Việt).
+- Giọng điệu: ấm, trực tiếp, không sáo; tiếng Đức dùng “Sie” để phù hợp nhiều lứa tuổi, tránh câu quá dài; tiếng Việt tự nhiên, gần gũi; tiếng Anh trung tính.
 - Ví dụ copy:
-  - Hero: “Vietnamesische Küche, mitten in Leipzig.”
-  - Sub: “Frische Kräuter, hausgemachte Saucen und Gerichte, die satt machen – ob mit Fleisch, Fisch oder vegan.”
-  - CTA: “Speisekarte ansehen”, “Tisch reservieren”, “Route planen”.
+  - Hero DE: “Sushi & vietnamesische Küche, mitten in Leipzig.”
+  - Hero VI: “Sushi & ẩm thực Việt, ngay giữa Leipzig.”
+  - Sub: “Frisch gerollt: Maki, Nigiri, Special Rolls – und vietnamesische Klassiker.”
+  - CTA: “Sushi-Karte ansehen”, “Tisch reservieren”, “Route planen”.
   - Form: “Reservierungsanfrage – wir bestätigen telefonisch oder per E-Mail.”
 - Menu mô tả ngắn 1–2 câu, giữ nguyên thành phần chính; không thêm claim “gesund”/“bio” nếu chưa xác nhận.
 - Không dùng review/testimonial giả; không claim “beste”/“Nr. 1”.
-- Bản dịch tiếng Anh do người/Claude soạn, cần chủ quán duyệt trước launch.
+- Bản dịch EN/VI do Claude soạn, chủ quán duyệt trước launch. Bản Đức của trang pháp lý là bản chính; EN/VI là bản dịch tham khảo.
 
 ## 10. Kỹ thuật
 
 **Stack:**
 
 - Next.js (App Router) + TypeScript strict + Tailwind CSS.
-- `next-intl` cho DE/EN; `localePrefix: "as-needed"`; DE tại `/`, EN tại `/en`.
-- `next/font` cho Be Vietnam Pro + Lora; subset latin/latin-ext/vietnamese.
+- `next-intl` cho DE/EN/VI; `localePrefix: "as-needed"`; DE tại `/`, EN tại `/en`, VI tại `/vi`; dùng localized pathnames như bảng mục 5.
+- `next/font` cho Bricolage Grotesque + Be Vietnam Pro; subset latin/latin-ext/vietnamese. Kiểm tra Bricolage có subset Vietnamese không; nếu không, dùng Be Vietnam Pro cho heading tiếng Việt hoặc chọn display font khác có Vietnamese.
 - `zod` cho validate dữ liệu và form.
-- Không database giai đoạn 1; content ở `src/content/`.
+- Không database giai đoạn 1; content ở `src/content/`. Form đặt bàn dùng Route Handler server-side trên Vercel — đây là “backend tối thiểu”, không phải database.
 - Deploy Vercel; repo GitHub; Node 22 LTS + pnpm (cần cài trên máy dev).
 - Analytics: Vercel Analytics (không cookie) hoặc Plausible; không Google Analytics giai đoạn 1.
-- Map: OpenStreetMap click-to-load; link chỉ đường Google Maps.
-- Email form: Resend qua Route Handler `POST /api/reservation`; env vars; honeypot + kiểm tra thời gian submit; rate limit best-effort in-memory. Không thêm shared store/vendor giai đoạn 1; ghi rõ giới hạn, nếu bị spam thì thêm Upstash/Vercel Firewall và cập nhật Datenschutz.
+- Map: mặc định static map/OSM click-to-load + link Google Maps. Nếu dùng Google Maps embed: click-to-load + consent, API key/billing theo Google Maps Platform, cập nhật Datenschutz.
+- Email form: Resend qua Route Handler `POST /api/reservation`; `RESEND_API_KEY` và các env khác nằm trong Vercel Environment Variables (encrypted), không commit, không gửi xuống client. Local dev dùng `.env.local` (gitignored). Xác thực domain gửi với Resend (SPF/DKIM), dùng API key quyền tối thiểu, tách key dev/prod, rotate khi cần. Honeypot + kiểm tra thời gian submit + rate limit best-effort in-memory; nếu bị spam thì thêm Upstash/Vercel Firewall và cập nhật Datenschutz.
 - Tests: Vitest cho logic menu/giờ; Playwright smoke test cho các trang chính và form (nếu thời gian cho phép).
 - Lint/format: ESLint + Prettier; `tsc --noEmit` trong CI.
 
@@ -325,6 +341,7 @@ src/
   messages/
     de.json
     en.json
+    vi.json
 public/
   images/
 ```
@@ -345,14 +362,14 @@ public/
 ## 11. SEO và local SEO
 
 - Title pattern:
-  - Home: “Vietnam Food Leipzig – Vietnamesische Küche in Neulindenau”
-  - Menu: “Speisekarte – Vietnam Food Leipzig”
-  - Visit: “Besuch & Reservierung – Vietnam Food Leipzig”
+  - Home: “3S Sushi Leipzig – Sushi & vietnamesische Küche in Neulindenau”
+  - Menu: “Sushi-Karte & Speisekarte – 3S Sushi Leipzig”
+  - Visit: “Besuch & Reservierung – 3S Sushi Leipzig”
 - Meta description riêng từng trang, có địa chỉ/khu/cuisine.
-- Schema `Restaurant`/`LocalBusiness`: name, address, telephone, openingHoursSpecification, servesCuisine (Vietnamese, Asian), priceRange (€€), menu URL, acceptsReservations true, geo (cần tọa độ), image, url. Chỉ thêm `Sushi` nếu menu thực tế có nhóm sushi.
-- `hreflang` de/en; canonical; sitemap.xml; robots.txt; OG image.
-- Google Business Profile: tạo/claim ở giai đoạn 0; NAP nhất quán; ảnh; giờ; menu link; review link khi có.
-- Từ khóa tự nhiên: “vietnamesisches Restaurant Leipzig”, “asiatisch essen Leipzig”, “Lützner Straße”, “Neulindenau”, “vegan vietnamesisch Leipzig”. Không nhồi nhét.
+- Schema `Restaurant`/`LocalBusiness`: name, address, telephone, openingHoursSpecification, servesCuisine (Sushi, Japanese, Vietnamese, Asian), priceRange (€€), menu URL, acceptsReservations true, geo (cần tọa độ), image, url.
+- `hreflang` de/en/vi; canonical; sitemap.xml; robots.txt; OG image; schema có `inLanguage` tương ứng.
+- Google Business Profile: **tạm hoãn** đến khi có website + email doanh nghiệp; làm trước launch vì verify mất vài ngày. Primary category dự kiến `Sushi-Restaurant`, secondary `Vietnamesisches Restaurant`/`Asiatisches Restaurant` khi menu sushi đã live. NAP nhất quán; ảnh; giờ; menu link; review link khi có. Quy trình chi tiết: `docs/google-business-profile-setup.md`.
+- Từ khóa tự nhiên: “Sushi Leipzig”, “Maki Leipzig”, “Sushi Neulindenau”, “Sushi Lützner Straße”, “vietnamesisches Restaurant Leipzig”, “asiatisch essen Leipzig”. Không nhồi nhét.
 - Địa chỉ nằm trong khu có nhiều thương hiệu cùng địa chỉ; cần mô tả rõ lối vào/biển hiệu khi có thông tin, tránh khách nhầm.
 
 ## 12. Pháp lý và quyền riêng tư
@@ -360,7 +377,7 @@ public/
 - **Impressum** theo § 5 DDG: tên, địa chỉ, điện thoại, email, người đại diện, USt-IdNr nếu có. Cần dữ liệu thật trước launch.
 - **Datenschutz** theo Art. 13 DSGVO: hosting Vercel, server logs, form đặt bàn, Resend, analytics không cookie, map click-to-load, thời gian lưu, quyền truy cập/xóa, liên hệ.
 - **Cookie consent** theo § 25 TDDDG: chỉ cần nếu dùng cookie/tracking không thiết yếu; thiết kế giai đoạn 1 tránh cookie để không cần banner. Nếu thêm analytics có cookie, phải có consent.
-- **Allergene** theo LMIV/LMIDV: 14 allergen; thông tin phải có trước khi khách đặt món. Giai đoạn 1 chưa bán online nên có thể ghi “auf Anfrage”, nhưng phải có bảng legend và dữ liệu món trước khi mở online ordering giai đoạn 3.
+- **Allergene** theo LMIV/LMIDV: 14 allergen; thông tin phải có trước khi khách đặt món. Legend đã có; phase 1 hiển thị mã cho món có mã, món thiếu mã ghi “auf Anfrage”; mapping đầy đủ trước khi mở online ordering giai đoạn 3. Cần xác nhận H/I và sulfite (12).
 - **Giá** theo Preisangabenverordnung: giá cuối cùng gồm VAT; phí giao hàng (giai đoạn sau) phải hiển thị rõ.
 - **BFSG** (từ 28.06.2025) cho dịch vụ số/online ordering giai đoạn 3; kiểm tra nghĩa vụ và ngoại lệ doanh nghiệp nhỏ trước khi bán online.
 - Không dùng Google Fonts runtime, Google Maps iframe mặc định, ảnh stock không license.
@@ -370,8 +387,8 @@ public/
 
 | Giai đoạn | Thời gian dự kiến | Nội dung | Điều kiện hoàn thành |
 |---|---|---|---|
-| **0. Nền móng** | 3–5 ngày | Chốt tên/domain/email/giờ/takeaway; legend allergen; logo/ảnh; Google Business Profile; cài Node; khởi tạo repo | Có đủ dữ liệu launch-blocker; asset placeholder sẵn sàng |
-| **1. Website giới thiệu** | 2–3 tuần | Toàn bộ trang trong mục 5; menu HTML; form đặt bàn; SEO; analytics; test; deploy preview | Acceptance criteria mục 14 đạt; chủ quán duyệt nội dung |
+| **0. Nền móng** | 3–5 ngày | Chốt domain/email/giờ/takeaway; legend allergen; logo/ảnh; cài Node; khởi tạo repo. GBP làm sau khi có website + email, trước launch | Có đủ dữ liệu launch-blocker; asset placeholder sẵn sàng |
+| **1. Website giới thiệu** | 4–5 tuần | Toàn bộ trang trong mục 5; menu sushi-first + menu Việt/Á; form đặt bàn; 3 ngôn ngữ; dark/light; SEO; analytics; test; deploy preview | Acceptance criteria mục 14 đạt; chủ quán duyệt nội dung/VI |
 | **2. Đặt bàn & đối tác** | 3–4 tuần | Công cụ đặt bàn (Resmio/OpenTable/Google Reserve); link Lieferando/Wolt; newsletter; review thật; QR menu; CMS nhẹ nếu cần | Đặt bàn/đơn tăng; có số liệu |
 | **3. Nền tảng riêng** | 6–10 tuần | Giỏ hàng/checkout; Stripe/PayPal/tiền mặt; tài khoản; lịch sử đơn; vùng giao hàng; loyalty v1 | Có volume đủ lớn; pháp lý/allergen đầy đủ |
 | **4. Mở rộng** | 4–8+ tuần | PWA/app; nhiều chi nhánh; CRM; loyalty nâng cao | Nhu cầu thực tế |
@@ -380,12 +397,15 @@ Thời gian là ước lượng khi nội dung/ảnh sẵn sàng. Giai đoạn 1
 
 ## 14. Acceptance criteria giai đoạn 1
 
-- Trang chủ, menu, visit, about, contact, legal load được ở DE/EN, mobile/desktop.
-- Menu lấy đúng từ PDF; biến thể/giá đúng; không còn “Leo Salat”/“3S” nếu chưa xác nhận quyền thương hiệu.
-- Địa chỉ, hai số điện thoại, giờ mở cửa hiển thị đúng; trạng thái mở/đóng đúng theo Europe/Berlin.
-- Form đặt bàn gửi email thành công trong test; có success/error state; có privacy checkbox; không lưu dữ liệu vào database.
-- Bản đồ click-to-load hoạt động; link chỉ đường mở đúng địa chỉ.
-- Impressum, Datenschutz, Allergene có nội dung; không launch nếu thiếu dữ liệu pháp lý.
+- Trang chủ, menu, visit, about, contact, legal load được ở **DE/EN/VI**, mobile/desktop; dark/light toggle hoạt động và lưu lựa chọn.
+- Địa chỉ, hai số điện thoại, giờ mở cửa hiển thị đúng; trạng thái mở/đóng đúng Europe/Berlin; giờ placeholder phải được thay trước launch.
+- Menu lấy đúng từ 2 PDF (sushi + Việt/Á); tab Sushi mặc định; biến thể/giá đúng; không còn “Leo Salat”; menu dùng “3S Salat” và “3S Spezial-Soße”. Phase 1 **không hiển thị filter vegan/vegetarian**; giữ data model cho phase sau.
+- P/Pa đúng tên: P = Panierte Big Rolls, Pa = Panierte Mini Rolls; Pa5/Pa7 = 6,50 €. Allergen: legend + mã cho món có mã; món thiếu mã “auf Anfrage”; xem `docs/content-todo.md`.
+- Ảnh món: 4–8 signature có ảnh thật/được duyệt; không gán ảnh stock cho món cụ thể; món còn lại list text.
+- Bản đồ static/OSM click-to-load hoạt động; “Route planen” mở đúng địa chỉ trên Google Maps; phase 1 không nhúng Google Maps.
+- Form đặt bàn gửi email thành công trong test qua Resend Route Handler; API key chỉ ở Vercel env, không có trong client/repo; có success/error state; privacy checkbox; không lưu database.
+- Không có form liên hệ chung ở giai đoạn 1; trang Kontakt dùng điện thoại/email.
+- Impressum, Datenschutz, Allergene có nội dung; không launch nếu thiếu dữ liệu pháp lý. Allergene: legend + mã cho món có mã; món thiếu mã ghi “auf Anfrage”; mapping đầy đủ trước online ordering. Checklist: `docs/allergen-launch-checklist.md`.
 - Không có review/testimonial giả; không có link social giả.
 - Lighthouse đạt mục tiêu; axe không có lỗi nghiêm trọng; keyboard dùng được.
 - SEO metadata/schema/sitemap/hreflang có; Google index được.
@@ -395,12 +415,12 @@ Thời gian là ước lượng khi nội dung/ảnh sẵn sàng. Giai đoạn 1
 
 ### Rủi ro
 
-- **Brand/asset tạm:** tên “Vietnam Food”, logo và ảnh stock có thể không đại diện; phải thay trước launch.
+- **Brand/asset tạm:** logo wordmark và ảnh stock có thể không đại diện; phải thay trước launch.
 - **Dữ liệu pháp lý thiếu:** không thể launch nếu thiếu Impressum/Datenschutz/allergen.
 - **Menu PDF lỗi:** chính tả, đánh số, biến thể giá; cần QA thủ công.
 - **Allergen chưa đủ:** không được bán online giai đoạn 3 khi chưa có mapping đầy đủ.
 - **Địa chỉ nhiều thương hiệu:** khách có thể nhầm lối vào; cần mô tả biển hiệu/lối vào.
-- **Chưa có Google Business Profile:** bất lợi local SEO; làm ở giai đoạn 0.
+- **Chưa có Google Business Profile:** bất lợi local SEO; sẽ làm sau khi có website + email doanh nghiệp, trước launch (verify mất vài ngày).
 - **Email form:** cần domain gửi đã xác thực SPF/DKIM với Resend; test kỹ.
 - **Node chưa cài:** cần cài Node 22 LTS + pnpm trước khi code.
 - **Scope creep:** giai đoạn 1 dễ bị kéo sang ordering/loyalty; giữ gate.
@@ -410,13 +430,13 @@ Thời gian là ước lượng khi nội dung/ảnh sẵn sàng. Giai đoạn 1
 **Ưu tiên trước khi lập plan (từ builder check):**
 
 1. **Quan hệ thương hiệu:** Quán là mới hoàn toàn hay tiếp quản/rebrand từ quán cũ? Có Google Business Profile, domain, Lieferando/Wolt listing cũ không? Menu text do quán tự soạn hay lấy từ Leo Sushi? — Nếu là rebrand, phải claim/rename profile và redirect NAP; nếu menu copy, phải viết lại mô tả để tránh rủi ro bản quyền.
-2. **Phạm vi menu:** PDF có phải toàn bộ menu hiện tại? Có sushi/đồ uống/tráng miệng/lunch ngoài PDF không? Có biến thể size/portion/giá lunch không? — Ảnh hưởng IA, data model và khối lượng dịch.
+2. **Phạm vi menu:** PDF có phải toàn bộ menu hiện tại? Ngoài PDF có đồ uống/tráng miệng/lunch không? Menu sushi sẽ bổ sung khi nào? Có biến thể size/portion/giá lunch không? — Ảnh hưởng IA, data model và khối lượng dịch.
 3. **Launch gate:** Có thể public launch với ảnh stock có license + “Allergene auf Anfrage” không, hay phải có ảnh thật/legal review? Bộ lọc vegan có bắt buộc launch? — Quyết định critical path và acceptance.
 4. **Tài khoản & ngày launch:** Có ngày khai trương cố định không? Ai đứng tên GitHub, Vercel, domain, Resend, Google Business Profile/Search Console? — Quyết định lịch và bước access.
 
 **Chi tiết phase 0:**
 
-1. Tên chính thức và domain mong muốn?
+1. Domain mong muốn + email doanh nghiệp? (Tên quán đã chốt: 3S Sushi.)
 2. Giờ mở cửa chính xác, ngày nghỉ, giờ lễ?
 3. Có takeaway/delivery không? Nếu có: nhận đơn thế nào, phí/giao khu vực, link Lieferando/Wolt?
 4. Bảng legend allergen (A/B/C… tương ứng allergen nào) và xác nhận món vegan/vegetarian?
@@ -424,9 +444,9 @@ Thời gian là ước lượng khi nội dung/ảnh sẵn sàng. Giai đoạn 1
 6. Logo/ảnh thật: khi nào có? Có thể chụp ảnh món/không gian không?
 7. Ai nhận email đặt bàn, thời gian phản hồi, số khách tối đa, chính sách hủy?
 8. Lối vào/biển hiệu tại Lützner Str. 133; khu dine-in có tách khỏi bếp chung không?
-9. Có Google Business Profile chưa? Ai quản lý?
-10. Bản dịch tiếng Anh có cần duyệt riêng không?
-11. Tên tạm “Salat Vietnam” và “Haus-Spezial-Soße” có ổn không?
+9. Google Business Profile: làm sau khi có website + email doanh nghiệp; ai sẽ quản lý?
+10. Bản dịch tiếng Việt/Anh có cần duyệt riêng không? (Bản Việt do chủ quán review.)
+11. Tên “3S Salat” và “3S Spezial-Soße” đã ổn chưa?
 12. Có lunch menu/giá riêng không?
 
 ## 16. Quyết định đã chốt
@@ -434,12 +454,22 @@ Thời gian là ước lượng khi nội dung/ảnh sẵn sàng. Giai đoạn 1
 - Khách hàng ở **Leipzig**, không phải Berlin.
 - Quán có **dine-in**; tạm giả định takeaway/delivery.
 - Menu hiện tại là **PDF**; ảnh menu giấy không phải nguồn chuẩn.
-- Đổi tạm “Leo Salat” → “Salat Vietnam”; “3S Spezial-Soße” → “Haus-Spezial-Soße”.
+- Tên quán: **3S Sushi**. Đổi “Leo Salat” → “3S Salat”; giữ “3S Spezial-Soße”.
 - Chọn hướng **A: custom Next.js + content nhẹ**.
+- **Ưu tiên sushi-first:** sushi là trục chính của home/menu/SEO; món Việt/Á là bổ trợ.
+- **Menu hiện tại 2 nguồn:** `sushi-menu-source.pdf` (~108 món/10 nhóm) + `menu-source.pdf` (~49 món gốc/10 nhóm); sushi tab mặc định. Cần QA các giá thiếu/không rõ trong sushi PDF.
+- **Filter vegan/vegetarian:** để sau (phase 2+); phase 1 không hiển thị filter/tag chưa xác nhận.
+- **Dark mode + light toggle** nằm trong giai đoạn 1 (Night Market, dark mặc định); không còn ngoài phạm vi.
+- **Ba ngôn ngữ Đức/Anh/Việt** trong giai đoạn 1; DE mặc định, bản Việt do chủ quán review.
+- Ảnh món: ảnh thật cho 4–8 signature; không gán ảnh stock cho từng món cụ thể; data model có `image?`.
+- Bản đồ: **static map/OSM click-to-load + link Google Maps** (đã chốt); phase 1 không nhúng Google Maps.
+- Form đặt bàn dùng Route Handler server-side trên Vercel + Resend; API key trong Vercel env; không database; không có form liên hệ chung giai đoạn 1.
+- Impressum chỉ dùng dữ liệu doanh nghiệp; không đăng giấy tờ cá nhân/số tài khoản/Steuernummer/chữ ký.
+- **Ước lượng phase 1:** 4–5 tuần do 2 menu + 3 ngôn ngữ + dark mode QA.
 - Giai đoạn 1 chưa có ordering/account/loyalty; ưu tiên giới thiệu, menu, đặt bàn, chỉ đường.
 - Không dùng review/testimonial giả; không dùng Google Fonts/Google Maps mặc định.
 - Dùng placeholder wordmark/ảnh stock có license cho bản dựng; public launch cần ảnh thật hoặc ảnh stock được chủ quán duyệt, không dùng ảnh món không có thật.
-- Menu PDF hiện tại chỉ có 10 nhóm (không sushi/đồ uống/tráng miệng/lunch); phase 1 bám đúng PDF. Nếu chủ quán có món ngoài PDF, bổ sung sau khi xác nhận.
+- Menu PDF hiện tại chỉ có 10 nhóm (chưa sushi/đồ uống/tráng miệng/lunch); phase 1 bám đúng PDF và chưa claim sushi. Chủ quán xác nhận có menu sushi sẽ bổ sung sau.
 - Rate limit form đặt bàn: best-effort in-memory + honeypot; chưa thêm shared store/vendor giai đoạn 1.
 - Public launch phải có đủ dữ liệu Impressum/Datenschutz và giờ mở cửa chính xác; có thể build/preview với placeholder.
 - Quan hệ thương hiệu (mới/rebrand), quyền dùng menu text, ngày launch và account ownership: chờ chủ quán xác nhận ở phase 0.
@@ -448,7 +478,7 @@ Thời gian là ước lượng khi nội dung/ảnh sẵn sàng. Giai đoạn 1
 
 - Chọn cấu trúc component cụ thể, đặt tên file, chia section.
 - Quyết định chi tiết CSS (spacing scale, shadow, hover/focus state) trong token đã chốt.
-- Viết copy nháp tiếng Đức/Anh từ dàn ý; chủ quán duyệt.
+- Viết copy nháp tiếng Đức/Anh/Việt từ dàn ý; chủ quán duyệt bản Việt.
 - Chọn implementation cụ thể cho search/filter menu (client-side hay URL params).
 - Viết test cho logic giờ mở cửa, format giá, validate form.
 - Thiết lập CI, preview deploy, kiểm tra Lighthouse/axe.
@@ -481,4 +511,21 @@ bản dựng hiện tại; các token cũ (Lora, paper/jade/turmeric) chỉ còn
 - **Chưa thay đổi:** nội dung, giá, giờ placeholder, ảnh stock, pháp lý, form demo
   không gửi email; các câu hỏi mở ở mục 15 vẫn cần chủ quán xác nhận.
 - Khi build Next.js: port token/component Night Market, theme toggle, giữ
-  menu/search/variant/booking/map; thêm EN.
+  menu/search/variant/booking/map; thêm EN + VI.
+
+---
+
+## 19. Cập nhật 2026-11-29 – Phase 1 scope
+
+- **Dark mode + light toggle** nằm trong phase 1; dark mặc định, lưu lựa chọn.
+- **Ngôn ngữ:** DE mặc định + EN + VI; bản Việt do chủ quán review kỹ.
+- **Filter vegan/vegetarian:** để sau (phase 2+); phase 1 không hiển thị filter/tag chưa xác nhận.
+- **Ảnh món:** không bắt buộc cho mọi món; ảnh thật cho 4–8 signature; không gán ảnh stock cho món cụ thể.
+- **Bản đồ:** static/OSM click-to-load + link Google Maps (đã chốt); phase 1 không nhúng Google Maps.
+- **Form đặt bàn:** Route Handler server-side trên Vercel + Resend; key ở Vercel env; không database; không có form liên hệ chung.
+- **Allergene:** legend đã có; phase 1 hiển thị mã + legend cho món có mã, món thiếu mã “auf Anfrage”; xác nhận H/I + sulfite (12) + legal review trước launch; mapping đầy đủ trước online ordering. Checklist: `docs/allergen-launch-checklist.md`.
+- **Content TODO:** P1–P7 = Panierte Big Rolls; Pa1–Pa7 = Panierte Mini Rolls; Pa5/Pa7 = 6,50 €; Special Rolls 4 pcs = 6,50 €, 8 pcs = 7,50 €. Các mục còn lại xem `docs/content-todo.md`.
+- **Impressum:** chỉ dữ liệu doanh nghiệp; không đăng giấy tờ cá nhân/số tài khoản/Steuernummer/chữ ký.
+- **Sushi:** menu sushi đã có (`docs/source/sushi-menu-source.pdf`); phase 1 **sushi-first**, tab Sushi mặc định, home/SEO dẫn bằng sushi.
+- **Google Business Profile:** tạm hoãn đến khi có website + email doanh nghiệp; làm trước launch.
+- **Ước lượng phase 1:** 4–5 tuần do 2 menu + 3 ngôn ngữ + dark mode QA.

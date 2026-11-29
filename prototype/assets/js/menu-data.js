@@ -1,8 +1,8 @@
 /* Menu data extracted from docs/source/menu-source.pdf (11 pages, 10 categories).
    Price values are cents. Variant keys follow the printed menu letters.
-   Temporary renames per the design spec:
-   – "Leo Salat"  -> "Salat Vietnam"
-   – "3S Spezial-Soße" -> "Haus-Spezial-Soße"
+   Display names per the owner:
+   – "Leo Salat"  -> "3S Salat"
+   – "3S Spezial-Soße" (unchanged)
    – "Tufu Bowl"  -> "Tofu Bowl"
 */
 
@@ -136,7 +136,7 @@
           {
             id: '32',
             num: '32',
-            name: 'Salat Vietnam',
+            name: '3S Salat',
             desc: 'Saison-Salat mit Avocado, Gurke, Kirschtomaten, Erdnüssen, Röstzwiebeln, Kräutern und hausgemachtem Limetten-Dressing.',
             variants: salads()
           },
@@ -354,7 +354,7 @@
           {
             id: '75',
             num: '75',
-            name: 'Haus-Spezial-Soße',
+            name: '3S Spezial-Soße',
             desc: 'Frisches vietnamesisches Gemüse, pikante Soße und Knoblauch mit Duftreis.',
             variants: full(1090)
           },

@@ -1,9 +1,11 @@
-# Handoff – Vietnam Food Leipzig prototype (Night Market)
+# Handoff – 3S Sushi Leipzig prototype (Night Market)
 
 - **Ngày:** 2026-11-29
 - **Trạng thái:** Prototype tĩnh đã áp dụng hướng **A – Night Market**. **Chưa phải production.**
-- **Ngôn ngữ site:** tiếng Đức. **Tài liệu:** tiếng Việt.
+- **Ngôn ngữ:** prototype tiếng Đức; production **DE/EN/VI**. **Tài liệu:** tiếng Việt.
 - **Chủ dự án:** đã xem prototype và thấy “khá tốt”; chưa duyệt nội dung/pháp lý để launch.
+- **Cập nhật:** menu sushi đã có (`docs/source/sushi-menu-source.pdf`); phase 1 **sushi-first**; giá/tên P/Pa đã chốt (P = Panierte Big Rolls, Pa = Panierte Mini Rolls; Pa5/Pa7 = 6,50 €; Special Rolls 4 pcs = 6,50 € / 8 pcs = 7,50 €); filter vegan/vegetarian để sau; map static/OSM + Google link đã chốt; **legend allergen đã có** (`docs/source/allergen-legend.pdf` / `.md`); GBP tạm hoãn đến khi có website + email doanh nghiệp.
+- **Phase 1 bổ sung:** dark mode, DE/EN/VI, sushi-first (2 menu), ảnh signature, map static/OSM + Google link, form Resend server-side, không form liên hệ chung; filter vegan/vegetarian để sau. Xem spec §19. Các mục dữ liệu còn thiếu đánh dấu tại `docs/content-todo.md`.
 - **Server hiện tại:** `http://localhost:4173` (background process có thể đã dừng; xem cách chạy lại bên dưới).
 
 ---
@@ -59,7 +61,7 @@ Không cần Node, npm hay build gì để xem prototype.
 - Hướng A dùng: nền tối, lime `#D9FF6B`, coral `#FF7A59`, Bricolage Grotesque, ticker, hero glow, sticker, card hover, gallery ngang.
 - Vẫn giữ phạm vi **giai đoạn 1**: giới thiệu, menu, đặt bàn demo, địa chỉ/giờ, pháp lý placeholder. Không có ordering/account/loyalty.
 - Spec gốc vẫn chọn Next.js cho production; mục 18 của spec đã ghi nhận hướng A. Bảng màu/font cũ ở mục 8 chỉ còn giá trị lịch sử cho bản Night.
-- Site hiện chỉ tiếng Đức; EN thuộc bản production.
+- Site hiện chỉ tiếng Đức; production thêm EN + VI (bản Việt do chủ quán review).
 
 ---
 
@@ -96,7 +98,7 @@ Không cần Node, npm hay build gì để xem prototype.
 ### JS
 
 - `assets/js/main.js` – theme toggle + localStorage, hero glow, mobile nav, reveal, status giờ Leipzig, render menu/search/variant, form validation demo, map click-to-load.
-- `assets/js/menu-data.js` – 10 nhóm, 49 món gốc, 146 biến thể đạm/giá; dữ liệu lấy từ PDF.
+- `assets/js/menu-data.js` – 10 nhóm, 49 món gốc, 146 biến thể đạm/giá; dữ liệu lấy từ menu Việt/Á. **Prototype chưa có menu sushi**; production sẽ thêm ~108 món sushi và đặt sushi-first.
 - `assets/js/design-lab.js` – logic A/B/C + dark/light riêng của Design Lab.
 
 ### Assets & tài liệu
@@ -132,7 +134,7 @@ Không cần Node, npm hay build gì để xem prototype.
 - Search normalize tiếng Việt có dấu; category nav sticky/scrollspy; chọn biến thể
   cập nhật giá; hash từ home (ví dụ `speisekarte.html#cat-nudelsuppen`) được scroll
   sau khi render.
-- Mã allergen trên menu **không hiển thị** vì chưa có legend xác nhận.
+- Mã allergen trên menu **có thể hiển thị** cùng legend (`docs/source/allergen-legend.pdf`); món không có mã ghi “auf Anfrage”. Cần xác nhận H/I và sulfite (12).
 - Không có filter vegan/vegetarian vì dữ liệu chưa xác nhận.
 
 ### Form đặt bàn
@@ -182,12 +184,11 @@ Không cần Node, npm hay build gì để xem prototype.
 
 ## 6. Known limitations / gotchas
 
-- **Placeholder toàn bộ nội dung:** tên “Vietnam Food”, giờ, ảnh stock, legal text,
-  allergen legend, email. Không được launch với dữ liệu này.
+- **Placeholder nội dung:** giờ, ảnh stock, legal text, món thiếu mã allergen, email. Tên quán “3S Sushi” đã chốt; không launch với dữ liệu còn placeholder.
 - **Form không gửi email**, success chỉ demo. Không có database.
-- **Chỉ tiếng Đức**; chưa có EN.
-- **Chưa có filter vegan/vegetarian**, chưa hiển thị mã allergen trên menu.
-- **Menu hiện tại bám PDF**, không sushi/đồ uống/tráng miệng/lunch.
+- **Prototype chỉ tiếng Đức**; production cần EN + VI.
+- **Chưa có filter vegan/vegetarian** (để sau); mã allergen hiển thị được với legend, nhưng cần rà món thiếu mã.
+- **Menu prototype hiện chỉ có menu Việt/Á**, chưa có sushi/đồ uống/tráng miệng/lunch. Production thêm menu sushi (~108 món) và đặt sushi-first; sushi PDF có vài giá thiếu/không rõ cần xác nhận.
 - **Ảnh Unsplash** là placeholder; phải thay bằng ảnh thật/được duyệt trước launch.
 - **Legal pages có placeholder**; Impressum/Datenschutz cần dữ liệu thật và review.
 - **Chưa cài Node** trên máy; production Next.js cần Node 22 LTS + pnpm.
@@ -211,18 +212,19 @@ Không cần Node, npm hay build gì để xem prototype.
 
 Xem đầy đủ ở spec mục 15. Tối thiểu cần:
 
-1. Tên chính thức + domain + email.
+1. Domain + email + tên pháp lý cho Impressum (tên quán đã chốt: **3S Sushi**).
 2. Quan hệ thương hiệu: quán mới hay rebrand? Có Google Business Profile /
    Lieferando/Wolt listing cũ? Menu text có nguồn gốc từ đâu?
 3. Giờ mở cửa chính xác, ngày nghỉ/ngày lễ.
 4. Có takeaway/delivery không? Kênh nhận đơn, phí, khu vực giao.
-5. Legend allergen và xác nhận món vegan/vegetarian.
+5. Legend allergen đã có; cần xác nhận H/I (trùng “Schalenfrüchte”), sulfite (12), và rà món không có mã (hiển thị “auf Anfrage”). Mapping đầy đủ trước online ordering. Filter vegan/vegetarian để sau.
 6. Dữ liệu Impressum: tên pháp lý, người đại diện, USt-IdNr, email.
 7. Ai nhận email đặt bàn, thời gian phản hồi, số khách tối đa, chính sách hủy.
 8. Logo/ảnh thật: khi nào có? Có được dùng ảnh stock cho launch không?
-9. Bản dịch EN có cần duyệt riêng không?
+9. Bản dịch EN/VI có cần duyệt riêng không? (Bản Việt do chủ quán review.)
 10. Ai sở hữu GitHub/Vercel/domain/Resend/Google Business Profile?
 11. Ngày launch dự kiến.
+12. Menu sushi: giá/tên nhóm đã chốt (P = Panierte Big Rolls, Pa = Panierte Mini Rolls; Pa5/Pa7 = 6,50 €; Special Rolls 4 pcs = 6,50 / 8 pcs = 7,50). Legend allergen đã có; cần xác nhận H/I + sulfite (12) và món thiếu mã.
 
 Không tự bịa câu trả lời; các placeholder phải được thay trước khi public.
 
@@ -234,30 +236,30 @@ Không tự bịa câu trả lời; các placeholder phải được thay trư�
 
 - Chỉnh nội dung/giờ/ảnh nếu chủ quán cung cấp.
 - Có thể dọn legacy (`typo.html`, font dư, USP hidden) để repo gọn.
-- Có thể thêm EN nếu muốn xem trước, nhưng hiện chưa có.
+- Có thể thêm EN/VI nếu muốn xem trước, nhưng production mới là bản đủ.
 - B/C vẫn trong Design Lab để tham khảo; nếu đổi hướng phải làm lại trên 8 trang.
 
 ### Nếu chuyển sang production
 
 1. Chốt các câu hỏi ở mục 7/spec §15.
-2. Cài Node 22 LTS + pnpm (hiện chưa có).
-3. Lập plan theo quy trình `superpowers:writing-plans` trước khi code.
-4. Scaffold Next.js App Router + TypeScript strict + Tailwind; port token/component
+2. Sau khi có website + email doanh nghiệp, tạo/claim Google Business Profile theo `docs/google-business-profile-setup.md` (cần signage + verification; verify mất vài ngày).
+3. Cài Node 22 LTS + pnpm (hiện chưa có).
+4. Lập plan theo quy trình `superpowers:writing-plans` trước khi code.
+5. Scaffold Next.js App Router + TypeScript strict + Tailwind; port token/component
    từ `night.css`; self-host Bricolage + Be Vietnam Pro; dark mặc định + light toggle;
    animation tôn trọng `prefers-reduced-motion`.
-5. `next-intl` cho DE (mặc định) + EN; giữ IA ở spec mục 5.
-6. Port `menu-data.js` sang content có type/Zod; giữ variant/giá cent; thêm allergen
-   legend khi có; filter vegan/vegetarian chỉ khi dữ liệu xác nhận.
-7. Route handler đặt bàn + Resend; map OSM click-to-load; analytics không cookie.
-8. SEO/schema/sitemap/hreflang; legal pages thật; images thật.
-9. Vitest + Playwright; CI (tsc, lint, test); deploy Vercel; kiểm tra Lighthouse/axe.
-10. Đối chiếu acceptance criteria spec §14 trước khi launch.
+6. `next-intl` cho DE (mặc định) + EN + VI; giữ IA ở spec mục 5.
+7. Port `menu-data.js` + sushi menu (`sushi-menu-source.pdf`) sang content có type/Zod; sushi-first (tab Sushi mặc định, home/SEO dẫn sushi); giữ variant/giá cent; filter vegan/vegetarian để sau. Dùng đúng tên P = Panierte Big Rolls, Pa = Panierte Mini Rolls; Pa5/Pa7 = 6,50 €; allergen hiển thị mã + legend cho món có mã, món thiếu mã “auf Anfrage”. Xem `docs/content-todo.md`.
+8. Route handler đặt bàn + Resend; map static/OSM click-to-load + link Google Maps; analytics không cookie.
+9. SEO/schema/sitemap/hreflang; legal pages thật; images thật.
+10. Vitest + Playwright; CI (tsc, lint, test); deploy Vercel; kiểm tra Lighthouse/axe.
+11. Đối chiếu acceptance criteria spec §14 trước khi launch.
 
 ---
 
 ## 9. Checklist 15 phút đầu cho session sau
 
-1. Đọc file này + `prototype/README.md` + spec (đặc biệt §14, §15, §18).
+1. Đọc file này + `prototype/README.md` + spec (đặc biệt §14, §15, §18, §19).
 2. `git status` – `main` đã có prototype + handoff; branch `prototype/night-market`
    vẫn còn nếu cần đối chiếu.
 3. Chạy server; mở home/menu/besuch; thử theme toggle, menu, form, map, mobile nav.

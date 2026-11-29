@@ -1,4 +1,4 @@
-# Credits – Vietnam Food Leipzig prototype
+# Credits – 3S Sushi Leipzig prototype
 
 ## Fonts
 
@@ -42,11 +42,10 @@ with the restaurant's own photos or document approved stock photos properly.
 
 Dish names, descriptions, prices and variant letters were extracted from the
 restaurant's menu PDF (`docs/source/menu-source.pdf`). Copy was lightly
-normalised (typos, spacing, capitalisation). Temporary renames per the design
-spec:
+normalised (typos, spacing, capitalisation). Final menu names per the owner:
 
-- “Leo Salat” → “Salat Vietnam”
-- “3S Spezial-Soße” → “Haus-Spezial-Soße”
+- “Leo Salat” → “3S Salat”
+- “3S Spezial-Soße” stays unchanged
 - “Tufu Bowl” → “Tofu Bowl”
 
 Allergen letters from the printed menu are not displayed in this prototype

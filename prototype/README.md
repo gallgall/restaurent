@@ -1,4 +1,4 @@
-# Vietnam Food Leipzig – Prototype giai đoạn 1
+# 3S Sushi Leipzig – Prototype giai đoạn 1
 
 Đây là **prototype tĩnh** (HTML/CSS/JS, không build) để xem trước hướng thiết kế
 của website giai đoạn 1. Đây không phải code production: bản chính thức sẽ được
@@ -70,7 +70,7 @@ trong `design-lab.html` để tham khảo.
 
 ## Giới hạn của prototype
 
-- **Chỉ tiếng Đức.** Bản DE/EN đầy đủ thuộc build Next.js.
+- **Prototype chỉ tiếng Đức.** Bản DE/EN/VI đầy đủ thuộc build Next.js (VI do chủ quán review).
 - **Không có backend.** Form đặt bàn không gửi email; success state chỉ demo.
 - **Giờ mở cửa, ảnh, nội dung, pháp lý là placeholder.** Cần chủ quán xác nhận
   trước launch.
@@ -114,8 +114,8 @@ prototype/
 - `prefers-reduced-motion` được tôn trọng; reveal animation tắt khi người dùng
   chọn giảm chuyển động.
 - Các trang dùng chung header/footer markup; không có build step.
-- Dữ liệu menu được trích từ `docs/source/menu-source.pdf`; đã đổi tạm
-  “Leo Salat” → “Salat Vietnam”, “3S Spezial-Soße” → “Haus-Spezial-Soße”,
+- Dữ liệu menu được trích từ `docs/source/menu-source.pdf`; đã đổi tên
+  “Leo Salat” → “3S Salat”, giữ “3S Spezial-Soße”,
   “Tufu Bowl” → “Tofu Bowl” theo spec.
 
 ## Bước tiếp theo

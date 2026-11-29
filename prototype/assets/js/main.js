@@ -1,4 +1,4 @@
-/* Vietnam Food Leipzig – prototype interactions
+/* 3S Sushi Leipzig – prototype interactions
    Menu rendering, search, opening status, mobile nav, reservation demo, map loader. */
 
 (function () {
