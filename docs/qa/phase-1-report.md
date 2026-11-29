@@ -28,11 +28,10 @@
 - `.env.example` created; `.env*` ignored except `.env.example`.
 - Prototype and docs excluded from lint.
 
-### Progress artifact
+### Progress artifact (D-037)
 
 - Local dashboard: `docs/progress/phase-1.html`.
-- **Publish blocked:** the Artifact tool requires a claude.ai login, but this session uses `ANTHROPIC_AUTH_TOKEN`, which takes precedence. Required: unset `ANTHROPIC_AUTH_TOKEN`, run `/login`, select “Claude account with subscription”, then publish again. Do not retry until that is done.
-- Local file can be opened directly in a browser in the meantime.
+- **Intentionally local:** no Artifact publish, no claude.ai login required. Update it after each wave.
 
 ### Next
 

@@ -26,7 +26,7 @@ Mọi quyết định của team được ghi ở đây theo thứ tự. Cập n
 | D-020 | 2026-11-29 | Source menu: `docs/source/menu-source.pdf`; sushi: `docs/source/sushi-menu-source.pdf`; legend: `docs/source/allergen-legend.pdf` | Tập trung nguồn chuẩn | File ngoài repo | Accepted |
 | D-021 | 2026-11-29 | **P1–P7 = Panierte Big Rolls**; **Pa1–Pa7 = Panierte Mini Rolls**; **Pa5 và Pa7 = 6,50 €**. Không ẩn Pa5/Pa7 nữa | Chủ dự án bổ sung dữ liệu | Giữ tên tạm/ẩn món | Accepted; supersedes D-014 |
 | D-022 | 2026-11-29 | Duyệt implementation plan và bắt đầu **Wave 0**; thực thi bằng Workflow waves + superpowers TDD/review; commit local, không push | Chủ dự án: “OK, bắt đầu theo plan” | Làm tuần tự | Accepted |
-| D-023 | 2026-11-29 | Progress dashboard tạo tại `docs/progress/phase-1.html`; Artifact publish tạm hoãn vì session dùng `ANTHROPIC_AUTH_TOKEN`, cần `/login` claude.ai để publish | Artifact tool từ chối publish; local file vẫn dùng được | Chờ login rồi publish | Blocked |
+| D-023 | 2026-11-29 | Progress dashboard tạo tại `docs/progress/phase-1.html`; Artifact publish tạm hoãn vì session dùng `ANTHROPIC_AUTH_TOKEN`, cần `/login` claude.ai để publish | Artifact tool từ chối publish; local file vẫn dùng được | Chờ login rồi publish | Superseded by D-037 |
 | D-024 | 2026-11-29 | Stack chốt theo scaffold thực tế: **Node 22.23.5, pnpm 12.23.0, Next.js 16.4.6, React 19.3.0, Tailwind 4.3.3, TypeScript 5.9.3** | create-next-app@latest + pnpm install | Hạ version để dùng Next 15 | Accepted |
 | D-025 | 2026-11-29 | Font self-host qua `next/font/google` (Bricolage Grotesque + Be Vietnam Pro, latin/latin-ext/vietnamese); không gọi Google Fonts runtime | Giữ subset tiếng Việt và build-time self-host, không cần copy font thủ công | @font-face thủ công | Accepted |
 | D-026 | 2026-11-29 | Next 16 dùng **`src/proxy.ts`** cho locale routing thay cho `middleware.ts` | Build cảnh báo middleware deprecated; proxy là convention mới | Giữ middleware | Accepted |
@@ -40,6 +40,7 @@ Mọi quyết định của team được ghi ở đây theo thứ tự. Cập n
 | D-034 | 2026-11-29 | Legal slugs giữ tiếng Đức dưới mọi locale: `/en/impressum`, `/en/datenschutz`, `/en/allergene`; spec §5 đã cập nhật. | Wave 3 review: spec ghi `/en/imprint` nhưng routing/plan dùng slug Đức; chọn slug Đức vì trang pháp lý Đức là bản chính. | Đổi sang slug EN | Accepted |
 | D-035 | 2026-11-29 | Wave 3 review fixes: bỏ `runtime = "nodejs"` khỏi route để build với cacheComponents; dùng `toTelHref` chung; home directions dùng `/maps/dir`; thêm MapCard vào home VisitTeaser; bỏ aria-label che nội dung signature; index aria-hidden. | Reviewer: pass minor issues + build failure; fixes applied. | Giữ nguyên | Accepted |
 | D-036 | 2026-11-29 | Wave 3 hoàn tất: Tasks 8–12 (home, menu, visit/reservation, about/contact, legal/allergen); reviewer pass minor; W3-01..W3-07 fixed; 109 tests, `pnpm verify` pass; 19 public routes 200. | Workflow `phase1-wave3-pages` output + resolution `docs/drafts/wave-3-resolution.md`. | Giữ nguyên | Accepted |
+| D-037 | 2026-11-29 | Progress artifact **giữ local** tại `docs/progress/phase-1.html`; không publish lên claude.ai, không cần login; cập nhật sau mỗi wave | Chủ dự án: “Giữ artifact local.” | Publish artifact | Accepted; supersedes D-023 |
 
 ### Ghi chú triển khai D-028
 
