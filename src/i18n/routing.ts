@@ -4,6 +4,7 @@ export const routing = defineRouting({
   locales: ["de", "en", "vi"],
   defaultLocale: "de",
   localePrefix: "as-needed",
+  localeCookie: false,
   pathnames: {
     "/": "/",
     "/speisekarte": { de: "/speisekarte", en: "/menu", vi: "/thuc-don" },

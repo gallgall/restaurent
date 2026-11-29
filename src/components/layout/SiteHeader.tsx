@@ -7,6 +7,7 @@ import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { buttonClass } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/content";
+import { toTelHref } from "@/lib/phone";
 import { Link } from "@/i18n/navigation";
 
 const links = [
@@ -41,7 +42,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <a
-            href={`tel:${siteConfig.phones[0].replace(/\s/g, "")}`}
+            href={toTelHref(siteConfig.phones[0])}
             className="hidden items-center gap-2 text-xs font-medium text-muted hover:text-ink xl:inline-flex"
           >
             <Phone size={14} aria-hidden="true" />

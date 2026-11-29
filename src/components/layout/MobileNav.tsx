@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 
 import { buttonClass } from "@/components/ui/Button";
 import { siteConfig } from "@/content";
+import { toTelHref } from "@/lib/phone";
 import { Link } from "@/i18n/navigation";
 
 const links = [
@@ -87,7 +88,7 @@ export function MobileNav() {
               {t("reserve")}
             </Link>
             <a
-              href={`tel:${siteConfig.phones[0].replace(/\s/g, "")}`}
+              href={toTelHref(siteConfig.phones[0])}
               className={buttonClass({ variant: "outline", size: "lg" })}
             >
               <Phone size={17} aria-hidden="true" />

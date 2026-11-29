@@ -97,9 +97,9 @@ Tiếng Đức mặc định tại `/`; tiếng Anh tại `/en`; tiếng Việt 
 | Besuch | `/besuch` | `/en/visit` | `/vi/ghe-tham` | Địa chỉ, giờ, bản đồ, form đặt bàn |
 | Über uns | `/ueber-uns` | `/en/about` | `/vi/ve-chung-toi` | Câu chuyện, nguyên liệu, giá trị |
 | Kontakt | `/kontakt` | `/en/contact` | `/vi/lien-he` | Điện thoại, email, địa chỉ |
-| Impressum | `/impressum` | `/en/imprint` | `/vi/impressum` | Pháp lý bắt buộc |
-| Datenschutz | `/datenschutz` | `/en/privacy` | `/vi/datenschutz` | Chính sách dữ liệu |
-| Allergene | `/allergene` | `/en/allergens` | `/vi/allergene` | 14 allergen, thông tin món |
+| Impressum | `/impressum` | `/en/impressum` | `/vi/impressum` | Pháp lý bắt buộc |
+| Datenschutz | `/datenschutz` | `/en/datenschutz` | `/vi/datenschutz` | Chính sách dữ liệu |
+| Allergene | `/allergene` | `/en/allergene` | `/vi/allergene` | 14 allergen, thông tin món |
 
 Bản tiếng Đức của Impressum/Datenschutz là bản pháp lý chính; EN/VI là bản dịch tham khảo. Form đặt bàn nằm ở `/besuch#reservieren`; CTA “Reservieren” trên header trỏ tới đây. Giai đoạn 2 có thể tách `/reservieren`.
 

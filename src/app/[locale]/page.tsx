@@ -1,4 +1,11 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
+
+import { Gallery } from "@/components/home/Gallery";
+import { Hero } from "@/components/home/Hero";
+import { SignatureDishes } from "@/components/home/SignatureDishes";
+import { StorySection } from "@/components/home/StorySection";
+import { UspStrip } from "@/components/home/UspStrip";
+import { VisitTeaser } from "@/components/home/VisitTeaser";
 
 export default async function HomePage({
   params,
@@ -7,17 +14,15 @@ export default async function HomePage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: "home" });
 
   return (
-    <div className="mx-auto flex min-h-[60vh] max-w-3xl flex-col justify-center px-6 py-16">
-      <p className="text-sm font-semibold tracking-[0.18em] text-accent uppercase">
-        {t("eyebrow")}
-      </p>
-      <h1 className="mt-5 text-5xl font-bold tracking-[-0.04em] text-balance">
-        {t("title")}
-      </h1>
-      <p className="mt-6 max-w-xl text-lg text-muted">{t("lede")}</p>
-    </div>
+    <>
+      <Hero />
+      <UspStrip />
+      <SignatureDishes />
+      <StorySection />
+      <Gallery />
+      <VisitTeaser />
+    </>
   );
 }

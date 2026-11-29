@@ -69,7 +69,9 @@ Workflow Wave 1:
 Artifact:
 - Local dashboard updated to reflect Wave 2; publish still blocked by auth (see above).
 
-## Wave 3 – pages – in progress
+## Wave 3 – pages – completed
 
-- Workflow `phase1-wave3-pages` launched with 5 parallel page agents (home, menu, visit/reservation, about/contact, legal/allergen) plus an independent reviewer.
-- Do not edit page-owned files until the workflow completes.
+- Workflow `phase1-wave3-pages` completed with 5 page agents + independent reviewer.
+- Tasks 8–12 done: home, menu, visit/reservation (API + Resend), about/contact, legal/allergen.
+- Reviewer verdict: pass with minor issues; all W3-01..W3-07 resolved in `docs/drafts/wave-3-resolution.md`.
+- `pnpm verify` passes; 18 test files / 109 tests; all public DE/EN/VI routes return 200 in dev.

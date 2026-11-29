@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/content";
+import { toTelHref } from "@/lib/phone";
 import type { Locale } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 
@@ -81,7 +82,7 @@ export function SiteFooter() {
             {siteConfig.phones.map((phone) => (
               <li key={phone}>
                 <a
-                  href={`tel:${phone.replace(/\s/g, "")}`}
+                  href={toTelHref(phone)}
                   className="text-muted hover:text-ink"
                 >
                   {phone}

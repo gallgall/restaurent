@@ -1,0 +1,266 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { NextIntlClientProvider } from "next-intl";
+import { describe, expect, it } from "vitest";
+
+import { mainCategories, mainMenu, sushiCategories, sushiMenu } from "@/content";
+import de from "@/messages/de.json";
+import en from "@/messages/en.json";
+
+import { MenuExplorer } from "./MenuExplorer";
+import { normalizeMenuText } from "./search";
+
+function renderMenu(locale: "de" | "en" = "de") {
+  render(
+    <NextIntlClientProvider locale={locale} messages={locale === "de" ? de : en}>
+      <MenuExplorer
+        sushiCategories={sushiCategories}
+        sushiMenu={sushiMenu}
+        kitchenCategories={mainCategories}
+        kitchenMenu={mainMenu}
+      />
+    </NextIntlClientProvider>,
+  );
+}
+
+function itemRow(name: string) {
+  return screen.getByRole("article", { name });
+}
+
+async function switchToKitchen(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(screen.getByRole("tab", { name: "Vietnamesische Küche" }));
+}
+
+describe("normalizeMenuText", () => {
+  it("strips Vietnamese diacritics and handles đ", () => {
+    expect(normalizeMenuText("Phở")).toBe("pho");
+    expect(normalizeMenuText("Bún Bò Nam Bộ")).toBe("bun bo nam bo");
+    expect(normalizeMenuText("Đặc biệt")).toBe("dac biet");
+    expect(normalizeMenuText("3S Rolls")).toBe("3s rolls");
+  });
+});
+
+describe("MenuExplorer", () => {
+  it("defaults to the Sushi tab and shows sushi categories", () => {
+    renderMenu();
+
+    expect(screen.getByRole("tab", { name: "Sushi" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    expect(
+      screen.getByRole("tab", { name: "Vietnamesische Küche" }),
+    ).toHaveAttribute("aria-selected", "false");
+
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Sushi Menüs" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Maki" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { level: 2, name: "Vorspeisen" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("switches to the Vietnamese kitchen tab", async () => {
+    const user = userEvent.setup();
+    renderMenu();
+
+    await switchToKitchen(user);
+
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Vorspeisen" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Gebratener Reis" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { level: 2, name: "Maki" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("supports arrow-key navigation between tabs", async () => {
+    const user = userEvent.setup();
+    renderMenu();
+
+    const sushiTab = screen.getByRole("tab", { name: "Sushi" });
+    sushiTab.focus();
+    await user.keyboard("{ArrowRight}");
+
+    const kitchenTab = screen.getByRole("tab", {
+      name: "Vietnamesische Küche",
+    });
+    expect(kitchenTab).toHaveAttribute("aria-selected", "true");
+    expect(kitchenTab).toHaveFocus();
+  });
+
+  it("searches dish names, normalizes diacritics, and shows the count", async () => {
+    const user = userEvent.setup();
+    renderMenu();
+    await switchToKitchen(user);
+
+    const search = screen.getByRole("searchbox", { name: "Gericht suchen" });
+    await user.type(search, "pho");
+
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Phở" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Pho Tron" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("3 Gerichte")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { level: 2, name: "Vorspeisen" }),
+    ).not.toBeInTheDocument();
+
+    await user.clear(search);
+    await user.type(search, "3S");
+
+    expect(
+      screen.getByRole("heading", { level: 3, name: "3S Salat" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 3, name: "3S Spezial-Soße" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("2 Gerichte")).toBeInTheDocument();
+  });
+
+  it("shows an empty state when the search has no matches", async () => {
+    const user = userEvent.setup();
+    renderMenu();
+
+    const search = screen.getByRole("searchbox", { name: "Gericht suchen" });
+    await user.type(search, "zzzz");
+
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Keine Gerichte gefunden.",
+    );
+  });
+
+  it("updates the price and variant-level allergens when a variant changes", async () => {
+    const user = userEvent.setup();
+    renderMenu();
+    await switchToKitchen(user);
+
+    const row = itemRow("Japan Gyoza (4 Stk.)");
+    expect(within(row).getByText("4,50 €")).toBeInTheDocument();
+    expect(
+      within(row).getByRole("link", { name: /B Erdnüsse/ }),
+    ).toBeInTheDocument();
+
+    await user.selectOptions(within(row).getByLabelText("Variante"), "B");
+
+    expect(within(row).getByText("3,90 €")).toBeInTheDocument();
+    expect(
+      within(row).getByRole("link", { name: /A Eier/ }),
+    ).toBeInTheDocument();
+    expect(
+      within(row).queryByRole("link", { name: /B Erdnüsse/ }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("shows variant-level allergen codes for Sommerrollen (item 3)", async () => {
+    const user = userEvent.setup();
+    renderMenu();
+    await switchToKitchen(user);
+
+    const row = itemRow("Sommerrollen");
+    expect(
+      within(row).getByRole("link", { name: /E Krebstiere, F Lupinen/ }),
+    ).toBeInTheDocument();
+
+    await user.selectOptions(within(row).getByLabelText("Variante"), "C");
+
+    expect(
+      within(row).getByRole("link", { name: /A Eier, E Krebstiere/ }),
+    ).toBeInTheDocument();
+  });
+
+  it("shows the confirmed 6,50 € prices for Pa5 and Pa7", () => {
+    renderMenu();
+
+    for (const name of ["Veggie Rolls", "Tori Rolls"]) {
+      const row = itemRow(name);
+      expect(within(row).getByText("6,50 €")).toBeInTheDocument();
+      expect(within(row).getByText("8 Stk.")).toBeInTheDocument();
+    }
+  });
+
+  it("shows the allergen fallback for items without any codes", async () => {
+    const user = userEvent.setup();
+    renderMenu();
+    await switchToKitchen(user);
+
+    for (const name of [
+      "Khoai Lang Chien",
+      "Sauer-Scharf-Suppe",
+      "Com Rang",
+    ]) {
+      const row = itemRow(name);
+      expect(
+        within(row).getByText("Allergene auf Anfrage"),
+      ).toBeInTheDocument();
+      expect(
+        within(row).queryByRole("link", { name: /Allergene/ }),
+      ).not.toBeInTheDocument();
+    }
+  });
+
+  it("links decoded item-level allergen codes to the localized legend", () => {
+    renderMenu();
+
+    const row = itemRow("3S Rolls");
+    const link = within(row).getByRole("link", {
+      name: /Allergene & Zusatzstoffe: A Eier, C Fisch, F Lupinen/,
+    });
+    expect(link).toHaveAttribute("href", "/allergene");
+  });
+
+  it("prefixes the allergen legend path for English", () => {
+    renderMenu("en");
+
+    const row = itemRow("3S Rolls");
+    const link = within(row).getByRole("link", {
+      name: /Allergens & additives: A Eggs, C Fish, F Lupin/,
+    });
+    expect(link).toHaveAttribute("href", "/en/allergene");
+  });
+
+  it("does not render a variant selector for single-option items", () => {
+    renderMenu();
+
+    const row = itemRow("Veggie Rolls");
+    expect(within(row).queryByRole("combobox")).not.toBeInTheDocument();
+    expect(within(row).queryByLabelText("Variante")).not.toBeInTheDocument();
+  });
+
+  it("shows Special Rolls 4/8 pcs labels and prices", async () => {
+    const user = userEvent.setup();
+    renderMenu();
+
+    const row = itemRow("3S Rolls");
+    const select = within(row).getByLabelText("Variante");
+    expect(select).toHaveValue("4pcs");
+    expect(
+      within(row).getByRole("option", { name: /4 Stk\./ }),
+    ).toHaveTextContent("6,50");
+    expect(
+      within(row).getByRole("option", { name: /8 Stk\./ }),
+    ).toHaveTextContent("7,50");
+    expect(within(row).getByText("6,50 €")).toBeInTheDocument();
+
+    await user.selectOptions(select, "8pcs");
+    expect(within(row).getByText("7,50 €")).toBeInTheDocument();
+  });
+
+  it("does not render a vegan or vegetarian filter", () => {
+    renderMenu();
+
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /vegan|vegetarisch|vegetarian/i }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("switch")).not.toBeInTheDocument();
+  });
+});
