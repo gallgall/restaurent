@@ -107,12 +107,12 @@ Owner feedback: the production UI was functionally correct but felt too formal/b
 Ported from `prototype/` while keeping content, routing, form/API and test contracts:
 
 - Full-bleed hero with gradient, oversized display headline, lime accent, status badge, daily sticker, scroll hint, and meta row.
-- Marquee ticker on home and menu, grain overlay, reveal-on-scroll motion, animated stickers; reduced-motion fallbacks.
+- Marquee ticker on home (the menu ticker was removed in D-044), grain overlay, reveal-on-scroll motion, animated stickers; reduced-motion fallbacks.
 - Editorial type scale and eyebrow furniture; lime reserve band shared by home/menu/about/contact.
 - Signature sushi cards restyled typographically (no stock photos presented as specific sushi dishes).
 - Story section with floating sticker; gallery converted to a snap-scroll rail.
 - Visit block with large address, full hours table and patterned map card.
-- Menu: sticky toolbar, search + allergen link, two-row desktop category chips, flat rows with large category headings.
+- Menu: flat editorial rows with variants and allergens; the navigation was redesigned in D-044.
 - Header logo mark, nav hover underline, mobile action bar, locale switcher in the mobile panel.
 - Inner pages (visit/about/contact/legal) use the shared page-head treatment.
 
@@ -135,4 +135,13 @@ German default follow-up (D-042): `/` now always serves German regardless of the
 - Unit test pins four images, four badges and four `Symbolbild:` alts. A new E2E test proves the images load in the production build (`naturalWidth > 0`).
 - `pnpm verify` passes (129/129 unit) and `pnpm test:e2e` passes 54/54, including six axe runs and overflow checks.
 - Real restaurant photos remain a launch blocker.
+
+### Menu redesign (D-044)
+
+- The sushi/kitchen tab switch and `MenuTabs` were removed; the menu is one continuous scroll with two uniform hero sections (Sushi, Vietnamese Kitchen).
+- Heroes use the local `signature-deluxe.jpg` and `pho.jpg`, show `Symbolbild`, and share height, padding, type and count treatment. The chef/owner's real photos remain a launch improvement.
+- The compact page head carries the new slogan “Frisch gerollt, frisch gekocht – jeden Tag.” (localized DE/EN/VI) and a text link to the allergen page; no icon-only “i”, no menu ticker.
+- The sticky toolbar sits above the sushi hero. Search collapses to a magnifier; opening it shows a neutral-outline input, live count and close button; closing clears the query, restores the flat emoji chip rail and returns focus.
+- Category chips are a single flat rail with emoji and no `Sushi`/`Kitchen` group labels. Search is global across both menus; empty sections hide, and one global empty state remains.
+- Verification: 129/129 unit, 54/54 E2E including the updated menu test, six axe runs and 390/1440 overflow checks.
 

@@ -422,39 +422,58 @@ for (const width of [390, 1440] as const) {
 }
 
 // ---------------------------------------------------------------------------
-// 3. Menu: tabs, search, variants, allergens
+// 3. Menu: two sections, uniform heroes, global search, variants, allergens
 // ---------------------------------------------------------------------------
 
-test("menu defaults to Sushi, switches to Vietnamese kitchen, and searches pho", async ({
+test("menu shows both sections, uniform heroes, and searches globally", async ({
   page,
 }) => {
   await page.goto("/speisekarte");
 
-  const sushiTab = page.getByRole("tab", { name: "Sushi", exact: true });
-  const kitchenTab = page.getByRole("tab", {
-    name: "Vietnamesische Küche",
-  });
+  await expect(page.getByRole("tab")).toHaveCount(0);
+  await expect(
+    page.getByText("Frisch gerollt, frisch gekocht – jeden Tag."),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Allergene & Zusatzstoffe", exact: true }),
+  ).toBeVisible();
 
-  await expect(sushiTab).toHaveAttribute("aria-selected", "true");
-  await expect(kitchenTab).toHaveAttribute("aria-selected", "false");
-  await expect(page.locator("#menu-panel-sushi")).toBeVisible();
-  await expect(page.locator("#menu-panel-kitchen")).toBeHidden();
-  await expect(page.locator("#cat-maki-title")).toHaveText("Maki");
-
-  await kitchenTab.click();
-  await expect(kitchenTab).toHaveAttribute("aria-selected", "true");
-  await expect(sushiTab).toHaveAttribute("aria-selected", "false");
-  await expect(page.locator("#menu-panel-kitchen")).toBeVisible();
-  await expect(page.locator("#menu-panel-sushi")).toBeHidden();
+  await expect(page.locator("#cat-sushi-menus-title")).toHaveText(
+    "Sushi Menüs",
+  );
   await expect(page.locator("#cat-vorspeisen-title")).toHaveText("Vorspeisen");
+  await expect(page.locator("#cat-maki-title")).toBeVisible();
+  await expect(page.locator("#cat-gebratener-reis-title")).toBeVisible();
 
+  const heroes = page.locator('img[alt^="Symbolbild"]');
+  await expect(heroes).toHaveCount(2);
+  for (let index = 0; index < 2; index += 1) {
+    await heroes.nth(index).scrollIntoViewIfNeeded();
+    await expect
+      .poll(async () =>
+        heroes
+          .nth(index)
+          .evaluate((image) => (image as HTMLImageElement).naturalWidth),
+      )
+      .toBeGreaterThan(0);
+  }
+
+  await page.getByRole("button", { name: "Gericht suchen" }).click();
   await page.locator("#menu-search").fill("pho");
 
   await expect(page.locator("p[aria-live='polite']")).toHaveText("3 Gerichte");
   await expect(page.locator("#menu-item-77-name")).toHaveText("Phở");
   await expect(page.locator("#menu-item-79-name")).toHaveText("Pho Tron");
   await expect(page.locator("#menu-item-83-name")).toHaveText("Pho Xao");
+  await expect(page.locator("#cat-maki-title")).toHaveCount(0);
+  await expect(page.locator("#cat-nudelsuppen-title")).toHaveText(
+    "Nudelsuppen",
+  );
   await expect(page.locator("#menu-item-3-name")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Suche schließen" }).click();
+  await expect(page.locator("#menu-search")).toHaveCount(0);
+  await expect(page.locator("#cat-maki-title")).toBeVisible();
 });
 
 test("Pa5/Pa7 are 6,50 € and Special Rolls switch between 4/8 pieces", async ({
@@ -492,7 +511,6 @@ test("allergen fallback for item 6 and selected-variant allergens for item 3", a
   page,
 }) => {
   await page.goto("/speisekarte");
-  await page.getByRole("tab", { name: "Vietnamesische Küche" }).click();
 
   const item6 = page.locator('article[aria-labelledby="menu-item-6-name"]');
   await expect(item6).toContainText("Allergene auf Anfrage");
