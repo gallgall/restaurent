@@ -1,4 +1,5 @@
 import { Phone } from "lucide-react";
+import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -17,12 +18,22 @@ import {
 import type { Locale } from "@/content/types";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
+import { buildPageMetadata, resolveSeoLocale } from "@/lib/seo";
 
 const copy: Record<Locale, { eyebrow: string }> = {
   de: { eyebrow: "Sushi zuerst" },
   en: { eyebrow: "Sushi first" },
   vi: { eyebrow: "Sushi là chính" },
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return buildPageMetadata("menu", resolveSeoLocale(locale));
+}
 
 export default async function MenuPage({
   params,

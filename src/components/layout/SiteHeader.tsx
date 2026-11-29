@@ -23,7 +23,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-bg/95 backdrop-blur">
       <Container className="flex h-[78px] items-center justify-between gap-3">
-        <Link href="/" className="min-w-0 leading-none" aria-label="3S Sushi – Startseite">
+        <Link href="/" className="min-w-0 leading-none">
           <span className="block font-display text-[21px] font-bold tracking-[-0.03em]">
             3S Sushi
           </span>

@@ -1,4 +1,5 @@
 import { ArrowUpRight, Clock, Phone } from "lucide-react";
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Container } from "@/components/ui/Container";
@@ -13,6 +14,16 @@ import { visitCopy } from "@/components/visit/copy";
 import { siteConfig } from "@/content/site";
 import type { Locale } from "@/content/types";
 import { getPathname } from "@/i18n/navigation";
+import { buildPageMetadata, resolveSeoLocale } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return buildPageMetadata("visit", resolveSeoLocale(locale));
+}
 
 export default async function VisitPage({
   params,

@@ -9,10 +9,12 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ThemeScript } from "@/components/layout/ThemeScript";
 import { routing } from "@/i18n/routing";
 import { bodyFont, displayFont } from "@/lib/fonts";
+import { getSiteUrl } from "@/lib/seo";
 
 import "../globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: "3S Sushi Leipzig",
   description: "Sushi & vietnamesische Küche in Leipzig-Neulindenau.",
 };

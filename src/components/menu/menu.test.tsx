@@ -212,7 +212,7 @@ describe("MenuExplorer", () => {
 
     const row = itemRow("3S Rolls");
     const link = within(row).getByRole("link", {
-      name: /Allergene & Zusatzstoffe: A Eier, C Fisch, F Lupinen/,
+      name: /Allergene & Zusatzstoffe:.*A Eier, C Fisch, F Lupinen/,
     });
     expect(link).toHaveAttribute("href", "/allergene");
   });
@@ -222,7 +222,7 @@ describe("MenuExplorer", () => {
 
     const row = itemRow("3S Rolls");
     const link = within(row).getByRole("link", {
-      name: /Allergens & additives: A Eggs, C Fish, F Lupin/,
+      name: /Allergens & additives:.*A Eggs, C Fish, F Lupin/,
     });
     expect(link).toHaveAttribute("href", "/en/allergene");
   });

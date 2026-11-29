@@ -3,19 +3,21 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { AllergenPage } from "@/components/legal/AllergenPage";
 import { allergenCopy, resolveLocale } from "@/components/legal/copy";
+import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
-  const copy = allergenCopy[resolveLocale(locale)];
+  const { locale: rawLocale } = await params;
+  const locale = resolveLocale(rawLocale);
+  const copy = allergenCopy[locale];
 
-  return {
+  return buildPageMetadata("allergene", locale, {
     title: copy.metaTitle,
     description: copy.metaDescription,
-  };
+  });
 }
 
 export default async function AllergeneRoute({

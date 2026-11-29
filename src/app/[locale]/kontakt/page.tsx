@@ -1,9 +1,20 @@
+import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { ContactContent, type ContactLabels } from "@/components/contact/ContactContent";
 import { routing } from "@/i18n/routing";
+import { buildPageMetadata, resolveSeoLocale } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return buildPageMetadata("contact", resolveSeoLocale(locale));
+}
 
 export default async function ContactPage({
   params,

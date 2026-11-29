@@ -49,11 +49,9 @@ export function AllergenCodes({
       <a
         href={legendHref}
         title={t("allergens")}
-        aria-label={`${t("allergens")}: ${decoded
-          .map(({ code, label }) => `${code} ${label}`)
-          .join(", ")}`}
         className="inline-flex flex-wrap items-center gap-1 rounded-full"
       >
+        <span className="sr-only">{t("allergens")}: </span>
         {decoded.map(({ code, label }) => (
           <abbr
             key={code}
@@ -63,6 +61,12 @@ export function AllergenCodes({
             {code}
           </abbr>
         ))}
+        <span className="sr-only">
+          {" – "}
+          {decoded
+            .map(({ code, label }) => `${code} ${label}`)
+            .join(", ")}
+        </span>
       </a>
     </p>
   );

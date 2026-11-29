@@ -3,19 +3,21 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { PrivacyPage } from "@/components/legal/PrivacyPage";
 import { privacyCopy, resolveLocale } from "@/components/legal/copy";
+import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
-  const copy = privacyCopy[resolveLocale(locale)];
+  const { locale: rawLocale } = await params;
+  const locale = resolveLocale(rawLocale);
+  const copy = privacyCopy[locale];
 
-  return {
+  return buildPageMetadata("datenschutz", locale, {
     title: copy.metaTitle,
     description: copy.metaDescription,
-  };
+  });
 }
 
 export default async function DatenschutzRoute({

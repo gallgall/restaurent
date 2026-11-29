@@ -3,19 +3,21 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { ImprintPage } from "@/components/legal/ImprintPage";
 import { imprintCopy, resolveLocale } from "@/components/legal/copy";
+import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
-  const copy = imprintCopy[resolveLocale(locale)];
+  const { locale: rawLocale } = await params;
+  const locale = resolveLocale(rawLocale);
+  const copy = imprintCopy[locale];
 
-  return {
+  return buildPageMetadata("impressum", locale, {
     title: copy.metaTitle,
     description: copy.metaDescription,
-  };
+  });
 }
 
 export default async function ImpressumRoute({
