@@ -110,6 +110,8 @@ export function MobileNav() {
                 ))}
               </nav>
 
+              <LocaleSwitcher className="mt-6" />
+
               <div className="mt-auto grid gap-3 pt-8">
                 <Link
                   href={{ pathname: "/besuch", hash: "reservieren" }}
@@ -130,7 +132,6 @@ export function MobileNav() {
                   <br />
                   {siteConfig.address.postalCode} {siteConfig.address.city}
                 </p>
-                <LocaleSwitcher className="pt-2" />
               </div>
             </div>,
             document.body,

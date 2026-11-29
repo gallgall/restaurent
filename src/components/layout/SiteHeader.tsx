@@ -2,6 +2,7 @@ import { Phone } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
+import { MobileLocaleMenu } from "@/components/layout/MobileLocaleMenu";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { buttonClass } from "@/components/ui/Button";
@@ -60,7 +61,7 @@ export function SiteHeader() {
             <span className="block font-display text-[1.35rem] font-semibold tracking-[-0.04em]">
               3S Sushi
             </span>
-            <span className="mt-1 block text-[0.53rem] font-medium tracking-[0.16em] text-muted uppercase">
+            <span className="mt-1 hidden text-[0.53rem] font-medium tracking-[0.16em] text-muted uppercase min-[380px]:block">
               Leipzig · Neulindenau
             </span>
           </span>
@@ -89,6 +90,7 @@ export function SiteHeader() {
             <Phone size={15} aria-hidden="true" className="text-accent" />
             {siteConfig.phones[0]}
           </a>
+          <MobileLocaleMenu />
           <LocaleSwitcher className="hidden sm:flex" />
           <ThemeToggle />
           <Link
