@@ -281,7 +281,7 @@
       </div>
     </div>
     <div class="topbar-meta">
-      <strong>Cập nhật 30.11.2026 · 06:45</strong><br>
+      <strong>Cập nhật 30.11.2026 · 07:05</strong><br>
       Branch <code>feat/phase-1-production</code>
     </div>
   </header>
@@ -291,7 +291,7 @@
       <div class="eyebrow">Production progress</div>
       <h1 id="page-title">Owner preview CI/CD sẵn sàng.</h1>
       <p class="lede">
-        Code và QA đã xong: 129 unit + 56 E2E trên standalone build, axe pass, SEO DE/EN/VI. Workflow GitHub Actions giờ build và deploy preview lên droplet mỗi lần push <code>main</code>, dùng GitHub Secrets, basic auth + noindex và Resend test. Public launch vẫn chờ dữ liệu pháp lý/domain/ảnh/VI/allergen.
+        Code và QA đã xong: 129 unit + 56 E2E trên standalone build, axe pass, SEO DE/EN/VI. Workflow GitHub Actions build và deploy preview lên droplet mỗi lần push <code>main</code>, dùng GitHub Secrets và Resend test; preview chạy tại <code>http://&lt;IP&gt;</code>. Public launch vẫn chờ dữ liệu pháp lý/domain/ảnh/VI/allergen.
       </p>
       <div class="status-pill"><span class="dot"></span> Owner preview CI/CD · 129 unit + 56 E2E · chờ GitHub Secrets · chưa public launch</div>
     </div>
@@ -369,7 +369,7 @@
           <tr><td class="task-id">12</td><td class="task-name">Legal & Allergen pages</td><td><span class="chip done">Done</span></td><td>Impressum/Datenschutz placeholders</td></tr>
           <tr><td class="task-id">13</td><td class="task-name">SEO, schema, sitemap</td><td><span class="chip done">Done</span></td><td>hreflang de/en/vi · JSON-LD · sitemap 24 URL · OG</td></tr>
           <tr><td class="task-id">14</td><td class="task-name">E2E, axe, CI</td><td><span class="chip done">Done</span></td><td>56 tests · 6 axe runs · standalone server · CI</td></tr>
-          <tr><td class="task-id">15</td><td class="task-name">Preview, QA, artifact</td><td><span class="chip pending">CI/CD ready</span></td><td>Preview workflow + basic auth/noindex · chờ GitHub Secrets</td></tr>
+          <tr><td class="task-id">15</td><td class="task-name">Preview, QA, artifact</td><td><span class="chip pending">CI/CD ready</span></td><td>Preview workflow HTTP/IP · chờ GitHub Secrets</td></tr>
         </tbody>
       </table>
     </div>
@@ -396,7 +396,7 @@
           <li><span class="mark done">✓</span><span>Signature Sushi dùng 4 ảnh sushi stock có nhãn “Symbolbild” + credit; thay ảnh thật trước launch <small>D-043</small></span></li>
           <li><span class="mark done">✓</span><span>Menu một trang hai section, bỏ switch; search thu gọn bằng kính lúp, chip flat list có emoji, hai hero đồng nhất <small>D-044</small></span></li>
           <li><span class="mark done">✓</span><span>Launch gate + deploy package: check env/legal/hours, Caddy/systemd/runbook <small>D-045</small></span></li>
-          <li><span class="mark done">✓</span><span>Owner preview CI/CD: push main → GitHub Actions build/deploy, GitHub Secrets, basic auth + noindex, Resend test <small>D-046</small></span></li>
+          <li><span class="mark done">✓</span><span>Owner preview CI/CD: push main → GitHub Actions build/deploy, GitHub Secrets, HTTP/IP, Resend test <small>D-046, D-047</small></span></li>
           <li><span class="mark done">✓</span><span>Deploy: set NEXT_PUBLIC_SITE_URL thật; Cloudflare Web Analytics cookieless khi deploy <small>D-039, D-040</small></span></li>
         </ul>
       </div>
@@ -404,7 +404,7 @@
         <h3>Chờ chủ quán</h3>
         <ul class="list">
           <li><span class="mark blocked">!</span><span>Domain + email doanh nghiệp · Impressum/Datenschutz thật <small>Chặn launch, không chặn build</small></span></li>
-          <li><span class="mark blocked">!</span><span>GitHub Secrets cho preview: DEPLOY_HOST/USER/SSH_KEY, PREVIEW_URL, basic auth, Resend test <small>docs/preview-cicd.md</small></span></li>
+          <li><span class="mark blocked">!</span><span>GitHub Secrets cho preview: DEPLOY_HOST/USER/SSH_KEY + Resend test <small>docs/preview-cicd.md</small></span></li>
           <li><span class="mark open">·</span><span>Xác nhận H/I (Schalenfrüchte) + sulfite (12) và các món thiếu mã allergen <small>Allergen page</small></span></li>
           <li><span class="mark open">·</span><span>Review bản dịch VI · ảnh thật/logo · giờ chính xác · takeaway/delivery <small>Content TODO</small></span></li>
           <li><span class="mark open">·</span><span>Google Business Profile sau website + email <small>D-016</small></span></li>

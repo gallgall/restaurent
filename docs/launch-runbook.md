@@ -2,7 +2,7 @@
 
 Cập nhật 2026-11-30. Trạng thái: **code và QA sẵn sàng; public launch đang bị chặn bởi dữ liệu chủ quán và access deploy**, không phải bởi code.
 
-> **Owner preview CI/CD:** `.github/workflows/deploy.yml` hiện deploy preview tự động khi push `main`, có basic auth + noindex. Secrets và cách chạy: [`docs/preview-cicd.md`](preview-cicd.md). Các mục production dưới đây (domain thật, Cloudflare, launch gate) vẫn chưa chạy.
+> **Owner preview CI/CD:** `.github/workflows/deploy.yml` hiện deploy preview tự động khi push `main`, chạy trực tiếp tại `http://<DEPLOY_HOST>` (HTTP, không auth/noindex). Secrets và cách chạy: [`docs/preview-cicd.md`](preview-cicd.md). Các mục production dưới đây (domain thật, Cloudflare, launch gate) vẫn chưa chạy.
 
 ## 1. Launch gate
 
@@ -181,9 +181,8 @@ Nếu lỗi do env/Resend, sửa `/etc/3s-sushi.env` rồi restart; không cần
 Khi chủ quán muốn xem bản hiện tại trước khi có đủ mục 2:
 
 - Workflow `.github/workflows/deploy.yml` tự deploy khi push `main`; hướng dẫn secret: [`docs/preview-cicd.md`](preview-cicd.md).
-- Dùng `deploy/Caddyfile.preview`: basic auth + `X-Robots-Tag: noindex`; workflow tự cài Caddy/Node và cấu hình.
-- Domain preview có thể dùng `https://<droplet-ip>.sslip.io` để có HTTPS mà chưa cần domain thật; Caddy vẫn cấp certificate bình thường.
-- Build với `NEXT_PUBLIC_SITE_URL=https://<droplet-ip>.sslip.io`; **không** dùng URL này cho launch thật, sau này phải rebuild với domain thật.
+- Preview chạy trực tiếp tại `http://<DEPLOY_HOST>` bằng IP; không basic auth, không noindex, không ACME/TLS.
+- Không dùng URL preview cho launch thật; sau này rebuild với domain thật và Caddyfile production.
 - Legal/giờ/allergen vẫn là placeholder và chỉ owner xem; không gửi link preview ra ngoài.
 - Resend dùng key test và hộp thư test; kiểm tra form gửi thật một lần.
 - Preview này không phải public launch và không được ghi vào Search Console/GBP.

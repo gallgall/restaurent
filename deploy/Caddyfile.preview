@@ -1,21 +1,14 @@
 {
-  email {$ACME_EMAIL}
   admin off
 }
 
-# Owner-review preview. Replace the production Caddyfile with this one, keep
-# the same droplet and systemd service, and use a preview-only domain such as
-# <droplet-ip>.sslip.io. Basic auth keeps placeholder legal content private and
-# X-Robots-Tag prevents indexing.
-{$PREVIEW_DOMAIN} {
+# Owner-review preview over the droplet IP, HTTP only. No authentication and
+# no TLS: this is not a public launch and must not be used as the production
+# configuration.
+http://{$PREVIEW_DOMAIN} {
   encode zstd gzip
 
-  basic_auth {
-    {$PREVIEW_USER} {$PREVIEW_PASSWORD_HASH}
-  }
-
   header {
-    X-Robots-Tag "noindex, nofollow, noarchive"
     X-Content-Type-Options "nosniff"
     Referrer-Policy "strict-origin-when-cross-origin"
     X-Frame-Options "SAMEORIGIN"
