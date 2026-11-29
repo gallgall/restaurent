@@ -33,10 +33,9 @@
   },
   "menu": {
     "title": "Sushi-Karte & Speisekarte",
-    "intro": "Sushi zuerst, vietnamesische Küche direkt daneben.",
-    "tabSushi": "Sushi",
-    "tabKitchen": "Vietnamesische Küche",
+    "intro": "Frisch gerollt, frisch gekocht – jeden Tag.",
     "search": "Gericht suchen",
+    "closeSearch": "Suche schließen",
     "noResults": "Keine Gerichte gefunden.",
     "allergens": "Allergene & Zusatzstoffe",
     "onRequest": "Allergene auf Anfrage",

@@ -33,10 +33,9 @@
   },
   "menu": {
     "title": "Thực đơn sushi & món ăn",
-    "intro": "Sushi là chính, món Việt ngay bên cạnh.",
-    "tabSushi": "Sushi",
-    "tabKitchen": "Món Việt",
+    "intro": "Cuộn tươi, nấu mới – mỗi ngày.",
     "search": "Tìm món",
+    "closeSearch": "Đóng tìm kiếm",
     "noResults": "Không tìm thấy món.",
     "allergens": "Allergen & phụ gia",
     "onRequest": "Allergen hỏi nhân viên",

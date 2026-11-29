@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it } from "vitest";
@@ -7,6 +7,7 @@ import { mainCategories, mainMenu, sushiCategories, sushiMenu } from "@/content"
 import de from "@/messages/de.json";
 import en from "@/messages/en.json";
 
+import { categoryEmojis, menuSectionsCopy } from "./copy";
 import { MenuExplorer } from "./MenuExplorer";
 import { normalizeMenuText } from "./search";
 
@@ -27,8 +28,9 @@ function itemRow(name: string) {
   return screen.getByRole("article", { name });
 }
 
-async function switchToKitchen(user: ReturnType<typeof userEvent.setup>) {
-  await user.click(screen.getByRole("tab", { name: "Vietnamesische Küche" }));
+async function openSearch(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(screen.getByRole("button", { name: "Gericht suchen" }));
+  return screen.getByRole("searchbox", { name: "Gericht suchen" });
 }
 
 describe("normalizeMenuText", () => {
@@ -41,17 +43,10 @@ describe("normalizeMenuText", () => {
 });
 
 describe("MenuExplorer", () => {
-  it("defaults to the Sushi tab and shows sushi categories", () => {
+  it("shows both menu sections without a cuisine switch", () => {
     renderMenu();
 
-    expect(screen.getByRole("tab", { name: "Sushi" })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
-    expect(
-      screen.getByRole("tab", { name: "Vietnamesische Küche" }),
-    ).toHaveAttribute("aria-selected", "false");
-
+    expect(screen.queryByRole("tab")).not.toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 2, name: "Sushi Menüs" }),
     ).toBeInTheDocument();
@@ -59,48 +54,66 @@ describe("MenuExplorer", () => {
       screen.getByRole("heading", { level: 2, name: "Maki" }),
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("heading", { level: 2, name: "Vorspeisen" }),
-    ).not.toBeInTheDocument();
-  });
-
-  it("switches to the Vietnamese kitchen tab", async () => {
-    const user = userEvent.setup();
-    renderMenu();
-
-    await switchToKitchen(user);
-
-    expect(
       screen.getByRole("heading", { level: 2, name: "Vorspeisen" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 2, name: "Gebratener Reis" }),
     ).toBeInTheDocument();
-    expect(
-      screen.queryByRole("heading", { level: 2, name: "Maki" }),
-    ).not.toBeInTheDocument();
+    expect(screen.getByText("115 Gerichte")).toBeInTheDocument();
+    expect(screen.getByText("49 Gerichte")).toBeInTheDocument();
+
+    const images = screen.getAllByRole("img");
+    expect(images).toHaveLength(2);
+    for (const image of images) {
+      expect(image.getAttribute("alt")).toMatch(/^Symbolbild:/);
+    }
   });
 
-  it("supports arrow-key navigation between tabs", async () => {
+  it("opens and closes the collapsed search and restores the full menu", async () => {
     const user = userEvent.setup();
     renderMenu();
 
-    const sushiTab = screen.getByRole("tab", { name: "Sushi" });
-    sushiTab.focus();
-    await user.keyboard("{ArrowRight}");
+    expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+    const trigger = screen.getByRole("button", { name: "Gericht suchen" });
+    await user.click(trigger);
 
-    const kitchenTab = screen.getByRole("tab", {
-      name: "Vietnamesische Küche",
+    const search = screen.getByRole("searchbox", {
+      name: "Gericht suchen",
     });
-    expect(kitchenTab).toHaveAttribute("aria-selected", "true");
-    expect(kitchenTab).toHaveFocus();
+    expect(search).toHaveFocus();
+    expect(screen.getByText("164 Gerichte")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Suche schließen" }));
+    expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Gericht suchen" }),
+      ).toHaveFocus(),
+    );
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Maki" }),
+    ).toBeInTheDocument();
   });
 
-  it("searches dish names, normalizes diacritics, and shows the count", async () => {
+  it("maps every category to an emoji and localizes both heroes", () => {
+    for (const category of [...sushiCategories, ...mainCategories]) {
+      expect(categoryEmojis[category.id]).toBeTruthy();
+    }
+
+    for (const sectionCopy of Object.values(menuSectionsCopy)) {
+      for (const section of [sectionCopy.sushi, sectionCopy.kitchen]) {
+        expect(section.imageAlt.startsWith(`${section.symbol}:`)).toBe(true);
+        expect(section.title.length).toBeGreaterThan(0);
+        expect(section.count(2)).toContain("2");
+      }
+    }
+  });
+
+  it("searches dish names globally, normalizes diacritics, and shows the count", async () => {
     const user = userEvent.setup();
     renderMenu();
-    await switchToKitchen(user);
+    const search = await openSearch(user);
 
-    const search = screen.getByRole("searchbox", { name: "Gericht suchen" });
     await user.type(search, "pho");
 
     expect(
@@ -111,26 +124,31 @@ describe("MenuExplorer", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("3 Gerichte")).toBeInTheDocument();
     expect(
-      screen.queryByRole("heading", { level: 2, name: "Vorspeisen" }),
+      screen.queryByRole("heading", { level: 2, name: "Maki" }),
     ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Nudelsuppen" }),
+    ).toBeInTheDocument();
 
     await user.clear(search);
     await user.type(search, "3S");
 
+    expect(
+      screen.getByRole("heading", { level: 3, name: "3S Rolls" }),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 3, name: "3S Salat" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 3, name: "3S Spezial-Soße" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("2 Gerichte")).toBeInTheDocument();
+    expect(screen.getByText("5 Gerichte")).toBeInTheDocument();
   });
 
-  it("shows an empty state when the search has no matches", async () => {
+  it("shows one empty state when the search has no matches", async () => {
     const user = userEvent.setup();
     renderMenu();
-
-    const search = screen.getByRole("searchbox", { name: "Gericht suchen" });
+    const search = await openSearch(user);
     await user.type(search, "zzzz");
 
     expect(screen.getByRole("status")).toHaveTextContent(
@@ -141,8 +159,6 @@ describe("MenuExplorer", () => {
   it("updates the price and variant-level allergens when a variant changes", async () => {
     const user = userEvent.setup();
     renderMenu();
-    await switchToKitchen(user);
-
     const row = itemRow("Japan Gyoza (4 Stk.)");
     expect(within(row).getByText("4,50 €")).toBeInTheDocument();
     expect(
@@ -163,8 +179,6 @@ describe("MenuExplorer", () => {
   it("shows variant-level allergen codes for Sommerrollen (item 3)", async () => {
     const user = userEvent.setup();
     renderMenu();
-    await switchToKitchen(user);
-
     const row = itemRow("Sommerrollen");
     expect(
       within(row).getByRole("link", { name: /E Krebstiere, F Lupinen/ }),
@@ -187,11 +201,8 @@ describe("MenuExplorer", () => {
     }
   });
 
-  it("shows the allergen fallback for items without any codes", async () => {
-    const user = userEvent.setup();
+  it("shows the allergen fallback for items without any codes", () => {
     renderMenu();
-    await switchToKitchen(user);
-
     for (const name of [
       "Khoai Lang Chien",
       "Sauer-Scharf-Suppe",

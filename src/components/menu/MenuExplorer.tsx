@@ -1,118 +1,172 @@
 "use client";
 
 import { useLocale } from "next-intl";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { Container } from "@/components/ui/Container";
 import type { Locale, MenuCategory, MenuItem } from "@/content/types";
 
+import { menuSectionsCopy } from "./copy";
 import { MenuCategoryNav } from "./MenuCategoryNav";
+import { MenuEmpty } from "./MenuEmpty";
+import { MenuHero } from "./MenuHero";
 import { MenuList } from "./MenuList";
 import { MenuSearch } from "./MenuSearch";
-import { MenuTabs, type MenuTab } from "./MenuTabs";
 import { filterMenuItemsByName } from "./search";
 
+function categoriesWithMatches(
+  categories: MenuCategory[],
+  items: MenuItem[],
+) {
+  const categoryIds = new Set(items.map((item) => item.categoryId));
+  return categories.filter((category) => categoryIds.has(category.id));
+}
+
 /**
- * Client-side menu explorer: sushi-first tabs, category chips, dish-name search
- * with a live count, and variant-aware rows. The content arrays are passed from
- * the server page so the source of truth stays in `src/content`.
+ * Continuous menu explorer: one global search, a flat emoji category rail and
+ * two sections (Sushi, Vietnamese Kitchen), each with its own hero. Content
+ * arrays come from the server page so `src/content` stays the source of truth.
  */
 export function MenuExplorer({
   sushiCategories,
   sushiMenu,
   kitchenCategories,
   kitchenMenu,
-  allergensLink,
 }: {
   sushiCategories: MenuCategory[];
   sushiMenu: MenuItem[];
   kitchenCategories: MenuCategory[];
   kitchenMenu: MenuItem[];
-  allergensLink?: ReactNode;
 }) {
   const locale = useLocale() as Locale;
-  const [tab, setTab] = useState<MenuTab>("sushi");
+  const copy = menuSectionsCopy[locale];
   const [query, setQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
   const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null);
+  const searchTriggerRef = useRef<HTMLButtonElement>(null);
+  const focusTriggerOnClose = useRef(false);
 
-  const activeCategories =
-    tab === "sushi" ? sushiCategories : kitchenCategories;
-  const activeItems = tab === "sushi" ? sushiMenu : kitchenMenu;
-
-  const visibleItems = useMemo(
-    () => filterMenuItemsByName(activeItems, query, locale),
-    [activeItems, locale, query],
+  const visibleSushiItems = useMemo(
+    () => filterMenuItemsByName(sushiMenu, query, locale),
+    [sushiMenu, locale, query],
+  );
+  const visibleKitchenItems = useMemo(
+    () => filterMenuItemsByName(kitchenMenu, query, locale),
+    [kitchenMenu, locale, query],
+  );
+  const visibleSushiCategories = useMemo(
+    () => categoriesWithMatches(sushiCategories, visibleSushiItems),
+    [sushiCategories, visibleSushiItems],
+  );
+  const visibleKitchenCategories = useMemo(
+    () => categoriesWithMatches(kitchenCategories, visibleKitchenItems),
+    [kitchenCategories, visibleKitchenItems],
   );
 
-  const visibleCategories = useMemo(() => {
-    const categoryIdsWithMatches = new Set(
-      visibleItems.map((item) => item.categoryId),
-    );
+  const allVisibleCategories = [
+    ...visibleSushiCategories,
+    ...visibleKitchenCategories,
+  ];
+  const totalVisible = visibleSushiItems.length + visibleKitchenItems.length;
+  const hasResults = totalVisible > 0;
 
-    return activeCategories.filter((category) =>
-      categoryIdsWithMatches.has(category.id),
-    );
-  }, [activeCategories, visibleItems]);
-
-  const activeId = visibleCategories.some(
+  const activeId = allVisibleCategories.some(
     (category) => category.id === activeCategoryId,
   )
     ? activeCategoryId
-    : (visibleCategories[0]?.id ?? null);
+    : (allVisibleCategories[0]?.id ?? null);
 
-  function changeTab(nextTab: MenuTab) {
-    setTab(nextTab);
+  function closeSearch() {
+    focusTriggerOnClose.current = true;
+    setSearchOpen(false);
+    setQuery("");
     setActiveCategoryId(null);
   }
 
-  function changeQuery(nextQuery: string) {
-    setQuery(nextQuery);
-  }
+  useEffect(() => {
+    if (searchOpen || !focusTriggerOnClose.current) return;
+
+    focusTriggerOnClose.current = false;
+    const timer = window.setTimeout(
+      () => searchTriggerRef.current?.focus(),
+      0,
+    );
+    return () => window.clearTimeout(timer);
+  }, [searchOpen]);
 
   return (
     <div>
       <div className="sticky top-[78px] z-30 border-b border-line bg-bg/95 backdrop-blur">
-        <Container className="py-3">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <MenuTabs value={tab} onChange={changeTab} />
-            <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:justify-between lg:w-auto lg:flex-1 lg:justify-end lg:gap-6">
-              <div className="w-full sm:max-w-sm">
-                <MenuSearch
-                  value={query}
-                  onChange={changeQuery}
-                  count={visibleItems.length}
-                />
-              </div>
-              {allergensLink ? (
-                <div className="shrink-0">{allergensLink}</div>
-              ) : null}
+        <Container className="py-2">
+          {searchOpen ? (
+            <MenuSearch
+              open
+              onOpen={() => setSearchOpen(true)}
+              onClose={closeSearch}
+              value={query}
+              onChange={setQuery}
+              count={totalVisible}
+              triggerRef={searchTriggerRef}
+            />
+          ) : (
+            <div className="flex items-center gap-2">
+              <MenuSearch
+                open={false}
+                onOpen={() => setSearchOpen(true)}
+                onClose={closeSearch}
+                value={query}
+                onChange={setQuery}
+                count={totalVisible}
+                triggerRef={searchTriggerRef}
+              />
+              <MenuCategoryNav
+                categories={allVisibleCategories}
+                activeId={activeId}
+                onSelect={setActiveCategoryId}
+              />
             </div>
-          </div>
-
-          <MenuCategoryNav
-            categories={visibleCategories}
-            activeId={activeId}
-            onSelect={setActiveCategoryId}
-          />
+          )}
         </Container>
       </div>
 
-      <Container className="py-10 sm:py-12">
-        {(["sushi", "kitchen"] as const).map((panelTab) => (
-          <div
-            key={panelTab}
-            role="tabpanel"
-            id={`menu-panel-${panelTab}`}
-            aria-labelledby={`menu-tab-${panelTab}`}
-            tabIndex={0}
-            hidden={tab !== panelTab}
-          >
-            {tab === panelTab ? (
-              <MenuList categories={visibleCategories} items={visibleItems} />
-            ) : null}
-          </div>
-        ))}
-      </Container>
+      {visibleSushiItems.length > 0 ? (
+        <>
+          <MenuHero
+            id="menu-sushi"
+            copy={copy.sushi}
+            count={sushiMenu.length}
+            priority
+          />
+          <Container className="py-8 sm:py-10">
+            <MenuList
+              categories={visibleSushiCategories}
+              items={visibleSushiItems}
+            />
+          </Container>
+        </>
+      ) : null}
+
+      {visibleKitchenItems.length > 0 ? (
+        <>
+          <MenuHero
+            id="menu-kitchen"
+            copy={copy.kitchen}
+            count={kitchenMenu.length}
+          />
+          <Container className="py-8 sm:py-10">
+            <MenuList
+              categories={visibleKitchenCategories}
+              items={visibleKitchenItems}
+            />
+          </Container>
+        </>
+      ) : null}
+
+      {!hasResults ? (
+        <Container className="py-8">
+          <MenuEmpty />
+        </Container>
+      ) : null}
     </div>
   );
 }

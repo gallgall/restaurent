@@ -33,10 +33,9 @@
   },
   "menu": {
     "title": "Sushi & Food Menu",
-    "intro": "Sushi first, Vietnamese kitchen right beside it.",
-    "tabSushi": "Sushi",
-    "tabKitchen": "Vietnamese kitchen",
+    "intro": "Freshly rolled, freshly cooked — every day.",
     "search": "Search dishes",
+    "closeSearch": "Close search",
     "noResults": "No dishes found.",
     "allergens": "Allergens & additives",
     "onRequest": "Allergens on request",

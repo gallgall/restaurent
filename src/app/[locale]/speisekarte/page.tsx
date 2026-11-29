@@ -3,11 +3,8 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
-import { Ticker } from "@/components/home/Ticker";
-import { homeCopy } from "@/components/home/copy";
 import { MenuExplorer } from "@/components/menu/MenuExplorer";
 import { Container } from "@/components/ui/Container";
-import { PageHead } from "@/components/ui/PageHead";
 import { ReserveBand } from "@/components/ui/ReserveBand";
 import {
   mainCategories,
@@ -53,27 +50,29 @@ export default async function MenuPage({
 
   return (
     <>
-      <PageHead
-        eyebrow={copy[currentLocale].eyebrow}
-        title={t("title")}
-        lede={t("intro")}
-      />
-
-      <Ticker items={homeCopy[currentLocale].ticker} />
+      <section className="border-b border-line">
+        <Container className="py-8 sm:py-10">
+          <p className="eyebrow">{copy[currentLocale].eyebrow}</p>
+          <h1 className="mt-3 max-w-4xl font-display text-[clamp(2.2rem,5vw,3.8rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-ink">
+            {t("title")}
+          </h1>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted sm:text-base">
+            {t("intro")}
+          </p>
+          <Link
+            href="/allergene"
+            className="mt-3 inline-flex text-xs font-semibold text-muted underline decoration-line underline-offset-4 transition-colors hover:text-accent"
+          >
+            {t("allergens")}
+          </Link>
+        </Container>
+      </section>
 
       <MenuExplorer
         sushiCategories={sushiCategories}
         sushiMenu={sushiMenu}
         kitchenCategories={mainCategories}
         kitchenMenu={mainMenu}
-        allergensLink={
-          <Link
-            href="/allergene"
-            className="text-xs font-semibold text-muted underline decoration-line underline-offset-4 transition-colors hover:text-accent"
-          >
-            {t("allergens")}
-          </Link>
-        }
       />
 
       <div className="border-t border-line">

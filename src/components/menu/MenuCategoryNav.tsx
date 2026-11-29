@@ -1,10 +1,11 @@
 "use client";
 
 import { useLocale } from "next-intl";
-import { Fragment } from "react";
 
 import type { Locale, MenuCategory } from "@/content/types";
 import { cn } from "@/lib/cn";
+
+import { categoryEmojis, fallbackCategoryEmoji } from "./copy";
 
 const copy: Record<Locale, { label: string }> = {
   de: { label: "Menükategorien" },
@@ -12,7 +13,7 @@ const copy: Record<Locale, { label: string }> = {
   vi: { label: "Danh mục thực đơn" },
 };
 
-/** Sticky category chips for the active tab; anchors jump to each section. */
+/** Flat category chips; anchors jump to each category section. */
 export function MenuCategoryNav({
   categories,
   activeId,
@@ -27,31 +28,29 @@ export function MenuCategoryNav({
   return (
     <nav
       aria-label={copy[locale].label}
-      className="scrollbar-none mt-3 flex gap-2 gap-y-2 overflow-x-auto lg:flex-wrap lg:overflow-visible"
+      className="scrollbar-none flex min-w-0 flex-1 gap-2 overflow-x-auto py-1"
     >
-      {categories.map((category, index) => {
+      {categories.map((category) => {
         const active = category.id === activeId;
-        const breakBefore = Math.ceil(categories.length / 2);
 
         return (
-          <Fragment key={category.id}>
-            {index === breakBefore ? (
-              <span aria-hidden="true" className="hidden basis-full lg:block" />
-            ) : null}
-            <a
-              href={`#cat-${category.id}`}
-              onClick={() => onSelect(category.id)}
-              aria-current={active ? "true" : undefined}
-              className={cn(
-                "shrink-0 rounded-full border px-3 py-1.5 text-[0.74rem] font-medium whitespace-nowrap transition-colors",
-                active
-                  ? "border-ink bg-ink text-bg"
-                  : "border-line bg-surface text-muted hover:border-ink hover:text-ink",
-              )}
-            >
-              {category.name[locale]}
-            </a>
-          </Fragment>
+          <a
+            key={category.id}
+            href={`#cat-${category.id}`}
+            onClick={() => onSelect(category.id)}
+            aria-current={active ? "true" : undefined}
+            className={cn(
+              "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.74rem] font-medium whitespace-nowrap transition-colors",
+              active
+                ? "border-ink bg-ink text-bg"
+                : "border-line bg-surface text-muted hover:border-ink hover:text-ink",
+            )}
+          >
+            <span aria-hidden="true" className="text-[0.8rem] leading-none">
+              {categoryEmojis[category.id] ?? fallbackCategoryEmoji}
+            </span>
+            {category.name[locale]}
+          </a>
         );
       })}
     </nav>
