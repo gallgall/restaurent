@@ -75,3 +75,7 @@ Artifact:
 - Tasks 8–12 done: home, menu, visit/reservation (API + Resend), about/contact, legal/allergen.
 - Reviewer verdict: pass with minor issues; all W3-01..W3-07 resolved in `docs/drafts/wave-3-resolution.md`.
 - `pnpm verify` passes; 18 test files / 109 tests; all public DE/EN/VI routes return 200 in dev.
+
+## Wave 4 – SEO + E2E – in progress
+
+- Workflow `phase1-wave4-seo-e2e` launched with parallel SEO and Playwright/axe agents plus a reviewer.
