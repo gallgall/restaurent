@@ -33,6 +33,10 @@ attribution not required; credited here for traceability).
 | `gallery-4.jpg` | `photo-1559314809-0d155014e29e` | https://images.unsplash.com/photo-1559314809-0d155014e29e |
 | `gallery-5.jpg` | `photo-1455619452474-d2be8b1e70cd` | https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd |
 | `gallery-6.jpg` | `photo-1577219491135-ce391730fb2c` | https://images.unsplash.com/photo-1577219491135-ce391730fb2c |
+| `signature-deluxe.jpg` | `photo-1553621042-f6e147245754` | https://images.unsplash.com/photo-1553621042-f6e147245754 |
+| `signature-philadelphia.jpg` | `photo-1583623025817-d180a2221d0a` | https://images.unsplash.com/photo-1583623025817-d180a2221d0a |
+| `signature-3s-rolls.jpg` | `photo-1579871494447-9811cf80d66c` | https://images.unsplash.com/photo-1579871494447-9811cf80d66c |
+| `signature-ebi-tempura.jpg` | `photo-1563612116625-3012372fccce` | https://images.unsplash.com/photo-1563612116625-3012372fccce |
 
 Note: the exact photographer names are not recorded in this prototype; the
 Unsplash License does not require attribution. Before launch, replace these
