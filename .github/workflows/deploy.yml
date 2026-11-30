@@ -19,8 +19,6 @@ jobs:
     timeout-minutes: 30
     outputs:
       sha: ${{ steps.package.outputs.sha }}
-      site_url: ${{ steps.site.outputs.site_url }}
-      site_host: ${{ steps.site.outputs.site_host }}
     env:
       # The build itself does not send mail; the deploy job injects the test
       # Resend values into the droplet runtime environment.
@@ -40,8 +38,10 @@ jobs:
           node-version: 22
           cache: pnpm
 
-      - name: Resolve preview URL
-        id: site
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
         run: |
@@ -50,19 +50,7 @@ jobs:
             echo "Missing GitHub secret: DEPLOY_HOST" >&2
             exit 1
           fi
-          SITE_URL="http://${DEPLOY_HOST}"
-          SITE_HOST="$(node -e 'const u=new URL(process.argv[1]); if(u.pathname!=="/"||u.search||u.hash) process.exit(1); console.log(u.hostname)' "$SITE_URL")"
-          echo "site_url=$SITE_URL" >> "$GITHUB_OUTPUT"
-          echo "site_host=$SITE_HOST" >> "$GITHUB_OUTPUT"
-          echo "Preview URL: $SITE_URL"
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Verify
-        env:
-          NEXT_PUBLIC_SITE_URL: ${{ steps.site.outputs.site_url }}
-        run: pnpm verify
+          NEXT_PUBLIC_SITE_URL="http://${DEPLOY_HOST}" pnpm verify
 
       - name: Package standalone release
         id: package
@@ -118,13 +106,18 @@ jobs:
 
       - name: Render preview configuration
         env:
-          SITE_URL: ${{ needs.build.outputs.site_url }}
-          SITE_HOST: ${{ needs.build.outputs.site_host }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESERVATION_TO_EMAIL: ${{ secrets.RESERVATION_TO_EMAIL }}
           RESERVATION_FROM_EMAIL: ${{ secrets.RESERVATION_FROM_EMAIL }}
         run: |
           set -euo pipefail
+          if [ -z "${DEPLOY_HOST:-}" ]; then
+            echo "Missing GitHub secret: DEPLOY_HOST" >&2
+            exit 1
+          fi
+          SITE_URL="http://${DEPLOY_HOST}"
+          SITE_HOST="${DEPLOY_HOST%%:*}"
           umask 077
           {
             printf 'NEXT_PUBLIC_SITE_URL=%s\n' "$SITE_URL"
@@ -152,7 +145,6 @@ jobs:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
-          SITE_HOST: ${{ needs.build.outputs.site_host }}
           RELEASE_SHA: ${{ needs.build.outputs.sha }}
         run: |
           set -euo pipefail
@@ -175,4 +167,4 @@ jobs:
           ssh -p "$PORT" -i "$HOME/.ssh/deploy_key" \
             "$DEPLOY_USER@$DEPLOY_HOST" "$REMOTE_COMMAND"
           curl --retry 12 --retry-delay 5 --retry-all-errors -fsS \
-            "http://$SITE_HOST/" -o /dev/null
+            "http://$DEPLOY_HOST/" -o /dev/null
