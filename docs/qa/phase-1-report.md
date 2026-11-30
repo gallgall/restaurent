@@ -161,3 +161,4 @@ German default follow-up (D-042): `/` now always serves German regardless of the
 - First GitHub Actions preview run failed in the remote setup step: Ubuntu `adduser` rejected `3s-sushi` because `SYS_NAME_REGEX` requires a letter-first username.
 - Changed the system service user/group to `sushi`; `/srv/3s-sushi`, `/etc/3s-sushi.env` and the `3s-sushi.service` unit name remain unchanged.
 - Re-run the **Deploy owner preview** workflow after the fix.
+- Next issue: `HOSTNAME=127.0.0.1` made Next.js standalone + next-intl redirect-loop `/` → `/`; switched to `HOSTNAME=localhost` and Caddy `[::1]:3000`. Verified app, Caddy local and public `http://167.172.221.151/` return 200.

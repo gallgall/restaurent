@@ -39,6 +39,8 @@ Không cần `ACME_EMAIL`, `PREVIEW_URL` hay mật khẩu basic auth. Preview UR
 3. Trên droplet: cài package còn thiếu, deploy release vào `/srv/3s-sushi/releases/<sha>`, symlink `current`, restart `3s-sushi` và Caddy.
 4. Health check `http://<DEPLOY_HOST>/`; workflow fail nếu không qua.
 
+App chạy nội bộ bằng `HOSTNAME=localhost` (IPv6 `::1`), Caddy proxy tới `[::1]:3000`; không mở port 3000 ra ngoài.
+
 ## Sau khi chạy
 
 - URL: `http://<DEPLOY_HOST>`.
