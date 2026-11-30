@@ -30,7 +30,7 @@ Không cần `ACME_EMAIL`, `PREVIEW_URL` hay mật khẩu basic auth. Preview UR
 - Ubuntu LTS, SSH root (hoặc sudo) bằng key trong `DEPLOY_SSH_KEY`.
 - Mở port **22 và 80** trên firewall DigitalOcean/UFW. Không cần 443 cho preview HTTP.
 - Không có service nào đang chiếm port 80 hoặc `3000`.
-- Droplet có thể là máy mới; workflow tự cài Node.js 22, Caddy, tạo user `3s-sushi`, systemd service và thư mục `/srv/3s-sushi`.
+- Droplet có thể là máy mới; workflow tự cài Node.js 22, Caddy, tạo user `sushi`, systemd service và thư mục `/srv/3s-sushi`.
 
 ## Workflow làm gì
 

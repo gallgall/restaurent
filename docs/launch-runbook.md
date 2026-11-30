@@ -62,8 +62,8 @@ Tham chiếu D-028: DigitalOcean Basic $4, Frankfurt, Ubuntu LTS, swap 1 GB.
 
 ```bash
 # trên droplet, với quyền root
-adduser --system --group --home /srv/3s-sushi --shell /usr/sbin/nologin 3s-sushi
-install -d -o 3s-sushi -g 3s-sushi /srv/3s-sushi/releases
+adduser --system --group --home /srv/3s-sushi --shell /usr/sbin/nologin sushi
+install -d -o sushi -g sushi /srv/3s-sushi/releases
 adduser --disabled-password --gecos "" deploy
 
 apt update

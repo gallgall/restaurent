@@ -154,4 +154,10 @@ German default follow-up (D-042): `/` now always serves German regardless of the
 - Added a manual production-oriented deploy workflow, Caddyfile, systemd unit, environment template and remote release script under `deploy/`.
 - Added `docs/launch-runbook.md` covering owner inputs, DNS/Cloudflare, droplet bootstrap, GitHub secrets, first deploy, smoke checks and rollback.
 - Added owner-preview CI/CD (D-046/D-047): `.github/workflows/deploy.yml` deploys on push to `main` using GitHub Secrets, installs Node 22/Caddy on the droplet, serves the preview at `http://<DEPLOY_HOST>` without auth or noindex, and uses Resend test credentials. See `docs/preview-cicd.md`.
-- Current launch check: **BLOCKED (6)** — missing site URL, three Resend env values, legal placeholders and provisional hours. This is intentional; no public deploy was attempted. The preview pipeline is a separate, access-controlled exception.
+- Current launch check: **BLOCKED (6)** — missing site URL, three Resend env values, legal placeholders and provisional hours. This is intentional; no public deploy was attempted. The preview pipeline is a separate, non-launch preview exception.
+
+### Preview deploy fix – 2026-11-30
+
+- First GitHub Actions preview run failed in the remote setup step: Ubuntu `adduser` rejected `3s-sushi` because `SYS_NAME_REGEX` requires a letter-first username.
+- Changed the system service user/group to `sushi`; `/srv/3s-sushi`, `/etc/3s-sushi.env` and the `3s-sushi.service` unit name remain unchanged.
+- Re-run the **Deploy owner preview** workflow after the fix.

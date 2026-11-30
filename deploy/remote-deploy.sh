@@ -22,10 +22,10 @@ if [[ -e "$RELEASE" ]]; then
   exit 1
 fi
 
-install -d -o 3s-sushi -g 3s-sushi "$BASE/releases"
-install -d -o 3s-sushi -g 3s-sushi "$RELEASE"
+install -d -o sushi -g sushi "$BASE/releases"
+install -d -o sushi -g sushi "$RELEASE"
 tar -xzf "$ARCHIVE" -C "$RELEASE"
-chown -R 3s-sushi:3s-sushi "$RELEASE"
+chown -R sushi:sushi "$RELEASE"
 
 ln -sfn "$RELEASE" "$BASE/current"
 systemctl restart 3s-sushi

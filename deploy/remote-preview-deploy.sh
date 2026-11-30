@@ -46,11 +46,11 @@ if ! command -v caddy >/dev/null 2>&1; then
   apt-get install -y caddy
 fi
 
-if ! id -u 3s-sushi >/dev/null 2>&1; then
-  adduser --system --group --home "$BASE" --shell /usr/sbin/nologin 3s-sushi
+if ! id -u sushi >/dev/null 2>&1; then
+  adduser --system --group --home "$BASE" --shell /usr/sbin/nologin sushi
 fi
 
-install -d -o 3s-sushi -g 3s-sushi "$BASE" "$BASE/releases"
+install -d -o sushi -g sushi "$BASE" "$BASE/releases"
 
 install -m 0644 /tmp/3s-sushi.service /etc/systemd/system/3s-sushi.service
 install -m 0600 /tmp/runtime.env /etc/3s-sushi.env
@@ -66,9 +66,9 @@ EOF
 
 RELEASE="$BASE/releases/$SHA"
 rm -rf "$RELEASE"
-install -d -o 3s-sushi -g 3s-sushi "$RELEASE"
+install -d -o sushi -g sushi "$RELEASE"
 tar -xzf "$ARCHIVE" -C "$RELEASE"
-chown -R 3s-sushi:3s-sushi "$RELEASE"
+chown -R sushi:sushi "$RELEASE"
 ln -sfn "$RELEASE" "$BASE/current"
 
 systemctl daemon-reload

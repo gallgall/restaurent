@@ -5,8 +5,8 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=3s-sushi
-Group=3s-sushi
+User=sushi
+Group=sushi
 WorkingDirectory=/srv/3s-sushi/current
 EnvironmentFile=/etc/3s-sushi.env
 Environment=NODE_ENV=production
