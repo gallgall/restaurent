@@ -31,7 +31,7 @@ ln -sfn "$RELEASE" "$BASE/current"
 systemctl restart 3s-sushi
 
 for _ in 1 2 3 4 5 6 7 8 9 10; do
-  if curl -fsS --max-time 2 http://127.0.0.1:3000/ >/dev/null; then
+  if curl -fsS --max-time 2 http://localhost:3000/ >/dev/null; then
     rm -f "$ARCHIVE"
     # Keep the current release plus four previous releases for rollback.
     ls -1dt "$BASE"/releases/* | tail -n +6 | xargs -r rm -rf

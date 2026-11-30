@@ -77,13 +77,13 @@ systemctl restart 3s-sushi
 systemctl restart caddy
 
 for _ in 1 2 3 4 5 6 7 8 9 10; do
-  if curl -fsS --max-time 2 http://127.0.0.1:3000/ >/dev/null; then
+  if curl -fsS --max-time 2 http://localhost:3000/ >/dev/null; then
     break
   fi
   sleep 1
 done
 
-if ! curl -fsS --max-time 2 http://127.0.0.1:3000/ >/dev/null; then
+if ! curl -fsS --max-time 2 http://localhost:3000/ >/dev/null; then
   echo "App health check failed." >&2
   journalctl -u 3s-sushi --no-pager -n 60 >&2 || true
   exit 1

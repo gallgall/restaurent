@@ -11,7 +11,7 @@ WorkingDirectory=/srv/3s-sushi/current
 EnvironmentFile=/etc/3s-sushi.env
 Environment=NODE_ENV=production
 Environment=PORT=3000
-Environment=HOSTNAME=127.0.0.1
+Environment=HOSTNAME=localhost
 ExecStartPre=/bin/sh -c 'test -n "$NEXT_PUBLIC_SITE_URL" && test -n "$RESEND_API_KEY" && test -n "$RESERVATION_TO_EMAIL" && test -n "$RESERVATION_FROM_EMAIL"'
 ExecStart=/usr/bin/node server.js
 Restart=always

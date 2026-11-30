@@ -15,7 +15,7 @@ http://{$PREVIEW_DOMAIN} {
     -Server
   }
 
-  reverse_proxy 127.0.0.1:3000
+  reverse_proxy [::1]:3000
 
   log {
     output file /var/log/caddy/3s-sushi-preview-access.log {
