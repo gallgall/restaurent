@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu, Phone, X } from "lucide-react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -78,9 +79,17 @@ export function MobileNav() {
               <div className="flex items-center justify-between border-b border-line pb-4">
                 <Link
                   href="/"
-                  className="font-display text-xl font-bold tracking-tight"
+                  className="flex items-center gap-3 font-display text-xl font-bold tracking-tight"
                   onClick={() => setOpen(false)}
                 >
+                  <Image
+                    src="/logo.png"
+                    alt=""
+                    width={512}
+                    height={512}
+                    sizes="40px"
+                    className="size-10 rounded-xl bg-white ring-1 ring-black/10"
+                  />
                   3S Sushi
                 </Link>
                 <button

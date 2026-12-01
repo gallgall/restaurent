@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 
 import { Container } from "@/components/ui/Container";
@@ -25,9 +26,14 @@ export function SiteFooter() {
     <footer className="border-t border-line bg-surface pb-24 md:pb-0">
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div>
-          <p className="font-display text-2xl font-semibold tracking-[-0.03em]">
-            3S Sushi
-          </p>
+          <Image
+            src="/logo.png"
+            alt="3S Sushi"
+            width={512}
+            height={512}
+            sizes="64px"
+            className="size-16 rounded-xl bg-white ring-1 ring-black/10"
+          />
           <p className="mt-4 text-sm leading-7 text-muted">
             {siteConfig.address.street}
             <br />

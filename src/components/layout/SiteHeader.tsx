@@ -1,4 +1,5 @@
 import { Phone } from "lucide-react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
@@ -28,35 +29,15 @@ export function SiteHeader() {
           href="/"
           className="flex min-w-0 shrink-0 items-center gap-3 leading-none"
         >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 40 40"
-            className="size-9 shrink-0 rounded-full bg-pop p-1.5 text-pop-ink"
-          >
-            <circle
-              cx="20"
-              cy="20"
-              r="19"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.1"
-              opacity=".35"
-            />
-            <path
-              d="M12 24c0-8 7-13 16-13-1 9-6 16-14 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-            <path
-              d="M13 27c4-7 8-11 14-14"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.1"
-              strokeLinecap="round"
-            />
-          </svg>
+          <Image
+            src="/logo.png"
+            alt=""
+            width={512}
+            height={512}
+            priority
+            sizes="40px"
+            className="size-10 shrink-0 rounded-xl bg-white ring-1 ring-black/10"
+          />
           <span className="block min-w-0">
             <span className="block font-display text-[1.35rem] font-semibold tracking-[-0.04em]">
               3S Sushi
