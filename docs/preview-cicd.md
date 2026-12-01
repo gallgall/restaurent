@@ -9,19 +9,26 @@ Mục tiêu: mỗi lần push `main`, GitHub Actions build và deploy bản prev
 
 Workflow: `.github/workflows/deploy.yml`.
 
-## GitHub Secrets cần thêm
+## GitHub Variables cần thêm
 
-Vào **Settings → Secrets and variables → Actions → New repository secret**:
+Vào **Settings → Secrets and variables → Actions → tab Variables → New repository variable**:
 
-| Secret | Bắt buộc | Giá trị |
+| Variable | Bắt buộc | Giá trị |
 |---|---|---|
 | `DEPLOY_HOST` | Có | IPv4 public của droplet, ví dụ `164.90.1.2` |
 | `DEPLOY_USER` | Có | `root` (hoặc user có sudo NOPASSWD cho `bash`) |
+| `RESERVATION_TO_EMAIL` | Có | Hộp thư cá nhân/tạm thời để test |
+| `RESERVATION_FROM_EMAIL` | Có | Sender đã verify với Resend; có thể dùng `3S Sushi <...>` |
+
+## GitHub Secrets cần thêm
+
+Vào **Settings → Secrets and variables → Actions → tab Secrets → New repository secret**:
+
+| Secret | Bắt buộc | Giá trị |
+|---|---|---|
 | `DEPLOY_SSH_KEY` | Có | Private key dùng để SSH, dán nguyên nội dung |
 | `DEPLOY_PORT` | Không | Mặc định `22` |
 | `RESEND_API_KEY` | Có | Resend API key test |
-| `RESERVATION_TO_EMAIL` | Có | Hộp thư cá nhân/tạm thời để test |
-| `RESERVATION_FROM_EMAIL` | Có | Sender đã verify với Resend; có thể dùng `3S Sushi <...>` |
 
 Không cần `ACME_EMAIL`, `PREVIEW_URL` hay mật khẩu basic auth. Preview URL được tạo trực tiếp từ `DEPLOY_HOST`: `http://<DEPLOY_HOST>`.
 
@@ -35,7 +42,7 @@ Không cần `ACME_EMAIL`, `PREVIEW_URL` hay mật khẩu basic auth. Preview UR
 ## Workflow làm gì
 
 1. Build job: cài dependencies, chạy `pnpm verify` với `NEXT_PUBLIC_SITE_URL=http://<DEPLOY_HOST>`, đóng gói standalone release.
-2. Deploy job: tạo `/etc/3s-sushi.env` từ GitHub Secrets, upload release + Caddy/systemd config.
+2. Deploy job: tạo `/etc/3s-sushi.env` từ GitHub Variables và Secrets, upload release + Caddy/systemd config.
 3. Trên droplet: cài package còn thiếu, deploy release vào `/srv/3s-sushi/releases/<sha>`, symlink `current`, restart `3s-sushi` và Caddy.
 4. Health check `http://<DEPLOY_HOST>/`; workflow fail nếu không qua.
 

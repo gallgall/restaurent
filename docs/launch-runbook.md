@@ -2,7 +2,7 @@
 
 Cập nhật 2026-11-30. Trạng thái: **code và QA sẵn sàng; public launch đang bị chặn bởi dữ liệu chủ quán và access deploy**, không phải bởi code.
 
-> **Owner preview CI/CD:** `.github/workflows/deploy.yml` hiện deploy preview tự động khi push `main`, chạy trực tiếp tại `http://<DEPLOY_HOST>` (HTTP, không auth/noindex). Secrets và cách chạy: [`docs/preview-cicd.md`](preview-cicd.md). Các mục production dưới đây (domain thật, Cloudflare, launch gate) vẫn chưa chạy.
+> **Owner preview CI/CD:** `.github/workflows/deploy.yml` hiện deploy preview tự động khi push `main`, chạy trực tiếp tại `http://<DEPLOY_HOST>` (HTTP, không auth/noindex). Variables, secrets và cách chạy: [`docs/preview-cicd.md`](preview-cicd.md). Các mục production dưới đây (domain thật, Cloudflare, launch gate) vẫn chưa chạy.
 
 ## 1. Launch gate
 
@@ -132,7 +132,8 @@ Chưa start service trước lần deploy đầu vì `/srv/3s-sushi/current` ch�
 Các mục dưới đây là cấu hình **production** tương lai, chưa dùng cho preview:
 
 - Repository variable `NEXT_PUBLIC_SITE_URL=https://<domain>`.
-- Environment `production` secrets: `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_PORT`, `DEPLOY_SSH_KEY`.
+- Environment `production` variables: `DEPLOY_HOST`, `DEPLOY_USER`.
+- Environment `production` secrets: `DEPLOY_PORT`, `DEPLOY_SSH_KEY`.
 - Production workflow sẽ dùng Caddyfile production (không basic auth), build với domain thật và chạy sau khi `pnpm launch:check` PASS.
 
 ## 6. Trình tự launch production

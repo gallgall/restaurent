@@ -43,11 +43,11 @@ jobs:
 
       - name: Verify
         env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
         run: |
           set -euo pipefail
           if [ -z "${DEPLOY_HOST:-}" ]; then
-            echo "Missing GitHub secret: DEPLOY_HOST" >&2
+            echo "Missing GitHub variable: DEPLOY_HOST" >&2
             exit 1
           fi
           NEXT_PUBLIC_SITE_URL="http://${DEPLOY_HOST}" pnpm verify
@@ -87,33 +87,39 @@ jobs:
         with:
           name: preview-release-${{ github.run_id }}
 
-      - name: Validate deploy secrets
+      - name: Validate deploy configuration
         env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          RESERVATION_TO_EMAIL: ${{ secrets.RESERVATION_TO_EMAIL }}
-          RESERVATION_FROM_EMAIL: ${{ secrets.RESERVATION_FROM_EMAIL }}
+          RESERVATION_TO_EMAIL: ${{ vars.RESERVATION_TO_EMAIL }}
+          RESERVATION_FROM_EMAIL: ${{ vars.RESERVATION_FROM_EMAIL }}
         run: |
           set -euo pipefail
-          for name in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY RESEND_API_KEY RESERVATION_TO_EMAIL RESERVATION_FROM_EMAIL; do
+          for name in DEPLOY_SSH_KEY RESEND_API_KEY; do
             if [ -z "${!name:-}" ]; then
               echo "Missing GitHub secret: $name" >&2
+              exit 1
+            fi
+          done
+          for name in DEPLOY_HOST DEPLOY_USER RESERVATION_TO_EMAIL RESERVATION_FROM_EMAIL; do
+            if [ -z "${!name:-}" ]; then
+              echo "Missing GitHub variable: $name" >&2
               exit 1
             fi
           done
 
       - name: Render preview configuration
         env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          RESERVATION_TO_EMAIL: ${{ secrets.RESERVATION_TO_EMAIL }}
-          RESERVATION_FROM_EMAIL: ${{ secrets.RESERVATION_FROM_EMAIL }}
+          RESERVATION_TO_EMAIL: ${{ vars.RESERVATION_TO_EMAIL }}
+          RESERVATION_FROM_EMAIL: ${{ vars.RESERVATION_FROM_EMAIL }}
         run: |
           set -euo pipefail
           if [ -z "${DEPLOY_HOST:-}" ]; then
-            echo "Missing GitHub secret: DEPLOY_HOST" >&2
+            echo "Missing GitHub variable: DEPLOY_HOST" >&2
             exit 1
           fi
           SITE_URL="http://${DEPLOY_HOST}"
@@ -129,7 +135,7 @@ jobs:
 
       - name: Configure SSH
         env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
           DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
         run: |
@@ -142,9 +148,9 @@ jobs:
 
       - name: Upload and activate preview
         env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
           DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
-          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
           RELEASE_SHA: ${{ needs.build.outputs.sha }}
         run: |
           set -euo pipefail
