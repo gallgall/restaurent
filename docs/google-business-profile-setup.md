@@ -18,7 +18,7 @@ Hướng dẫn tạo/claim Google Business Profile (Google Maps/Search) cho **3S
    - Tài khoản Google **của doanh nghiệp** (ví dụ `info@3s-sushi.de`), bật 2FA; không dùng tài khoản cá nhân của nhân viên.
    - Số điện thoại chính: **0341 24706728** (số thứ hai có thể để trên website/trang Kontakt).
    - Website/domain (nếu chưa có, tạo profile trước rồi thêm sau; nhưng nên có ít nhất một trang NAP rõ ràng).
-   - Giờ mở cửa chính xác (tạm 12:00–22:00 hàng ngày; cập nhật khi chốt).
+   - Giờ mở cửa chính xác: **11:00–21:00 hằng ngày**.
    - Ảnh: mặt tiền/biển hiệu, không gian, món ăn, đội ngũ.
    - Giấy tờ: Gewerbeanmeldung/đăng ký kinh doanh, hợp đồng thuê/utility bill, POS/EC terminal — che dữ liệu nhạy cảm khi dùng để verify.
 5. **Signage:** Google yêu cầu địa chỉ là nơi hoạt động thật, có biển hiệu cố định đúng tên. Nếu địa chỉ là bếp chung/nhiều brand, cần biển **“3S Sushi”** rõ ràng ở lối vào/khu khách ngồi; nếu không có thể bị từ chối hoặc gộp listing. Nếu chỉ bán delivery và không có storefront, phải chọn service-area và ẩn địa chỉ — nhưng quán đã xác nhận có dine-in nên cần storefront.

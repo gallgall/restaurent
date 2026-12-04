@@ -1,4 +1,4 @@
-import { ArrowRight, Fish, Info, Leaf, UtensilsCrossed } from "lucide-react";
+import { ArrowRight, Fish, Leaf, UtensilsCrossed } from "lucide-react";
 import Image from "next/image";
 
 import { buttonClass } from "@/components/ui/Button";
@@ -36,14 +36,6 @@ export function AboutContent({
     <>
       <PageHead eyebrow={labels.about} title={copy.title} lede={copy.lede}>
         <OpenStatus />
-        <p className="flex max-w-2xl items-start gap-2 rounded-[var(--radius)] border border-line bg-surface px-4 py-3 text-xs leading-5 text-muted">
-          <Info
-            size={14}
-            aria-hidden="true"
-            className="mt-0.5 shrink-0 text-accent"
-          />
-          <span>{copy.provisional}</span>
-        </p>
       </PageHead>
 
       <section className="py-20 sm:py-24">

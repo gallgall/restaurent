@@ -69,7 +69,7 @@ export const homeCopy = {
       imageAlt:
         "Symbolbild: Vietnamesische Gerichte auf einem gedeckten Tisch mit frischen Kräutern",
       stickerTop: "Täglich",
-      stickerBottom: "12–22",
+      stickerBottom: "11–21",
     },
     ticker: [
       "Maki",
@@ -163,7 +163,7 @@ export const homeCopy = {
       imageAlt:
         "Symbol image: Vietnamese dishes on a set table with fresh herbs",
       stickerTop: "Daily",
-      stickerBottom: "12–22",
+      stickerBottom: "11–21",
     },
     ticker: [
       "Maki",
@@ -257,7 +257,7 @@ export const homeCopy = {
       imageAlt:
         "Hình minh họa: món ăn Việt trên bàn ăn cùng rau thơm tươi",
       stickerTop: "Hàng ngày",
-      stickerBottom: "12–22",
+      stickerBottom: "11–21",
     },
     ticker: [
       "Maki",

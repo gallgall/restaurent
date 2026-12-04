@@ -35,19 +35,24 @@ export function PrivacyContent({ locale }: { locale: Locale }) {
         </ol>
       </section>
 
-      <LegalSection id="privacy-before-launch" title={copy.beforeLaunchHeading}>
-        <ul className="grid gap-2">
-          {copy.beforeLaunchItems.map((item) => (
-            <li key={item} className="flex gap-3">
-              <span
-                aria-hidden="true"
-                className="mt-3 size-1.5 shrink-0 rounded-full bg-accent"
-              />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </LegalSection>
+      {copy.beforeLaunchItems.length > 0 ? (
+        <LegalSection
+          id="privacy-before-launch"
+          title={copy.beforeLaunchHeading}
+        >
+          <ul className="grid gap-2">
+            {copy.beforeLaunchItems.map((item) => (
+              <li key={item} className="flex gap-3">
+                <span
+                  aria-hidden="true"
+                  className="mt-3 size-1.5 shrink-0 rounded-full bg-accent"
+                />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </LegalSection>
+      ) : null}
     </div>
   );
 }

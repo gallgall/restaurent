@@ -51,9 +51,9 @@ export const visitCopy: Record<Locale, VisitCopy> = {
     eyebrow: "Besuch",
     title: "Besuch & Reservierung.",
     intro:
-      "Sie finden uns in Neulindenau, direkt an der Lützner Straße. Täglich von 12:00 bis 22:00 Uhr – reservieren Sie am besten vorher.",
+      "Sie finden uns in Neulindenau, direkt an der Lützner Straße. Täglich von 11:00 bis 21:00 Uhr – reservieren Sie am besten vorher.",
     addressNote: "Neulindenau · direkt an der Lützner Straße",
-    hoursNote: "Vorläufige Zeiten. Feiertage können abweichen.",
+    hoursNote: "Feiertage können abweichen.",
     weekdays: {
       monday: "Montag",
       tuesday: "Dienstag",
@@ -79,7 +79,7 @@ export const visitCopy: Record<Locale, VisitCopy> = {
       date: "Datum",
       dateHint: "Heute bis 30 Tage im Voraus.",
       time: "Uhrzeit",
-      timeHint: "Täglich 12:00–21:30 Uhr.",
+      timeHint: "Täglich 11:00–20:30 Uhr.",
       choose: "Bitte wählen",
       party: "Personen",
       partyHint: "1–12 Personen. Für größere Gruppen bitte anrufen.",
@@ -108,7 +108,7 @@ export const visitCopy: Record<Locale, VisitCopy> = {
         datePast: "Das Datum liegt in der Vergangenheit.",
         dateTooFar: "Reservierungen sind bis 30 Tage im Voraus möglich.",
         timeInvalid: "Bitte wählen Sie eine Uhrzeit.",
-        timeOutsideHours: "Wir sind täglich von 12:00 bis 22:00 Uhr geöffnet.",
+        timeOutsideHours: "Wir sind täglich von 11:00 bis 21:00 Uhr geöffnet.",
         tooSoon:
           "Reservierungen sind mindestens 2 Stunden im Voraus möglich.",
         party:
@@ -123,9 +123,9 @@ export const visitCopy: Record<Locale, VisitCopy> = {
     eyebrow: "Visit",
     title: "Visit & Reservations.",
     intro:
-      "You'll find us in Neulindenau, right on Lützner Straße. Open daily from 12:00 to 22:00 – booking ahead is best.",
+      "You'll find us in Neulindenau, right on Lützner Straße. Open daily from 11:00 to 21:00 – booking ahead is best.",
     addressNote: "Neulindenau · right on Lützner Straße",
-    hoursNote: "Provisional times. Public holidays may differ.",
+    hoursNote: "Public holidays may differ.",
     weekdays: {
       monday: "Monday",
       tuesday: "Tuesday",
@@ -150,7 +150,7 @@ export const visitCopy: Record<Locale, VisitCopy> = {
       date: "Date",
       dateHint: "Today up to 30 days ahead.",
       time: "Time",
-      timeHint: "Daily 12:00–21:30.",
+      timeHint: "Daily 11:00–20:30.",
       choose: "Please choose",
       party: "Party size",
       partyHint: "1–12 people. For larger groups, please call.",
@@ -178,7 +178,7 @@ export const visitCopy: Record<Locale, VisitCopy> = {
         datePast: "The date is in the past.",
         dateTooFar: "Reservations are possible up to 30 days ahead.",
         timeInvalid: "Please choose a time.",
-        timeOutsideHours: "We are open daily from 12:00 to 22:00.",
+        timeOutsideHours: "We are open daily from 11:00 to 21:00.",
         tooSoon: "Reservations require at least 2 hours' notice.",
         party:
           "Please choose 1 to 12 people. For larger groups, please call us.",
@@ -192,9 +192,9 @@ export const visitCopy: Record<Locale, VisitCopy> = {
     eyebrow: "Ghé thăm",
     title: "Ghé thăm & đặt bàn.",
     intro:
-      "Chúng tôi ở Neulindenau, ngay trên phố Lützner Straße. Mở cửa hằng ngày từ 12:00 đến 22:00 – bạn nên đặt bàn trước.",
+      "Chúng tôi ở Neulindenau, ngay trên phố Lützner Straße. Mở cửa hằng ngày từ 11:00 đến 21:00 – bạn nên đặt bàn trước.",
     addressNote: "Neulindenau · ngay trên phố Lützner Straße",
-    hoursNote: "Giờ tạm thời. Ngày lễ có thể thay đổi.",
+    hoursNote: "Ngày lễ có thể thay đổi.",
     weekdays: {
       monday: "Thứ Hai",
       tuesday: "Thứ Ba",
@@ -219,7 +219,7 @@ export const visitCopy: Record<Locale, VisitCopy> = {
       date: "Ngày",
       dateHint: "Hôm nay đến 30 ngày tới.",
       time: "Giờ",
-      timeHint: "Hằng ngày 12:00–21:30.",
+      timeHint: "Hằng ngày 11:00–20:30.",
       choose: "Vui lòng chọn",
       party: "Số người",
       partyHint: "1–12 người. Nhóm lớn hơn vui lòng gọi điện.",
@@ -247,7 +247,7 @@ export const visitCopy: Record<Locale, VisitCopy> = {
         datePast: "Ngày đã chọn đã qua.",
         dateTooFar: "Chỉ có thể đặt trước tối đa 30 ngày.",
         timeInvalid: "Vui lòng chọn giờ.",
-        timeOutsideHours: "Chúng tôi mở cửa hằng ngày từ 12:00 đến 22:00.",
+        timeOutsideHours: "Chúng tôi mở cửa hằng ngày từ 11:00 đến 21:00.",
         tooSoon: "Cần đặt trước ít nhất 2 giờ.",
         party:
           "Vui lòng chọn từ 1 đến 12 người. Nhóm lớn hơn vui lòng gọi điện.",

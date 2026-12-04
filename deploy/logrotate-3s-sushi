@@ -1,0 +1,10 @@
+/var/log/caddy/3s-sushi-access.log {
+  daily
+  rotate 30
+  maxage 30
+  missingok
+  notifempty
+  compress
+  delaycompress
+  copytruncate
+}

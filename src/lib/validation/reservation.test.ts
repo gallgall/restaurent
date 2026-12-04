@@ -71,12 +71,12 @@ describe("reservation validation", () => {
     expect(issuePaths({ date: "2026-02-31" })[0]?.path).toBe("date");
   });
 
-  it("rejects times outside the 12:00-22:00 opening hours", () => {
-    expect(issuePaths({ time: "11:00" })).toEqual([
+  it("rejects times outside the 11:00-21:00 opening hours", () => {
+    expect(issuePaths({ time: "10:00" })).toEqual([
       { path: "time", message: defaultReservationMessages.timeOutsideHours },
     ]);
-    expect(issuePaths({ time: "22:00" })[0]?.path).toBe("time");
-    expect(schema.safeParse(validInput({ time: "21:45" })).success).toBe(true);
+    expect(issuePaths({ time: "21:00" })[0]?.path).toBe("time");
+    expect(schema.safeParse(validInput({ time: "20:45" })).success).toBe(true);
   });
 
   it("requires at least two hours of lead time", () => {
@@ -183,10 +183,10 @@ describe("Europe/Berlin date helpers", () => {
   it("builds half-hour slots inside opening hours", () => {
     const slots = getReservationTimeSlots();
 
-    expect(slots[0]).toBe("12:00");
-    expect(slots.at(-1)).toBe("21:30");
+    expect(slots[0]).toBe("11:00");
+    expect(slots.at(-1)).toBe("20:30");
     expect(slots).toHaveLength(20);
-    expect(slots).not.toContain("22:00");
-    expect(slots[1]).toBe("12:30");
+    expect(slots).not.toContain("21:00");
+    expect(slots[1]).toBe("11:30");
   });
 });

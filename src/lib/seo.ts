@@ -47,17 +47,17 @@ export const pageMetadataCopy: Record<
     de: {
       title: "3S Sushi Leipzig – Sushi & vietnamesische Küche in Neulindenau",
       description:
-        "Frisches Sushi, Maki und vietnamesische Klassiker bei 3S Sushi in der Lützner Str. 133, Leipzig-Neulindenau. Täglich 12–22 Uhr.",
+        "Frisches Sushi, Maki und vietnamesische Klassiker bei 3S Sushi in der Lützner Str. 133, Leipzig-Neulindenau. Täglich 11–21 Uhr.",
     },
     en: {
       title: "3S Sushi Leipzig – Sushi & Vietnamese cuisine in Neulindenau",
       description:
-        "Fresh sushi, maki and Vietnamese classics at 3S Sushi, Lützner Str. 133 in Leipzig-Neulindenau. Open daily 12–22.",
+        "Fresh sushi, maki and Vietnamese classics at 3S Sushi, Lützner Str. 133 in Leipzig-Neulindenau. Open daily 11–21.",
     },
     vi: {
       title: "3S Sushi Leipzig – Sushi & ẩm thực Việt tại Neulindenau",
       description:
-        "Sushi, maki tươi và món Việt tại 3S Sushi, Lützner Str. 133, Leipzig-Neulindenau. Mở hằng ngày 12–22.",
+        "Sushi, maki tươi và món Việt tại 3S Sushi, Lützner Str. 133, Leipzig-Neulindenau. Mở hằng ngày 11–21.",
     },
   },
   menu: {
@@ -81,34 +81,34 @@ export const pageMetadataCopy: Record<
     de: {
       title: "Besuch & Reservierung – 3S Sushi Leipzig",
       description:
-        "Besuch & Reservierung bei 3S Sushi Leipzig: Lützner Str. 133, 04179 Leipzig-Neulindenau, täglich 12–22 Uhr. Tisch telefonisch reservieren.",
+        "Besuch & Reservierung bei 3S Sushi Leipzig: Lützner Str. 133, 04179 Leipzig-Neulindenau, täglich 11–21 Uhr. Tisch telefonisch reservieren.",
     },
     en: {
       title: "Visit & Reservations – 3S Sushi Leipzig",
       description:
-        "Visit and reserve at 3S Sushi Leipzig: Lützner Str. 133, 04179 Leipzig-Neulindenau, daily 12–22. Reserve by phone.",
+        "Visit and reserve at 3S Sushi Leipzig: Lützner Str. 133, 04179 Leipzig-Neulindenau, daily 11–21. Reserve by phone.",
     },
     vi: {
       title: "Ghé thăm & đặt bàn – 3S Sushi Leipzig",
       description:
-        "Ghé thăm và đặt bàn tại 3S Sushi Leipzig: Lützner Str. 133, 04179 Leipzig-Neulindenau, hằng ngày 12–22. Đặt bàn qua điện thoại.",
+        "Ghé thăm và đặt bàn tại 3S Sushi Leipzig: Lützner Str. 133, 04179 Leipzig-Neulindenau, hằng ngày 11–21. Đặt bàn qua điện thoại.",
     },
   },
   about: {
     de: {
       title: "Über uns – 3S Sushi Leipzig",
       description:
-        "3S Sushi Leipzig verbindet frische Sushi-Küche mit vietnamesischen Klassikern in Leipzig-Neulindenau – täglich 12–22 Uhr.",
+        "3S Sushi Leipzig verbindet frische Sushi-Küche mit vietnamesischen Klassikern in Leipzig-Neulindenau – täglich 11–21 Uhr.",
     },
     en: {
       title: "About us – 3S Sushi Leipzig",
       description:
-        "3S Sushi Leipzig combines fresh sushi with Vietnamese classics in Leipzig-Neulindenau – open daily 12–22.",
+        "3S Sushi Leipzig combines fresh sushi with Vietnamese classics in Leipzig-Neulindenau – open daily 11–21.",
     },
     vi: {
       title: "Về chúng tôi – 3S Sushi Leipzig",
       description:
-        "3S Sushi Leipzig kết hợp sushi tươi với món Việt tại Leipzig-Neulindenau – mở hằng ngày 12–22.",
+        "3S Sushi Leipzig kết hợp sushi tươi với món Việt tại Leipzig-Neulindenau – mở hằng ngày 11–21.",
     },
   },
   contact: {

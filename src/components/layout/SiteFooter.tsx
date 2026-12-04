@@ -117,7 +117,6 @@ export function SiteFooter() {
         <span>
           © {year} 3S Sushi · {footer("rights")}
         </span>
-        <span className="max-w-[62ch]">{footer("placeholder")}</span>
       </Container>
     </footer>
   );

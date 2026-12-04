@@ -38,7 +38,7 @@ function localWeekdayAndMinutes(
 /**
  * Returns whether the restaurant is open at the given instant, evaluated in
  * the opening-hours timezone (Europe/Berlin for this project). End times are
- * exclusive: at 22:00 the restaurant is closed.
+ * exclusive: at the closing time the restaurant is closed.
  */
 export function getOpenStatus(now: Date, hours: OpeningHours): OpenStatus {
   const { weekday, minutes } = localWeekdayAndMinutes(now, hours.timezone);

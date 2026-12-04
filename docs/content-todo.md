@@ -1,6 +1,6 @@
 # Content TODO – 3S Sushi
 
-Cập nhật 2026-11-29. Các mục dưới đây **chưa có dữ liệu chốt**; phase 1 xử lý theo phương án ghi kèm, không publish dữ liệu chưa xác nhận.
+Cập nhật 2026-12-02. Các mục dưới đây **chưa có dữ liệu chốt**; phase 1 xử lý theo phương án ghi kèm, không publish dữ liệu chưa xác nhận.
 
 ## 1. Menu – cần bổ sung sau
 - [x] **Pa5 Veggie Rolls** — giá **6,50 €** (đã xác nhận). Hiển thị bình thường.
@@ -25,10 +25,11 @@ Cập nhật 2026-11-29. Các mục dưới đây **chưa có dữ liệu chốt
 - [ ] **Launch gate:** `pnpm launch:check` phải PASS trước public launch; checklist và access trong `docs/launch-runbook.md`.
 - [ ] Bản dịch **EN/VI**; chủ quán review bản Việt.
 - [ ] **Ảnh thật** 4–8 signature + không gian; thay ảnh stock trước launch.
-- [ ] **Giờ mở cửa** chính xác, ngày nghỉ/lễ.
+- [x] **Giờ mở cửa** chính xác: **11:00–21:00 hằng ngày** (đã chốt 2026-12-02). Còn xác nhận ngày nghỉ/lễ.
 - [ ] **Takeaway/delivery** (nếu có): kênh nhận đơn, phí, khu vực giao.
-- [ ] **Impressum/Datenschutz**: tên pháp lý, người đại diện, USt-IdNr, email doanh nghiệp.
-- [ ] **Datenschutz D-028:** thêm Cloudflare CDN/DNS (processor), xác nhận Sentry/UptimeRobot/R2/GitHub Actions có xử lý dữ liệu cá nhân không; chốt Cloudflare Web Analytics (thay Vercel Analytics). **D-040:** bật analytics ở Cloudflare proxy khi deploy, không thêm script vào app; ghi tên dịch vụ vào Datenschutz.
+- [x] **Impressum/Datenschutz**: đã điền tên pháp lý, người đại diện, địa chỉ, email doanh nghiệp; không có USt-IdNr./Handelsregister. Còn **Rechtsanwalt/Datenschutzberater** rà soát trước launch.
+- [x] **Datenschutz D-028:** đã thêm Cloudflare CDN/DNS/Proxy, GoDaddy email, DigitalOcean, Resend; đã xác nhận Sentry/UptimeRobot/R2 không dùng, GitHub Actions không xử lý dữ liệu khách; đã chốt Cloudflare Web Analytics. Còn rà soát pháp lý.
+- [ ] **Allergen review:** bếp/nhà in xác nhận H/I, sulfite (12), mapping các món thiếu mã và cross-contamination trước launch/online ordering.
 - [ ] **Build deploy:** set `NEXT_PUBLIC_SITE_URL=https://<domain>` trong CI/deploy build (D-039). Giá trị này được bake vào canonical, hreflang, JSON-LD, sitemap, robots và OG URL; thiếu nó build sẽ dùng `http://localhost:3000`. CI/E2E cố ý dùng localhost.
 - [ ] **Domain** + email doanh nghiệp.
 - [ ] **Google Business Profile** — sau khi có website + email; verify trước launch.

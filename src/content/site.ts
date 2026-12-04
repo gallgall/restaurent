@@ -9,7 +9,7 @@ export const siteConfig: SiteConfig = {
     country: "Deutschland",
   },
   phones: ["0341 24706728", "0341 24841334"],
-  email: null,
+  email: "info@3ssushi.de",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   map: {
     latitude: 51.331022,
@@ -20,8 +20,8 @@ export const siteConfig: SiteConfig = {
     facebook: null,
   },
   hoursNote: {
-    de: "Täglich 12:00–22:00 (vorläufig)",
-    en: "Daily 12:00–22:00 (provisional)",
-    vi: "Hằng ngày 12:00–22:00 (tạm thời)",
+    de: "Täglich 11:00–21:00",
+    en: "Daily 11:00–21:00",
+    vi: "Hằng ngày 11:00–21:00",
   },
 };

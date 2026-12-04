@@ -28,7 +28,7 @@ export function OpenStatus({
     ? status.isOpen
       ? `${t("open")}${status.closesAt ? ` · ${status.closesAt}` : ""}`
       : t("closed")
-    : "12:00–22:00";
+    : "11:00–21:00";
 
   return (
     <span

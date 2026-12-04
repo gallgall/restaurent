@@ -89,10 +89,10 @@ describe("AboutContent", () => {
     ]);
   });
 
-  it("marks the page copy as provisional", () => {
+  it("does not show provisional copy", () => {
     renderAbout();
 
-    expect(screen.getByText(/Vorläufiger Inhalt/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Vorläufiger Inhalt/i)).toBeNull();
   });
 
   it("does not invent awards, years, family history or reviews", () => {

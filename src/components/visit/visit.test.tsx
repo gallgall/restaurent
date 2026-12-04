@@ -96,7 +96,7 @@ describe("OpeningHoursTable", () => {
 
     expect(screen.getByText("Montag")).toBeInTheDocument();
     expect(screen.getByText("Sonntag")).toBeInTheDocument();
-    expect(screen.getAllByText("12:00 – 22:00")).toHaveLength(7);
+    expect(screen.getAllByText("11:00 – 21:00")).toHaveLength(7);
     expect(container.querySelector("caption")).toHaveTextContent(
       "Öffnungszeiten",
     );
@@ -122,13 +122,13 @@ describe("ReservationForm", () => {
 
     const timeSelect = screen.getByLabelText(copy.form.time);
     expect(
-      within(timeSelect).getByRole("option", { name: "12:00" }),
+      within(timeSelect).getByRole("option", { name: "11:00" }),
     ).toBeInTheDocument();
     expect(
-      within(timeSelect).getByRole("option", { name: "21:30" }),
+      within(timeSelect).getByRole("option", { name: "20:30" }),
     ).toBeInTheDocument();
     expect(
-      within(timeSelect).queryByRole("option", { name: "22:00" }),
+      within(timeSelect).queryByRole("option", { name: "21:00" }),
     ).toBeNull();
 
     const partySelect = screen.getByLabelText(copy.form.party);

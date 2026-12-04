@@ -8,7 +8,6 @@ export interface AboutValue {
 export interface AboutCopy {
   title: string;
   lede: string;
-  provisional: string;
   storyEyebrow: string;
   storyTitle: string;
   storyParagraphs: readonly string[];
@@ -28,16 +27,13 @@ export interface AboutCopy {
 
 /**
  * Page-specific prose for /ueber-uns. Shared UI labels come from the message
- * dictionaries; this copy is provisional and must be replaced with the
- * operator's own story before launch. No family history, awards, years in
- * business or reviews are claimed here.
+ * dictionaries. The copy makes no family history, awards, years in business
+ * or review claims.
  */
 export const aboutCopy = {
   de: {
     title: "Unsere Küche.",
     lede: "Sushi aus dem Herzen der Karte, vietnamesische Klassiker direkt daneben – mitten in Neulindenau.",
-    provisional:
-      "Vorläufiger Inhalt: Diese Seite wird vor dem Launch mit den Angaben des Betreibers vervollständigt.",
     storyEyebrow: "Die Idee",
     storyTitle: "Klare Aromen, frische Kräuter.",
     storyParagraphs: [
@@ -77,8 +73,6 @@ export const aboutCopy = {
   en: {
     title: "Our kitchen.",
     lede: "Sushi at the heart of the menu, Vietnamese classics right beside it – in the middle of Neulindenau.",
-    provisional:
-      "Provisional content: this page will be completed with the operator's details before launch.",
     storyEyebrow: "The idea",
     storyTitle: "Clear flavours, fresh herbs.",
     storyParagraphs: [
@@ -118,8 +112,6 @@ export const aboutCopy = {
   vi: {
     title: "Căn bếp của chúng tôi.",
     lede: "Sushi là trọng tâm của thực đơn, món Việt ngay bên cạnh – ngay giữa Neulindenau.",
-    provisional:
-      "Nội dung tạm thời: trang này sẽ được hoàn thiện bằng thông tin của chủ quán trước khi ra mắt.",
     storyEyebrow: "Ý tưởng",
     storyTitle: "Hương vị rõ ràng, rau thơm tươi.",
     storyParagraphs: [

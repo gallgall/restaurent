@@ -35,7 +35,7 @@ export const defaultReservationMessages: ReservationValidationMessages = {
   datePast: "Das Datum liegt in der Vergangenheit.",
   dateTooFar: "Reservierungen sind bis 30 Tage im Voraus möglich.",
   timeInvalid: "Bitte wählen Sie eine Uhrzeit.",
-  timeOutsideHours: "Wir sind täglich von 12:00 bis 22:00 Uhr geöffnet.",
+  timeOutsideHours: "Wir sind täglich von 11:00 bis 21:00 Uhr geöffnet.",
   tooSoon: "Reservierungen sind mindestens 2 Stunden im Voraus möglich.",
   party:
     "Bitte wählen Sie 1 bis 12 Personen. Für größere Gruppen rufen Sie uns bitte an.",

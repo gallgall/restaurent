@@ -18,7 +18,7 @@ export function LegalPageShell({
   eyebrow: string;
   title: string;
   lede: string;
-  notice: NoticeCopy;
+  notice?: NoticeCopy;
   authoritative: string;
   updated: string;
   children: ReactNode;
@@ -34,9 +34,11 @@ export function LegalPageShell({
           <p className="mt-5 text-base leading-7 text-muted sm:text-lg">
             {lede}
           </p>
-          <NoticeCard title={notice.title} className="mt-8">
-            {notice.body}
-          </NoticeCard>
+          {notice ? (
+            <NoticeCard title={notice.title} className="mt-8">
+              {notice.body}
+            </NoticeCard>
+          ) : null}
           <p className="mt-4 text-xs leading-5 text-muted">{authoritative}</p>
           <p className="mt-2 text-xs leading-5 text-muted">{updated}</p>
         </div>

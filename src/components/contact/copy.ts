@@ -18,8 +18,8 @@ export interface ContactCopy {
 
 /**
  * Page-specific prose for /kontakt. Shared labels come from the message
- * dictionaries. There is deliberately no email address yet (siteConfig.email
- * is null); the page points to the phone instead.
+ * dictionaries. The business email is shown when siteConfig.email is set;
+ * emailNote is kept as a fallback for environments where it is null.
  */
 export const contactCopy = {
   de: {
@@ -30,7 +30,7 @@ export const contactCopy = {
     emailNote:
       "Eine E-Mail-Adresse folgt in Kürze. Bis dahin erreichen Sie uns telefonisch.",
     phoneNote: "Für Reservierungen und Fragen.",
-    hoursCaveat: "Vorläufige Zeiten – Feiertage können abweichen.",
+    hoursCaveat: "Feiertage können abweichen.",
     mapTitle: "Anfahrt & Karte",
     mapBody:
       "Karte und Anfahrt finden Sie auf der Besuch-Seite. Dort gibt es auch die Reservierungsanfrage.",
@@ -46,7 +46,7 @@ export const contactCopy = {
     emailLabel: "Email",
     emailNote: "An email address is coming soon. Until then, please call us.",
     phoneNote: "For reservations and questions.",
-    hoursCaveat: "Provisional hours – public holidays may differ.",
+    hoursCaveat: "Public holidays may differ.",
     mapTitle: "Directions & map",
     mapBody:
       "You can find the map and directions on the Visit page. The reservation request is there too.",
@@ -63,7 +63,7 @@ export const contactCopy = {
     emailNote:
       "Địa chỉ e-mail sẽ sớm được bổ sung. Trong thời gian này, vui lòng gọi điện cho chúng tôi.",
     phoneNote: "Dành cho đặt bàn và câu hỏi.",
-    hoursCaveat: "Giờ tạm thời – ngày lễ có thể khác.",
+    hoursCaveat: "Ngày lễ có thể khác.",
     mapTitle: "Đường đi & bản đồ",
     mapBody:
       "Bản đồ và đường đi có ở trang Ghé thăm. Mẫu yêu cầu đặt bàn cũng ở đó.",

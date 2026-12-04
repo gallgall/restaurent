@@ -1,6 +1,6 @@
 import type { OpeningHours, Weekday } from "./types";
 
-const dailyInterval = { open: "12:00", close: "22:00" };
+const dailyInterval = { open: "11:00", close: "21:00" };
 
 export const openingHours: OpeningHours = {
   timezone: "Europe/Berlin",

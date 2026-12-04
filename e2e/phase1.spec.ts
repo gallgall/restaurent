@@ -607,7 +607,7 @@ test("rejects a past reservation date without calling the API", async ({
   expect(api.count).toBe(0);
 });
 
-test("rejects a reservation below 12:00 in the UI", async ({ page }, testInfo) => {
+test("rejects a reservation below 11:00 in the UI", async ({ page }, testInfo) => {
   await page.setExtraHTTPHeaders({
     "cf-connecting-ip": uniqueClientIp(testInfo),
   });
@@ -618,11 +618,11 @@ test("rejects a reservation below 12:00 in the UI", async ({ page }, testInfo) =
     date: berlinDateKey(1),
     time: "12:00",
   });
-  await injectSelectValue(page, "#reservation-time", "11:00");
+  await injectSelectValue(page, "#reservation-time", "10:00");
   await page.getByRole("button", { name: "Anfrage senden" }).click();
 
   await expect(page.locator("#reservation-time-error")).toHaveText(
-    "Wir sind täglich von 12:00 bis 22:00 Uhr geöffnet.",
+    "Wir sind täglich von 11:00 bis 21:00 Uhr geöffnet.",
   );
   expect(api.count).toBe(0);
 });

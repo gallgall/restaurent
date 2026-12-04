@@ -100,8 +100,8 @@ describe("ContactContent", () => {
 
     expect(text).toContain("Lützner Str. 133");
     expect(text).toContain("04179 Leipzig");
-    expect(text).toContain("12:00–22:00");
-    expect(screen.getByText(/Vorläufige Zeiten/i)).toBeInTheDocument();
+    expect(text).toContain("11:00–21:00");
+    expect(screen.getByText(/Feiertage können abweichen/i)).toBeInTheDocument();
   });
 
   it("renders a directions CTA that opens Google Maps", () => {
@@ -122,11 +122,14 @@ describe("ContactContent", () => {
     expect(reserve).toHaveAttribute("href", "/besuch#reservieren");
   });
 
-  it("shows the phone instead of an email address", () => {
-    const { container } = renderContact();
+  it("shows the business email address", () => {
+    renderContact();
 
-    expect(screen.getByText(/E-Mail-Adresse folgt in Kürze/i)).toBeInTheDocument();
-    expect(container.querySelector('a[href^="mailto:"]')).toBeNull();
+    const email = screen.getByRole("link", { name: "info@3ssushi.de" });
+    expect(email).toHaveAttribute("href", "mailto:info@3ssushi.de");
+    expect(
+      screen.queryByText(/E-Mail-Adresse folgt in Kürze/i),
+    ).toBeNull();
   });
 
   it("does not render a general contact form", () => {

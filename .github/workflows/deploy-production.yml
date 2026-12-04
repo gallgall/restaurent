@@ -1,30 +1,27 @@
-name: Deploy owner preview
+name: Deploy production
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: deploy-owner-preview
+  group: deploy-production
   cancel-in-progress: false
 
 jobs:
   build:
-    name: Build preview release
+    name: Build production release
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
       sha: ${{ steps.package.outputs.sha }}
     env:
-      # The build itself does not send mail; the deploy job injects the test
-      # Resend values into the droplet runtime environment.
-      RESEND_API_KEY: ""
-      RESERVATION_TO_EMAIL: ""
-      RESERVATION_FROM_EMAIL: ""
+      NEXT_PUBLIC_SITE_URL: https://${{ vars.PRODUCTION_DOMAIN }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      RESERVATION_TO_EMAIL: ${{ vars.RESERVATION_TO_EMAIL }}
+      RESERVATION_FROM_EMAIL: ${{ vars.RESERVATION_FROM_EMAIL }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -41,16 +38,36 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Verify
+      - name: Validate production configuration
         env:
-          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          PRODUCTION_DOMAIN: ${{ vars.PRODUCTION_DOMAIN }}
         run: |
           set -euo pipefail
-          if [ -z "${DEPLOY_HOST:-}" ]; then
-            echo "Missing GitHub variable: DEPLOY_HOST" >&2
-            exit 1
-          fi
-          NEXT_PUBLIC_SITE_URL="http://${DEPLOY_HOST}" pnpm verify
+          for name in PRODUCTION_DOMAIN RESERVATION_TO_EMAIL RESERVATION_FROM_EMAIL; do
+            if [ -z "${!name:-}" ]; then
+              echo "Missing GitHub variable: $name" >&2
+              exit 1
+            fi
+          done
+          for name in RESEND_API_KEY; do
+            if [ -z "${!name:-}" ]; then
+              echo "Missing GitHub secret: $name" >&2
+              exit 1
+            fi
+          done
+          case "$PRODUCTION_DOMAIN" in
+            *.*) ;;
+            *)
+              echo "PRODUCTION_DOMAIN must be a domain name, e.g. 3ssushi.de" >&2
+              exit 1
+              ;;
+          esac
+
+      - name: Launch gate
+        run: pnpm launch:check
+
+      - name: Verify (typecheck, lint, unit tests, build)
+        run: pnpm verify
 
       - name: Package standalone release
         id: package
@@ -69,12 +86,12 @@ jobs:
       - name: Upload release archive
         uses: actions/upload-artifact@v4
         with:
-          name: preview-release-${{ github.run_id }}
+          name: production-release-${{ github.run_id }}
           path: release.tar.gz
           retention-days: 7
 
   deploy:
-    name: Deploy preview to droplet
+    name: Deploy production to droplet
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -85,13 +102,15 @@ jobs:
       - name: Download release archive
         uses: actions/download-artifact@v4
         with:
-          name: preview-release-${{ github.run_id }}
+          name: production-release-${{ github.run_id }}
 
       - name: Validate deploy configuration
         env:
           DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
           DEPLOY_USER: ${{ vars.DEPLOY_USER }}
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          PRODUCTION_DOMAIN: ${{ vars.PRODUCTION_DOMAIN }}
+          ACME_EMAIL: ${{ vars.ACME_EMAIL }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESERVATION_TO_EMAIL: ${{ vars.RESERVATION_TO_EMAIL }}
           RESERVATION_FROM_EMAIL: ${{ vars.RESERVATION_FROM_EMAIL }}
@@ -103,35 +122,37 @@ jobs:
               exit 1
             fi
           done
-          for name in DEPLOY_HOST DEPLOY_USER RESERVATION_TO_EMAIL RESERVATION_FROM_EMAIL; do
+          for name in DEPLOY_HOST DEPLOY_USER PRODUCTION_DOMAIN ACME_EMAIL RESERVATION_TO_EMAIL RESERVATION_FROM_EMAIL; do
             if [ -z "${!name:-}" ]; then
               echo "Missing GitHub variable: $name" >&2
               exit 1
             fi
           done
 
-      - name: Render preview configuration
+      - name: Render production configuration
         env:
-          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          PRODUCTION_DOMAIN: ${{ vars.PRODUCTION_DOMAIN }}
+          ACME_EMAIL: ${{ vars.ACME_EMAIL }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESERVATION_TO_EMAIL: ${{ vars.RESERVATION_TO_EMAIL }}
           RESERVATION_FROM_EMAIL: ${{ vars.RESERVATION_FROM_EMAIL }}
         run: |
           set -euo pipefail
-          if [ -z "${DEPLOY_HOST:-}" ]; then
-            echo "Missing GitHub variable: DEPLOY_HOST" >&2
+          if [ -z "${PRODUCTION_DOMAIN:-}" ]; then
+            echo "Missing GitHub variable: PRODUCTION_DOMAIN" >&2
             exit 1
           fi
-          SITE_URL="http://${DEPLOY_HOST}"
-          SITE_HOST="${DEPLOY_HOST%%:*}"
           umask 077
           {
-            printf 'NEXT_PUBLIC_SITE_URL=%s\n' "$SITE_URL"
+            printf 'NEXT_PUBLIC_SITE_URL=https://%s\n' "$PRODUCTION_DOMAIN"
             printf 'RESEND_API_KEY=%s\n' "$RESEND_API_KEY"
             printf 'RESERVATION_TO_EMAIL=%s\n' "$RESERVATION_TO_EMAIL"
             printf 'RESERVATION_FROM_EMAIL=%s\n' "$RESERVATION_FROM_EMAIL"
           } > runtime.env
-          printf 'PREVIEW_DOMAIN=%s\n' "$SITE_HOST" > preview-caddy.env
+          {
+            printf 'DOMAIN=%s\n' "$PRODUCTION_DOMAIN"
+            printf 'ACME_EMAIL=%s\n' "$ACME_EMAIL"
+          } > caddy.env
 
       - name: Configure SSH
         env:
@@ -146,31 +167,33 @@ jobs:
           PORT="${DEPLOY_PORT:-22}"
           ssh-keyscan -p "$PORT" -H "$DEPLOY_HOST" >> "$HOME/.ssh/known_hosts"
 
-      - name: Upload and activate preview
+      - name: Upload and activate production release
         env:
           DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
           DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
           DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          PRODUCTION_DOMAIN: ${{ vars.PRODUCTION_DOMAIN }}
           RELEASE_SHA: ${{ needs.build.outputs.sha }}
         run: |
           set -euo pipefail
           PORT="${DEPLOY_PORT:-22}"
           REMOTE="$(mktemp -d)"
           cp release.tar.gz "$REMOTE/3s-sushi-${RELEASE_SHA}.tar.gz"
-          cp runtime.env preview-caddy.env deploy/3s-sushi.service \
-            deploy/Caddyfile.preview deploy/remote-preview-deploy.sh "$REMOTE/"
+          cp runtime.env caddy.env deploy/3s-sushi.service deploy/Caddyfile \
+            deploy/logrotate-3s-sushi deploy/remote-production-deploy.sh "$REMOTE/"
           scp -P "$PORT" -i "$HOME/.ssh/deploy_key" \
             "$REMOTE/3s-sushi-${RELEASE_SHA}.tar.gz" \
-            "$REMOTE/runtime.env" "$REMOTE/preview-caddy.env" \
-            "$REMOTE/3s-sushi.service" "$REMOTE/Caddyfile.preview" \
-            "$REMOTE/remote-preview-deploy.sh" \
+            "$REMOTE/runtime.env" "$REMOTE/caddy.env" \
+            "$REMOTE/3s-sushi.service" "$REMOTE/Caddyfile" \
+            "$REMOTE/logrotate-3s-sushi" \
+            "$REMOTE/remote-production-deploy.sh" \
             "$DEPLOY_USER@$DEPLOY_HOST:/tmp/"
           if [ "$DEPLOY_USER" = "root" ]; then
-            REMOTE_COMMAND="bash /tmp/remote-preview-deploy.sh '$RELEASE_SHA'"
+            REMOTE_COMMAND="bash /tmp/remote-production-deploy.sh '$RELEASE_SHA'"
           else
-            REMOTE_COMMAND="sudo bash /tmp/remote-preview-deploy.sh '$RELEASE_SHA'"
+            REMOTE_COMMAND="sudo bash /tmp/remote-production-deploy.sh '$RELEASE_SHA'"
           fi
           ssh -p "$PORT" -i "$HOME/.ssh/deploy_key" \
             "$DEPLOY_USER@$DEPLOY_HOST" "$REMOTE_COMMAND"
-          curl --retry 12 --retry-delay 5 --retry-all-errors -fsS \
-            "http://$DEPLOY_HOST/" -o /dev/null
+          curl --retry 24 --retry-delay 5 --retry-all-errors -fsS \
+            "https://$PRODUCTION_DOMAIN/" -o /dev/null

@@ -90,7 +90,7 @@ describe("home page", () => {
     ).toHaveAttribute("href", "/besuch#reservieren");
     expect(screen.getAllByText(/Lützner Str\. 133/).length).toBeGreaterThan(0);
     expect(
-      screen.getByText(/Jetzt geöffnet|Geschlossen|12:00–22:00/),
+      screen.getByText(/Jetzt geöffnet|Geschlossen|11:00–21:00/),
     ).toBeInTheDocument();
   });
 
@@ -186,14 +186,14 @@ describe("home page", () => {
     expect(screen.getByText(homeCopy.de.gallery.note)).toBeInTheDocument();
   });
 
-  it("renders address, provisional hours, both phones, and the reservation CTA", () => {
+  it("renders address, opening hours, both phones, and the reservation CTA", () => {
     renderWithLocale(<VisitTeaser />);
 
     expect(
       screen.getByRole("heading", { level: 2, name: de.visit.title }),
     ).toBeInTheDocument();
     expect(screen.getAllByText(/Lützner Str\. 133/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Täglich 12:00–22:00/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Täglich 11:00–21:00/).length).toBeGreaterThan(0);
 
     for (const phone of ["0341 24706728", "0341 24841334"]) {
       const phoneLinks = screen.getAllByRole("link", { name: phone });

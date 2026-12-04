@@ -177,12 +177,12 @@ describe("Restaurant JSON-LD", () => {
     expect(jsonLd.inLanguage).toBe("de");
   });
 
-  it("declares daily opening hours from 12:00 to 22:00", () => {
+  it("declares daily opening hours from 11:00 to 21:00", () => {
     const [hours] = restaurantJsonLd("de", TEST_SITE)
       .openingHoursSpecification;
 
-    expect(hours.opens).toBe("12:00");
-    expect(hours.closes).toBe("22:00");
+    expect(hours.opens).toBe("11:00");
+    expect(hours.closes).toBe("21:00");
     expect(hours.dayOfWeek).toEqual([
       "Monday",
       "Tuesday",

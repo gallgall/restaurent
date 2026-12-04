@@ -1,8 +1,8 @@
 # Launch Runbook – 3S Sushi Phase 1
 
-Cập nhật 2026-11-30. Trạng thái: **code và QA sẵn sàng; public launch đang bị chặn bởi dữ liệu chủ quán và access deploy**, không phải bởi code.
+Cập nhật 2026-12-05. Trạng thái: **code và QA sẵn sàng; public launch đang bị chặn bởi dữ liệu chủ quán và access deploy**, không phải bởi code.
 
-> **Owner preview CI/CD:** `.github/workflows/deploy.yml` hiện deploy preview tự động khi push `main`, chạy trực tiếp tại `http://<DEPLOY_HOST>` (HTTP, không auth/noindex). Variables, secrets và cách chạy: [`docs/preview-cicd.md`](preview-cicd.md). Các mục production dưới đây (domain thật, Cloudflare, launch gate) vẫn chưa chạy.
+> **Production deploy:** `.github/workflows/deploy-production.yml` (chạy tay từ GitHub Actions) build và deploy bản production. Hướng dẫn từng bước: [`docs/production-deploy.md`](production-deploy.md).
 
 ## 1. Launch gate
 
@@ -16,20 +16,20 @@ Gate hiện tại cố ý fail cho đến khi có đủ:
 
 - `NEXT_PUBLIC_SITE_URL` là domain thật, `https://`.
 - `RESEND_API_KEY`, `RESERVATION_TO_EMAIL`, `RESERVATION_FROM_EMAIL`.
-- Không còn placeholder `[FEHLT]` / `[MISSING]` / `[THIẾU]` trong legal copy.
-- Giờ mở cửa không còn “vorläufig / provisional / tạm thời”.
+- Không còn placeholder `[FEHLT]` / `[MISSING]` / `[THIẾU]` trong legal copy — đã hoàn tất ngày **05.12.2026**.
+- Giờ mở cửa không còn “vorläufig / provisional / tạm thời” — đã chốt **11:00–21:00 hằng ngày**.
 
-Output hiện tại (2026-11-30):
+Output khi chưa có `.env.local` (2026-12-05):
 
 ```text
-Launch check: BLOCKED (6)
+Launch check: BLOCKED (4)
 - NEXT_PUBLIC_SITE_URL is not set.
 - RESEND_API_KEY is not set.
 - RESERVATION_TO_EMAIL is not set.
 - RESERVATION_FROM_EMAIL is not set.
-- Legal copy still contains placeholders in src/components/legal/copy.ts.
-- Opening hours are still marked provisional in src/content/site.ts.
 ```
+
+Lưu ý: legal copy không còn placeholder, nhưng vẫn cần **Rechtsanwalt/Datenschutzberater** rà soát trước public launch. Allergen mapping (H/I, sulfite, các món thiếu mã) vẫn cần bếp xác nhận.
 
 ## 2. Dữ liệu chủ quán phải cung cấp
 
@@ -39,7 +39,7 @@ Không tự bịa các thông tin này.
 |---|---|---|
 | 1 | Tên pháp lý/Rechtsform, người đại diện, địa chỉ ladungsfähig, email doanh nghiệp, USt-IdNr./Handelsregister nếu có, số điện thoại được public | Impressum, Datenschutz, liên hệ |
 | 2 | Domain + ai quản lý DNS/Cloudflare | Deploy, canonical, Resend |
-| 3 | Giờ mở cửa chính xác, ngày nghỉ/lễ; takeaway/delivery và kênh nhận | Trang chủ, Visit, JSON-LD, GBP |
+| 3 | Giờ mở cửa **đã chốt 11:00–21:00 hằng ngày**; cần xác nhận ngày nghỉ/lễ; takeaway/delivery và kênh nhận | Trang chủ, Visit, JSON-LD, GBP |
 | 4 | Xác nhận H/I (Schalenfrüchte), sulfite (12), các món thiếu mã allergen, cross-contamination | Menu, Allergene |
 | 5 | Duyệt bản dịch EN/VI (đặc biệt VI) | Toàn site |
 | 6 | Ảnh thật (món/không gian/đội ngũ) hoặc chấp thuận ảnh stock có nhãn “Symbolbild” | Home, menu, OG |
@@ -57,6 +57,8 @@ Không tự bịa các thông tin này.
 - Google Business Profile/Search Console (làm sau khi có website; verification có thể mất vài ngày).
 
 ## 4. Hạ tầng droplet (một lần)
+
+> Phần này là tham khảo thủ công. Workflow production tự cài Node/Caddy, tạo user/dirs, ghi Caddyfile/env và deploy; bạn chỉ cần mở port. Làm tay chỉ khi không dùng được workflow.
 
 Tham chiếu D-028: DigitalOcean Basic $4, Frankfurt, Ubuntu LTS, swap 1 GB.
 
@@ -127,22 +129,19 @@ Chưa start service trước lần deploy đầu vì `/srv/3s-sushi/current` ch�
 
 ## 5. GitHub cấu hình
 
-**Owner preview (đang dùng):** xem danh sách secret đầy đủ trong [`docs/preview-cicd.md`](preview-cicd.md). Workflow tự chạy khi push `main` và có thể chạy tay; không cần `.env.local` hay thao tác local.
+**Production (workflow hiện tại):** variables/secrets và quy trình đầy đủ tại [`docs/production-deploy.md`](production-deploy.md).
 
-Các mục dưới đây là cấu hình **production** tương lai, chưa dùng cho preview:
-
-- Repository variable `NEXT_PUBLIC_SITE_URL=https://<domain>`.
-- Environment `production` variables: `DEPLOY_HOST`, `DEPLOY_USER`.
-- Environment `production` secrets: `DEPLOY_PORT`, `DEPLOY_SSH_KEY`.
-- Production workflow sẽ dùng Caddyfile production (không basic auth), build với domain thật và chạy sau khi `pnpm launch:check` PASS.
+- Variables: `DEPLOY_HOST`, `DEPLOY_USER`, `PRODUCTION_DOMAIN`, `ACME_EMAIL`, `RESERVATION_TO_EMAIL`, `RESERVATION_FROM_EMAIL`.
+- Secrets: `DEPLOY_SSH_KEY`, `DEPLOY_PORT` (tuỳ chọn), `RESEND_API_KEY`.
+- Workflow `.github/workflows/deploy-production.yml` chạy tay, build với domain thật, cài Caddy production và chạy sau khi `pnpm launch:check` PASS.
 
 ## 6. Trình tự launch production
 
 1. Chủ quán điền mục 2; cập nhật `src/components/legal/copy.ts`, `src/content/site.ts`, `docs/content-todo.md`.
 2. Cập nhật ảnh/VI xong; chạy `pnpm verify && pnpm test:e2e`.
 3. Tạo `.env.local` production tạm (không commit), chạy `pnpm launch:check` → PASS.
-4. Setup droplet + Caddy + systemd production (mục 4) khi chuyển khỏi preview.
-5. Cấu hình GitHub production (mục 5), chạy workflow production (chưa tạo; sẽ tách khỏi preview).
+4. Mở port 22/80/443 trên droplet (workflow tự cài Node/Caddy và cấu hình production).
+5. Chạy workflow **Deploy production** (mục 5); workflow chạy launch gate, build và deploy.
 6. Kiểm tra:
 
 ```bash
@@ -177,13 +176,9 @@ Nếu lỗi do env/Resend, sửa `/etc/3s-sushi.env` rồi restart; không cần
 - Rà allergen H/I + sulfite và các món “auf Anfrage” trước khi mở online ordering.
 - Không thêm Google Analytics/cookie tracking nếu chưa có consent.
 
-## 9. Preview cho owner review (CI/CD)
+## 9. Deploy production (CI/CD)
 
-Khi chủ quán muốn xem bản hiện tại trước khi có đủ mục 2:
-
-- Workflow `.github/workflows/deploy.yml` tự deploy khi push `main`; hướng dẫn secret: [`docs/preview-cicd.md`](preview-cicd.md).
-- Preview chạy trực tiếp tại `http://<DEPLOY_HOST>` bằng IP; không basic auth, không noindex, không ACME/TLS.
-- Không dùng URL preview cho launch thật; sau này rebuild với domain thật và Caddyfile production.
-- Legal/giờ/allergen vẫn là placeholder và chỉ owner xem; không gửi link preview ra ngoài.
-- Resend dùng key test và hộp thư test; kiểm tra form gửi thật một lần.
-- Preview này không phải public launch và không được ghi vào Search Console/GBP.
+- Workflow `.github/workflows/deploy-production.yml` chạy tay từ GitHub Actions.
+- Build với `NEXT_PUBLIC_SITE_URL=https://<domain>`, cài Caddy production, deploy release và health check.
+- Hướng dẫn từng bước: [`docs/production-deploy.md`](production-deploy.md).
+- Không còn preview IP hay workflow deploy khi push `main`.
