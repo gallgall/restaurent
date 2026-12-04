@@ -1,6 +1,6 @@
 # Menu inventory – 3S Sushi
 
-Cập nhật 2026-11-29. Nguồn: `docs/source/menu-source.pdf` (menu Việt/Á) và `docs/source/sushi-menu-source.pdf` (sushi).
+Cập nhật 2026-12-05. Nguồn: `docs/source/menu-source.pdf` (menu Việt/Á) và `docs/source/sushi-menu-source.pdf` (sushi). Giá menu chính cập nhật theo menu chủ quán gửi 2026-12-05.
 
 ## 1. Tổng quan
 
@@ -9,7 +9,7 @@ Cập nhật 2026-11-29. Nguồn: `docs/source/menu-source.pdf` (menu Việt/Á)
 | Số nhóm | 10 | 11 | 21 |
 | Món gốc | 49 | 115 | 164 |
 | Biến thể | 175 variant objects = 146 selectable + 29 Standard | 131 (16 Special Rolls × 2 cỡ) | ~306 variant objects |
-| Khoảng giá | €3,50–16,90 | €3,20–45,00 | €3,20–45,00 |
+| Khoảng giá | €3,50–15,90 | €3,20–45,00 | €3,20–45,00 |
 | Ngôn ngữ | Đức | Đức | Cần EN/VI |
 | Allergen | Có mã A/B/C… | Có mã A/B/C… + số | **Legend đã có** (`docs/source/allergen-legend.pdf`); cần rà H/I, sulfite, món thiếu mã |
 

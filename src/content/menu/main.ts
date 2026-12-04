@@ -844,7 +844,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Standard",
           "vi": "Tiêu chuẩn"
         },
-        "priceCents": 1590,
+        "priceCents": 1490,
         "allergens": []
       }
     ]
@@ -875,7 +875,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Standard",
           "vi": "Tiêu chuẩn"
         },
-        "priceCents": 1690,
+        "priceCents": 1590,
         "allergens": []
       }
     ]
@@ -936,7 +936,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Standard",
           "vi": "Tiêu chuẩn"
         },
-        "priceCents": 1490,
+        "priceCents": 1190,
         "allergens": []
       }
     ]
@@ -967,7 +967,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Standard",
           "vi": "Tiêu chuẩn"
         },
-        "priceCents": 1490,
+        "priceCents": 1290,
         "allergens": []
       }
     ]
@@ -998,7 +998,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Standard",
           "vi": "Tiêu chuẩn"
         },
-        "priceCents": 1590,
+        "priceCents": 1190,
         "allergens": []
       }
     ]
@@ -1179,7 +1179,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Standard",
           "vi": "Tiêu chuẩn"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       }
     ]
@@ -1221,7 +1221,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Chicken breast fillet",
           "vi": "Ức gà"
         },
-        "priceCents": 1190,
+        "priceCents": 1090,
         "allergens": []
       },
       {
@@ -1231,7 +1231,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded chicken breast fillet",
           "vi": "Ức gà tẩm bột chiên"
         },
-        "priceCents": 1190,
+        "priceCents": 1090,
         "allergens": []
       },
       {
@@ -1251,7 +1251,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Crispy duck",
           "vi": "Vịt quay giòn"
         },
-        "priceCents": 1390,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1261,7 +1261,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Prawns",
           "vi": "Tôm"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1271,7 +1271,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Marinated beef",
           "vi": "Bò ướp"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1291,7 +1291,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded seitan with sesame",
           "vi": "Seitan chiên mè"
         },
-        "priceCents": 1290,
+        "priceCents": 1090,
         "allergens": []
       }
     ]
@@ -1333,7 +1333,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Chicken breast fillet",
           "vi": "Ức gà"
         },
-        "priceCents": 1190,
+        "priceCents": 1090,
         "allergens": []
       },
       {
@@ -1343,7 +1343,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded chicken breast fillet",
           "vi": "Ức gà tẩm bột chiên"
         },
-        "priceCents": 1190,
+        "priceCents": 1090,
         "allergens": []
       },
       {
@@ -1363,7 +1363,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Crispy duck",
           "vi": "Vịt quay giòn"
         },
-        "priceCents": 1390,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1373,7 +1373,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Prawns",
           "vi": "Tôm"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1383,7 +1383,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Marinated beef",
           "vi": "Bò ướp"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1403,7 +1403,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded seitan with sesame",
           "vi": "Seitan chiên mè"
         },
-        "priceCents": 1290,
+        "priceCents": 1090,
         "allergens": []
       }
     ]
@@ -1445,7 +1445,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Chicken breast fillet",
           "vi": "Ức gà"
         },
-        "priceCents": 1190,
+        "priceCents": 1090,
         "allergens": []
       },
       {
@@ -1455,7 +1455,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded chicken breast fillet",
           "vi": "Ức gà tẩm bột chiên"
         },
-        "priceCents": 1190,
+        "priceCents": 1090,
         "allergens": []
       },
       {
@@ -1475,7 +1475,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Crispy duck",
           "vi": "Vịt quay giòn"
         },
-        "priceCents": 1390,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1485,7 +1485,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Prawns",
           "vi": "Tôm"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1495,7 +1495,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Marinated beef",
           "vi": "Bò ướp"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1515,7 +1515,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded seitan with sesame",
           "vi": "Seitan chiên mè"
         },
-        "priceCents": 1290,
+        "priceCents": 1090,
         "allergens": []
       }
     ]
@@ -1557,7 +1557,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Chicken breast fillet",
           "vi": "Ức gà"
         },
-        "priceCents": 1190,
+        "priceCents": 1090,
         "allergens": []
       },
       {
@@ -1567,7 +1567,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded chicken breast fillet",
           "vi": "Ức gà tẩm bột chiên"
         },
-        "priceCents": 1190,
+        "priceCents": 1090,
         "allergens": []
       },
       {
@@ -1587,7 +1587,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Crispy duck",
           "vi": "Vịt quay giòn"
         },
-        "priceCents": 1390,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1597,7 +1597,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Prawns",
           "vi": "Tôm"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1607,7 +1607,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Marinated beef",
           "vi": "Bò ướp"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1627,7 +1627,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded seitan with sesame",
           "vi": "Seitan chiên mè"
         },
-        "priceCents": 1290,
+        "priceCents": 1090,
         "allergens": []
       }
     ]
@@ -1669,7 +1669,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Chicken breast fillet",
           "vi": "Ức gà"
         },
-        "priceCents": 1190,
+        "priceCents": 1090,
         "allergens": []
       },
       {
@@ -1679,7 +1679,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded chicken breast fillet",
           "vi": "Ức gà tẩm bột chiên"
         },
-        "priceCents": 1190,
+        "priceCents": 1090,
         "allergens": []
       },
       {
@@ -1699,7 +1699,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Crispy duck",
           "vi": "Vịt quay giòn"
         },
-        "priceCents": 1390,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1709,7 +1709,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Prawns",
           "vi": "Tôm"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1719,7 +1719,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Marinated beef",
           "vi": "Bò ướp"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1739,7 +1739,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded seitan with sesame",
           "vi": "Seitan chiên mè"
         },
-        "priceCents": 1290,
+        "priceCents": 1090,
         "allergens": []
       }
     ]
@@ -1769,7 +1769,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Fried tofu",
           "vi": "Đậu phụ chiên"
         },
-        "priceCents": 1090,
+        "priceCents": 990,
         "allergens": []
       },
       {
@@ -1779,7 +1779,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Chicken breast fillet",
           "vi": "Ức gà"
         },
-        "priceCents": 1190,
+        "priceCents": 1090,
         "allergens": []
       },
       {
@@ -1789,7 +1789,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded chicken breast fillet",
           "vi": "Ức gà tẩm bột chiên"
         },
-        "priceCents": 1190,
+        "priceCents": 1090,
         "allergens": []
       },
       {
@@ -1809,7 +1809,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Crispy duck",
           "vi": "Vịt quay giòn"
         },
-        "priceCents": 1390,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1819,7 +1819,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Prawns",
           "vi": "Tôm"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1829,7 +1829,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Marinated beef",
           "vi": "Bò ướp"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1849,7 +1849,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded seitan with sesame",
           "vi": "Seitan chiên mè"
         },
-        "priceCents": 1290,
+        "priceCents": 1090,
         "allergens": []
       }
     ]
@@ -1888,7 +1888,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Chicken breast fillet",
           "vi": "Ức gà"
         },
-        "priceCents": 1190,
+        "priceCents": 1090,
         "allergens": []
       },
       {
@@ -1898,7 +1898,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded chicken breast fillet",
           "vi": "Ức gà tẩm bột chiên"
         },
-        "priceCents": 1190,
+        "priceCents": 1090,
         "allergens": []
       },
       {
@@ -1918,7 +1918,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Crispy duck",
           "vi": "Vịt quay giòn"
         },
-        "priceCents": 1390,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1928,7 +1928,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Prawns",
           "vi": "Tôm"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1938,7 +1938,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Marinated beef",
           "vi": "Bò ướp"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -1958,7 +1958,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded seitan with sesame",
           "vi": "Seitan chiên mè"
         },
-        "priceCents": 1290,
+        "priceCents": 1090,
         "allergens": []
       }
     ]
@@ -2008,7 +2008,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Marinated beef",
           "vi": "Bò ướp"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       }
     ]
@@ -2038,7 +2038,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Fried tofu",
           "vi": "Đậu phụ chiên"
         },
-        "priceCents": 990,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -2048,7 +2048,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Chicken breast fillet",
           "vi": "Ức gà"
         },
-        "priceCents": 1190,
+        "priceCents": 1290,
         "allergens": []
       },
       {
@@ -2058,7 +2058,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded chicken breast fillet",
           "vi": "Ức gà tẩm bột chiên"
         },
-        "priceCents": 1190,
+        "priceCents": 1290,
         "allergens": []
       },
       {
@@ -2068,7 +2068,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Grilled chicken breast fillet",
           "vi": "Ức gà nướng"
         },
-        "priceCents": 1290,
+        "priceCents": 1350,
         "allergens": []
       },
       {
@@ -2078,7 +2078,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Crispy duck",
           "vi": "Vịt quay giòn"
         },
-        "priceCents": 1390,
+        "priceCents": 1350,
         "allergens": []
       },
       {
@@ -2098,7 +2098,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Marinated beef",
           "vi": "Bò ướp"
         },
-        "priceCents": 1290,
+        "priceCents": 1350,
         "allergens": []
       },
       {
@@ -2148,7 +2148,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Fried tofu",
           "vi": "Đậu phụ chiên"
         },
-        "priceCents": 990,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -2158,7 +2158,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Chicken breast fillet",
           "vi": "Ức gà"
         },
-        "priceCents": 1190,
+        "priceCents": 1290,
         "allergens": []
       },
       {
@@ -2168,7 +2168,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded chicken breast fillet",
           "vi": "Ức gà tẩm bột chiên"
         },
-        "priceCents": 1190,
+        "priceCents": 1290,
         "allergens": []
       },
       {
@@ -2178,7 +2178,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Grilled chicken breast fillet",
           "vi": "Ức gà nướng"
         },
-        "priceCents": 1290,
+        "priceCents": 1350,
         "allergens": []
       },
       {
@@ -2188,7 +2188,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Crispy duck",
           "vi": "Vịt quay giòn"
         },
-        "priceCents": 1390,
+        "priceCents": 1350,
         "allergens": []
       },
       {
@@ -2208,7 +2208,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Marinated beef",
           "vi": "Bò ướp"
         },
-        "priceCents": 1290,
+        "priceCents": 1350,
         "allergens": []
       },
       {
@@ -2258,7 +2258,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Fried tofu",
           "vi": "Đậu phụ chiên"
         },
-        "priceCents": 990,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -2268,7 +2268,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Chicken breast fillet",
           "vi": "Ức gà"
         },
-        "priceCents": 1190,
+        "priceCents": 1290,
         "allergens": []
       },
       {
@@ -2278,7 +2278,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded chicken breast fillet",
           "vi": "Ức gà tẩm bột chiên"
         },
-        "priceCents": 1190,
+        "priceCents": 1290,
         "allergens": []
       },
       {
@@ -2298,7 +2298,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Crispy duck",
           "vi": "Vịt quay giòn"
         },
-        "priceCents": 1390,
+        "priceCents": 1350,
         "allergens": []
       },
       {
@@ -2318,7 +2318,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Marinated beef",
           "vi": "Bò ướp"
         },
-        "priceCents": 1290,
+        "priceCents": 1350,
         "allergens": []
       },
       {
@@ -2370,7 +2370,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Fried tofu",
           "vi": "Đậu phụ chiên"
         },
-        "priceCents": 990,
+        "priceCents": 1050,
         "allergens": []
       },
       {
@@ -2390,7 +2390,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Marinated beef",
           "vi": "Bò ướp"
         },
-        "priceCents": 1290,
+        "priceCents": 1250,
         "allergens": []
       },
       {
@@ -2400,7 +2400,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Nem Ha Noi (3 pcs)",
           "vi": "Nem Hà Nội (3 cuốn)"
         },
-        "priceCents": 1190,
+        "priceCents": 1090,
         "allergens": []
       }
     ]
@@ -2430,7 +2430,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Fried tofu",
           "vi": "Đậu phụ chiên"
         },
-        "priceCents": 990,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -2440,7 +2440,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Chicken breast fillet",
           "vi": "Ức gà"
         },
-        "priceCents": 1190,
+        "priceCents": 1290,
         "allergens": []
       },
       {
@@ -2450,7 +2450,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded chicken breast fillet",
           "vi": "Ức gà tẩm bột chiên"
         },
-        "priceCents": 1190,
+        "priceCents": 1290,
         "allergens": []
       },
       {
@@ -2470,7 +2470,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Crispy duck",
           "vi": "Vịt quay giòn"
         },
-        "priceCents": 1390,
+        "priceCents": 1350,
         "allergens": []
       },
       {
@@ -2490,7 +2490,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Marinated beef",
           "vi": "Bò ướp"
         },
-        "priceCents": 1290,
+        "priceCents": 1350,
         "allergens": []
       },
       {
@@ -2540,7 +2540,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Fried tofu",
           "vi": "Đậu phụ chiên"
         },
-        "priceCents": 990,
+        "priceCents": 1050,
         "allergens": []
       },
       {
@@ -2560,7 +2560,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded chicken breast fillet",
           "vi": "Ức gà tẩm bột chiên"
         },
-        "priceCents": 1190,
+        "priceCents": 1150,
         "allergens": []
       },
       {
@@ -2570,7 +2570,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Grilled chicken breast fillet",
           "vi": "Ức gà nướng"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -2580,7 +2580,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Crispy duck",
           "vi": "Vịt quay giòn"
         },
-        "priceCents": 1390,
+        "priceCents": 1350,
         "allergens": []
       },
       {
@@ -2590,7 +2590,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Prawns",
           "vi": "Tôm"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -2620,7 +2620,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded seitan with sesame",
           "vi": "Seitan chiên mè"
         },
-        "priceCents": 1290,
+        "priceCents": 1090,
         "allergens": []
       }
     ]
@@ -2650,7 +2650,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Fried tofu",
           "vi": "Đậu phụ chiên"
         },
-        "priceCents": 990,
+        "priceCents": 1090,
         "allergens": []
       },
       {
@@ -2660,7 +2660,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Chicken breast fillet",
           "vi": "Ức gà"
         },
-        "priceCents": 1190,
+        "priceCents": 1150,
         "allergens": []
       },
       {
@@ -2680,7 +2680,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Grilled chicken breast fillet",
           "vi": "Ức gà nướng"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -2690,7 +2690,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Crispy duck",
           "vi": "Vịt quay giòn"
         },
-        "priceCents": 1390,
+        "priceCents": 1250,
         "allergens": []
       },
       {
@@ -2700,7 +2700,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Prawns",
           "vi": "Tôm"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -2730,7 +2730,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded seitan with sesame",
           "vi": "Seitan chiên mè"
         },
-        "priceCents": 1290,
+        "priceCents": 1090,
         "allergens": []
       }
     ]
@@ -2757,7 +2757,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Fried tofu",
           "vi": "Đậu phụ chiên"
         },
-        "priceCents": 990,
+        "priceCents": 1090,
         "allergens": []
       },
       {
@@ -2767,7 +2767,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Chicken breast fillet",
           "vi": "Ức gà"
         },
-        "priceCents": 1190,
+        "priceCents": 1150,
         "allergens": []
       },
       {
@@ -2797,7 +2797,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Crispy duck",
           "vi": "Vịt quay giòn"
         },
-        "priceCents": 1390,
+        "priceCents": 1250,
         "allergens": []
       },
       {
@@ -2807,7 +2807,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Prawns",
           "vi": "Tôm"
         },
-        "priceCents": 1290,
+        "priceCents": 1190,
         "allergens": []
       },
       {
@@ -2837,7 +2837,7 @@ export const mainMenu: MenuItem[] = [
           "en": "Breaded seitan with sesame",
           "vi": "Seitan chiên mè"
         },
-        "priceCents": 1290,
+        "priceCents": 1090,
         "allergens": []
       }
     ]
