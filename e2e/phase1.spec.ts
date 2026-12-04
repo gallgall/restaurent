@@ -368,6 +368,23 @@ test("theme toggle switches dark/light and persists across reloads", async ({
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
 });
 
+test("header tabs open the next page at the top", async ({ page }) => {
+  // Regression: with a global `scroll-behavior: smooth`, Next.js 16 no longer
+  // overrides it during client-side transitions unless `<html>` carries
+  // `data-scroll-behavior="smooth"`. Without the attribute the page settled
+  // part-way down on every tab switch (e.g. 231px on /ueber-uns).
+  for (const path of ["/ueber-uns", "/speisekarte", "/besuch", "/kontakt"]) {
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.locator(`header nav a[href="${path}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+
+    // The buggy scroll runs as a smooth animation, so read the settled
+    // position rather than the pre-animation 0.
+    await page.waitForTimeout(800);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  }
+});
+
 test.describe("mobile navigation at 390px", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 

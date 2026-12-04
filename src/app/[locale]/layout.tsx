@@ -46,6 +46,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       className={`${displayFont.variable} ${bodyFont.variable}`}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
